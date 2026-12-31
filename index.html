@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reevy Sapta Fernanda (@reevylab) — Portofolio & Proyek</title>
+  <meta name="description" content="Portofolio Reevy Sapta Fernanda (@reevylab) — Mahasiswa S1 Informatika dengan fokus pada AI/ML, Fullstack Web, Cloud, dan Keamanan Jaringan." />
+
+  <!-- Favicon SVG Inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F19' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2338BDF8' font-family='monospace' font-weight='bold' font-size='15'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            base: '#0B0F19',
+            surface: '#111827',
+            borderline: '#1E293B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Pola grid halus bernuansa developer */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Animasi muncul halus saat filter proyek diubah */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+
+    /* Scrollbar dark mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F19] text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden">
+
+  <!-- Latar belakang grid & aksen cahaya halus -->
+  <div class="fixed inset-0 bg-grid pointer-events-none -z-20 opacity-70"></div>
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[780px] h-[380px] bg-gradient-to-b from-cyan-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none -z-10"></div>
+
+  <!-- Navbar Sticky Glassmorphism -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0B0F19]/80 border-b border-[#1E293B]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 border border-[#1E293B] group-hover:border-cyan-400/60 flex items-center justify-center font-mono text-xs font-semibold text-cyan-400 transition-colors">
+          &gt;_
+        </span>
+        <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-slate-100">
+          reevylab<span class="text-emerald-400">.my.id</span>
+        </span>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400" aria-label="Navigasi Utama">
+        <a href="#tentang" class="nav-link hover:text-cyan-400 transition-colors">Tentang</a>
+        <a href="#tech-stack" class="nav-link hover:text-cyan-400 transition-colors">Tech Stack</a>
+        <a href="#proyek" class="nav-link hover:text-cyan-400 transition-colors">Proyek</a>
+        <a href="#kontak" class="nav-link hover:text-cyan-400 transition-colors">Kontak</a>
+        <a
+          href="https://github.com/reevylab"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-[#1E293B] hover:border-cyan-400/60 text-slate-200 hover:text-cyan-300 font-mono text-xs transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        class="md:hidden p-2 rounded-lg border border-[#1E293B] bg-slate-900/70 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors"
+      >
+        <i data-lucide="menu" class="w-5 h-5" id="icon-menu"></i>
+        <i data-lucide="x" class="w-5 h-5 hidden" id="icon-close"></i>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#1E293B] bg-[#0B0F19]/95 backdrop-blur-md">
+      <nav class="px-5 py-4 flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#tentang" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-900 hover:text-cyan-400 transition-colors">Tentang</a>
+        <a href="#tech-stack" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-900 hover:text-cyan-400 transition-colors">Tech Stack</a>
+        <a href="#proyek" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-900 hover:text-cyan-400 transition-colors">Proyek</a>
+        <a href="#kontak" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-900 hover:text-cyan-400 transition-colors">Kontak</a>
+        <a
+          href="https://github.com/reevylab"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-1 py-2.5 px-3 rounded-lg bg-slate-900 border border-[#1E293B] text-cyan-400 font-mono text-xs flex items-center justify-between"
+        >
+          <span>github.com/reevylab</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-8">
+          <!-- Status Badge Developer -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            Open to learn &amp; collaborate
+          </div>
+
+          <!-- Judul & Username -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-50 leading-[1.12]">
+            Reevy Sapta Fernanda
+            <span class="block sm:inline-block sm:ml-2 mt-2 sm:mt-0 font-mono text-xl sm:text-2xl lg:text-3xl font-medium text-cyan-400">
+              @reevylab
+            </span>
+          </h1>
+
+          <!-- Tagline -->
+          <p class="mt-5 font-mono text-sm sm:text-base text-sky-300/90 leading-relaxed">
+            Mahasiswa S1 Informatika | AI/ML, Fullstack Web, Cloud &amp; IT Support Enthusiast
+          </p>
+
+          <!-- Deskripsi Singkat -->
+          <p class="mt-4 text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+            Membangun solusi web, eksperimen machine learning/NLP, serta infrastruktur cloud dan keamanan jaringan yang terstruktur.
+          </p>
+
+          <!-- Tombol Aksi -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#proyek"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30"
+            >
+              <span>Lihat Proyek</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="https://github.com/reevylab"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-[#1E293B] hover:border-emerald-400/50 text-slate-100 font-medium text-sm transition-all"
+            >
+              <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>Kunjungi GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kartu Terminal Ringkas (Aksen IT/Developer) -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-[#111827]/90 border border-[#1E293B] overflow-hidden shadow-2xl shadow-black/40">
+            <div class="px-4 py-2.5 bg-slate-900/90 border-b border-[#1E293B] flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-500">reevy@reevylab:~</span>
+            </div>
+            <div class="p-5 font-mono text-xs leading-6 text-slate-300 space-y-2.5">
+              <div>
+                <span class="text-emerald-400">$</span> <span class="text-cyan-300">whoami</span>
+                <p class="text-slate-400 pl-3">Reevy Sapta Fernanda (S1 Informatika)</p>
+              </div>
+              <div>
+                <span class="text-emerald-400">$</span> <span class="text-cyan-300">cat</span> focus.json
+                <pre class="text-slate-400 pl-3 overflow-x-auto">{
+  <span class="text-sky-300">"web"</span>: <span class="text-emerald-300">"FastAPI / JS / SQL"</span>,
+  <span class="text-sky-300">"ai"</span>: <span class="text-emerald-300">"PyTorch / NLP / RAG"</span>,
+  <span class="text-sky-300">"infra"</span>: <span class="text-emerald-300">"OCI / Docker / SIEM"</span>
+}</pre>
+              </div>
+              <div>
+                <span class="text-emerald-400">$</span> <span class="text-cyan-300">host</span> reevylab.my.id
+                <p class="text-emerald-400/90 pl-3">status: active &bull; ready to build</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG & FOKUS -->
+    <section id="tentang" class="py-16 border-t border-[#1E293B]/80 scroll-mt-20">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">01 // Tentang</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">Profil &amp; Fokus Pengembangan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Kartu Latar Belakang -->
+        <div class="rounded-2xl bg-[#111827]/75 border border-[#1E293B] hover:border-cyan-500/40 p-6 sm:p-7 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100">Latar Belakang Akademik</h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Mahasiswa <span class="text-slate-200 font-medium">S1 Informatika di Universitas Al Azhar Indonesia</span> yang aktif mengeksplorasi pengembangan perangkat lunak end-to-end — mulai dari perancangan aplikasi web, pemodelan kecerdasan buatan, hingga pengelolaan server dan keamanan jaringan.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Mengutamakan arsitektur yang rapi, dokumentasi teknis yang jelas, serta praktik operasional yang stabil untuk lingkungan produksi maupun eksperimen riset.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#1E293B] flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>Universitas Al Azhar Indonesia</span>
+            <span class="text-emerald-400">S1 Informatika</span>
+          </div>
+        </div>
+
+        <!-- Kartu Fokus Saat Ini -->
+        <div class="rounded-2xl bg-[#111827]/75 border border-[#1E293B] hover:border-emerald-500/40 p-6 sm:p-7 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-100">Fokus Saat Ini</h3>
+
+          <div class="mt-5 space-y-4">
+            <div class="p-3.5 rounded-xl bg-[#0B0F19]/80 border border-[#1E293B]">
+              <div class="flex items-center gap-2 text-sm font-semibold text-sky-300">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+                <span>Pengembangan Web &amp; Backend</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Membangun antarmuka dan layanan API terstruktur menggunakan <span class="font-mono text-slate-300">HTML, CSS, JavaScript, Python, FastAPI,</span> dan <span class="font-mono text-slate-300">PostgreSQL</span>.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#0B0F19]/80 border border-[#1E293B]">
+              <div class="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>AI &amp; Machine Learning</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Eksperimen deep learning, pemrosesan bahasa alami, dan sistem retrieval berbasis <span class="font-mono text-slate-300">PyTorch, NLP,</span> dan <span class="font-mono text-slate-300">RAG</span>.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#0B0F19]/80 border border-[#1E293B]">
+              <div class="flex items-center gap-2 text-sm font-semibold text-emerald-300">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Cloud &amp; IT Infrastructure</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Kontainerisasi, administrasi server, serta pemantauan keamanan jaringan dengan <span class="font-mono text-slate-300">Docker, Linux, OCI,</span> dan <span class="font-mono text-slate-300">Network Security</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECH STACK -->
+    <section id="tech-stack" class="py-16 border-t border-[#1E293B]/80 scroll-mt-20">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">02 // Tech Stack</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">Teknologi &amp; Perangkat Kerja</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Kategori: AI & Machine Learning -->
+        <div class="rounded-2xl bg-[#111827]/75 border border-[#1E293B] hover:border-cyan-500/40 p-6 transition-colors">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-base font-semibold text-slate-100">AI &amp; Machine Learning</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">scikit-learn</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">LangChain</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">ChromaDB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-cyan-400/50 hover:text-cyan-300 font-mono text-xs text-slate-300 transition-colors">HuggingFace</span>
+          </div>
+        </div>
+
+        <!-- Kategori: Web & Backend -->
+        <div class="rounded-2xl bg-[#111827]/75 border border-[#1E293B] hover:border-sky-500/40 p-6 transition-colors">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="p-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-base font-semibold text-slate-100">Web &amp; Backend</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">HTML</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">CSS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">Flask</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">FastAPI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">PostgreSQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-sky-400/50 hover:text-sky-300 font-mono text-xs text-slate-300 transition-colors">React.js</span>
+          </div>
+        </div>
+
+        <!-- Kategori: Cloud, DevOps & Security -->
+        <div class="rounded-2xl bg-[#111827]/75 border border-[#1E293B] hover:border-emerald-500/40 p-6 transition-colors">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <i data-lucide="server" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-base font-semibold text-slate-100">Cloud, DevOps &amp; Security</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Oracle Cloud Infrastructure (OCI)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Docker Compose</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Nginx</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Linux CLI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Wazuh SIEM</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#0B0F19] border border-[#1E293B] hover:border-emerald-400/50 hover:text-emerald-300 font-mono text-xs text-slate-300 transition-colors">Cisco Packet Tracer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DAFTAR PROYEK DENGAN FILTER INTERAKTIF -->
+    <section id="proyek" class="py-16 border-t border-[#1E293B]/80 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">03 // Proyek</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">Daftar Proyek Pilihan</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter kategori proyek">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active px-3.5 py-2 rounded-xl font-mono text-xs font-medium border transition-all bg-cyan-500/15 text-cyan-300 border-cyan-400/50"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            data-filter="ai-nlp"
+            class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium border transition-all bg-slate-900/70 text-slate-400 border-[#1E293B] hover:border-slate-600 hover:text-slate-200"
+          >
+            AI &amp; NLP
+          </button>
+          <button
+            type="button"
+            data-filter="cloud-security"
+            class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium border transition-all bg-slate-900/70 text-slate-400 border-[#1E293B] hover:border-slate-600 hover:text-slate-200"
+          >
+            Cloud &amp; Security
+          </button>
+          <button
+            type="button"
+            data-filter="web"
+            class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium border transition-all bg-slate-900/70 text-slate-400 border-[#1E293B] hover:border-slate-600 hover:text-slate-200"
+          >
+            Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Proyek -->
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Proyek 1: Analisis Sentimen Dompet Digital -->
+        <article
+          data-category="ai-nlp"
+          class="project-card group rounded-2xl bg-[#111827]/80 border border-[#1E293B] hover:border-cyan-400/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/30"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-[11px] font-medium">
+                AI &amp; NLP
+              </span>
+              <i data-lucide="message-square-code" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug">
+              Analisis Sentimen Dompet Digital
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Aplikasi analisis sentimen ulasan dompet digital berbasis Python dan Streamlit untuk mengklasifikasikan opini pengguna secara interaktif.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Python</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Streamlit</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">NLP</span>
+            </div>
+            <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
+              <a
+                href="https://github.com/reevylab/Analisis_Sentimen_Dompet_Digital"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                <span>Lihat Kode</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="font-mono text-[11px] text-slate-500">GitHub Repo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 2: Klasifikasi Citra Tumor Otak dengan CNN -->
+        <article
+          data-category="ai-nlp"
+          class="project-card group rounded-2xl bg-[#111827]/80 border border-[#1E293B] hover:border-cyan-400/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/30"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-[11px] font-medium">
+                AI &amp; NLP
+              </span>
+              <i data-lucide="scan-eye" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug">
+              Klasifikasi Citra Tumor Otak dengan CNN
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Model Convolutional Neural Network kustom di PyTorch untuk klasifikasi citra medis grayscale 128&times;128 dengan total 916.994 parameter latih.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">PyTorch</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">CNN</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">128x128 Grayscale</span>
+            </div>
+            <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
+              <a
+                href="https://github.com/reevylab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                <span>Lihat Kode</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="font-mono text-[11px] text-slate-500">916.994 params</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 3: Pipeline RAG dengan LangChain & ChromaDB -->
+        <article
+          data-category="ai-nlp"
+          class="project-card group rounded-2xl bg-[#111827]/80 border border-[#1E293B] hover:border-cyan-400/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/30"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-[11px] font-medium">
+                AI &amp; NLP
+              </span>
+              <i data-lucide="database-zap" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug">
+              Pipeline RAG dengan LangChain &amp; ChromaDB
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Sistem Retrieval-Augmented Generation menggunakan LangChain, vector store ChromaDB, dan model embedding <span class="font-mono text-xs text-slate-300">BAAI/bge-small-en-v1.5</span>.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">LangChain</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">ChromaDB</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">HuggingFace</span>
+            </div>
+            <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
+              <a
+                href="https://github.com/reevylab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                <span>Lihat Kode</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="font-mono text-[11px] text-slate-500">RAG Pipeline</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 4: Multi-Container Web Stack & OCI Load Balancer -->
+        <article
+          data-category="cloud-security"
+          class="project-card group rounded-2xl bg-[#111827]/80 border border-[#1E293B] hover:border-emerald-400/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/30"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-[11px] font-medium">
+                Cloud &amp; Security
+              </span>
+              <i data-lucide="container" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 transition-colors"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+              Multi-Container Web Stack &amp; OCI Load Balancer
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Orkestrasi Nginx, Flask, dan PostgreSQL menggunakan Docker Compose serta konfigurasi Load Balancer health-check di Oracle Linux 9.8 (OCI).
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Docker Compose</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Nginx</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">OCI</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">PostgreSQL</span>
+            </div>
+            <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
+              <a
+                href="https://github.com/reevylab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                <span>Lihat Kode</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="font-mono text-[11px] text-slate-500">Oracle Linux 9.8</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 5: Network Anomaly Detection & Wazuh SIEM Triage -->
+        <article
+          data-category="cloud-security"
+          class="project-card group rounded-2xl bg-[#111827]/80 border border-[#1E293B] hover:border-emerald-400/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/30"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-[11px] font-medium">
+                Cloud &amp; Security
+              </span>
+              <i data-lucide="shield-alert" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 transition-colors"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+              Network Anomaly Detection &amp; Wazuh SIEM Triage
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Pipeline deteksi anomali jaringan menggunakan Isolation Forest serta alur triase alert JSON Wazuh yang dipetakan ke kerangka kerja MITRE ATT&amp;CK.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Wazuh SIEM</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">Isolation Forest</span>
+              <span class="px-2 py-0.5 rounded bg-[#0B0F19] border border-[#1E293B] font-mono text-[11px] text-slate-400">MITRE ATT&amp;CK</span>
+            </div>
+            <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
+              <a
+                href="https://github.com/reevylab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                <span>Lihat Kode</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="font-mono text-[11px] text-slate-500">SOC / Detection</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tambahkan kartu proyek kategori Web baru di sini dengan data-category="web" -->
+
+      </div>
+
+      <!-- State Kosong (muncul jika kategori belum memiliki proyek) -->
+      <div id="empty-state" class="hidden rounded-2xl bg-[#111827]/70 border border-dashed border-[#1E293B] p-10 text-center">
+        <div class="w-11 h-11 mx-auto rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4">
+          <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-base font-semibold text-slate-200">Proyek Web Sedang Didokumentasikan</h3>
+        <p class="mt-2 text-sm text-slate-400 max-w-md mx-auto">
+          Daftar proyek khusus kategori <span class="font-mono text-sky-300">Web</span> akan segera ditambahkan. Kunjungi GitHub untuk melihat repositori dan pembaruan terbaru.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a
+            href="https://github.com/reevylab"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 border border-[#1E293B] hover:border-sky-400/50 font-mono text-xs text-sky-300 transition-colors"
+          >
+            <span>Lihat di GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <button
+            type="button"
+            id="reset-filter-btn"
+            class="px-4 py-2 rounded-lg bg-cyan-500/15 border border-cyan-400/40 font-mono text-xs text-cyan-300 hover:bg-cyan-500/25 transition-colors"
+          >
+            Tampilkan Semua Proyek
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONTAK & FOOTER -->
+    <section id="kontak" class="py-16 border-t border-[#1E293B]/80 scroll-mt-20">
+      <div class="rounded-2xl bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#0B0F19] border border-[#1E293B] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">04 // Kontak &amp; Kolaborasi</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+            Tertarik berdiskusi atau berkolaborasi?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            Terbuka untuk kolaborasi proyek perangkat lunak, eksperimen AI/ML, eksplorasi infrastruktur cloud &amp; keamanan jaringan, serta kesempatan belajar bersama.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 shrink-0">
+          <a
+            href="https://github.com/reevylab"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/15"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>GitHub @reevylab</span>
+          </a>
+          <a
+            href="#beranda"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-[#1E293B] text-slate-300 font-mono text-xs transition-colors"
+          >
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            <span>Kembali ke Atas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Copyright -->
+  <footer class="border-t border-[#1E293B] bg-[#0B0F19]/90">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>&copy; 2026 reevylab.my.id &mdash; Built by Reevy Sapta Fernanda</p>
+      <a
+        href="https://github.com/reevylab"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono hover:text-cyan-400 transition-colors"
+      >
+        github.com/reevylab
+      </a>
+    </div>
+  </footer>
+
+  <!-- JavaScript: Ikon, Navigasi Mobile & Filter Proyek -->
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconMenu.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      setMobileMenu(isHidden);
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    // Filter Proyek Interaktif
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    const emptyState = document.getElementById('empty-state');
+    const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+    const activeClasses = ['bg-cyan-500/15', 'text-cyan-300', 'border-cyan-400/50'];
+    const inactiveClasses = ['bg-slate-900/70', 'text-slate-400', 'border-[#1E293B]', 'hover:border-slate-600', 'hover:text-slate-200'];
+
+    function applyFilter(category) {
+      // Perbarui status tombol filter
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.filter === category;
+        btn.classList.remove(...(isActive ? inactiveClasses : activeClasses));
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+      });
+
+      // Tampilkan / sembunyikan kartu proyek
+      let visibleCount = 0;
+      projectCards.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        if (match) {
+          card.classList.remove('hidden', 'animate-fade-up');
+          void card.offsetWidth; // Picu ulang animasi
+          card.classList.add('animate-fade-up');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // Tampilkan empty state jika kategori belum memiliki proyek
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => applyFilter('all'));
+    }
+  </script>
+</body>
+</html>
