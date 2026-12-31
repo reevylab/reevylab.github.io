@@ -30,6 +30,7 @@
       width: 100vw;
       height: 100vh;
       image-rendering: pixelated;
+      cursor: default;
     }
 
     /* =====================================================================
@@ -135,6 +136,13 @@
       transform: translateY(2px);
     }
 
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+      transform: none;
+    }
+
     .btn-primary {
       background: linear-gradient(180deg, #5da844 0%, #3d7d29 100%);
       color: #fffef5;
@@ -143,7 +151,7 @@
       min-width: 155px;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       filter: brightness(1.08);
     }
 
@@ -155,14 +163,49 @@
       min-width: 155px;
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 2px solid #593514;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      min-width: auto;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background: linear-gradient(180deg, #5da844 0%, #3d7d29 100%);
+      color: #fffef5;
+      border-color: #265319;
+    }
+
+    .btn-sell {
+      background: linear-gradient(180deg, #df9c2c 0%, #b57314 100%);
+      color: #fffef5;
+      border-color: #6b4108;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #4b96c8 0%, #2d6d99 100%);
+      color: #fffef5;
+      border-color: #194461;
+    }
+
+    .btn-buy:hover:not(:disabled),
+    .btn-sell:hover:not(:disabled),
+    .btn-blue:hover:not(:disabled) {
       filter: brightness(1.08);
     }
 
     /* =====================================================================
-       3. MODAL PILIHAN MODE KESULITAN
+       3. MODAL UMUM (MODE, TOKO, TAS, SUMUR)
        ===================================================================== */
-    #mode-modal {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       display: none;
@@ -173,7 +216,7 @@
       padding: 16px;
     }
 
-    #mode-modal.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
@@ -184,8 +227,19 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
       max-width: 680px;
       width: 100%;
-      padding: 26px 28px;
+      padding: 24px 26px;
       color: #3d2410;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-box.wide {
+      max-width: 880px;
+    }
+
+    .modal-box.compact {
+      max-width: 460px;
     }
 
     .modal-header {
@@ -193,11 +247,12 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      gap: 12px;
     }
 
     .modal-header h2 {
       font-family: Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       color: #4b2b10;
     }
 
@@ -211,12 +266,14 @@
       font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .modal-desc {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #6b4623;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      line-height: 1.4;
     }
 
     .mode-grid {
@@ -279,31 +336,190 @@
       margin-top: 2px;
     }
 
+    /* Tabs & Konten Modal Toko / Tas */
+    .shop-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(107, 68, 35, 0.12);
+      border: 1px solid #b58852;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: #e1c593;
+      color: #4b2b10;
+      border: 2px solid #9c6e3d;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      background: #ebd3a8;
+    }
+
+    .tab-btn.active {
+      background: #6b4423;
+      color: #fff8e6;
+      border-color: #3f240e;
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 10px;
+    }
+
+    .item-card {
+      background: #fff9eb;
+      border: 2px solid #b98c57;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-card.owned {
+      background: #f1f8e9;
+      border-color: #6ea354;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(107, 68, 35, 0.12);
+      border: 1px solid rgba(107, 68, 35, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #3a210c;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: #6b4623;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-top: 1px dashed #d3b282;
+      padding-top: 8px;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #8c5308;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #6b4423;
+      margin: 10px 0 8px;
+      border-bottom: 2px solid rgba(107, 68, 35, 0.25);
+      padding-bottom: 4px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: #7c5632;
+      background: rgba(107, 68, 35, 0.08);
+      border-radius: 10px;
+      border: 1px dashed #b58852;
+    }
+
+    .well-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
     /* =====================================================================
-       4. HUD POJOK ATAS & NOTIFIKASI IN-GAME
+       4. HUD POJOK ATAS, STATUS SURVIVAL & HOTBAR BAWAH
        ===================================================================== */
     #hud {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: none;
       justify-content: space-between;
       align-items: flex-start;
       pointer-events: none;
       z-index: 10;
-      gap: 12px;
+      gap: 10px;
     }
 
     #hud.visible {
       display: flex;
     }
 
+    .hud-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .hud-panel {
-      background: rgba(58, 37, 19, 0.88);
+      background: rgba(58, 37, 19, 0.9);
       border: 3px solid #c99d5b;
       border-radius: 14px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(3px);
       pointer-events: auto;
@@ -312,43 +528,43 @@
     .hud-time-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .phase-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       border: 2px solid rgba(255, 245, 214, 0.45);
       background: rgba(255, 255, 255, 0.1);
       flex-shrink: 0;
     }
 
     .time-main {
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #fff6d9;
       line-height: 1.15;
     }
 
     .time-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #e6cda0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin-top: 2px;
     }
 
     .phase-badge {
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -358,6 +574,63 @@
     .phase-badge.siang { background: #4ea5d9; color: #0b2436; }
     .phase-badge.sore  { background: #d96b38; color: #fff6eb; }
     .phase-badge.malam { background: #2c3e75; color: #d8e4ff; }
+
+    /* Panel Uang & Bar Status Petani */
+    .hud-money-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffe380;
+    }
+
+    .hud-target {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #dfcaa1;
+    }
+
+    .stat-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: 6px 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #f4e2bc;
+      font-weight: 700;
+    }
+
+    .stat-track {
+      height: 7px;
+      background: rgba(0, 0, 0, 0.42);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 240, 200, 0.22);
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .stat-fill.hp     { background: linear-gradient(90deg, #d94343, #f26c6c); }
+    .stat-fill.hunger { background: linear-gradient(90deg, #d9822b, #f0b14b); }
+    .stat-fill.thirst { background: linear-gradient(90deg, #2d86c4, #63c1f2); }
+    .stat-fill.energy { background: linear-gradient(90deg, #4b9c3d, #84cf55); }
 
     .hud-right {
       display: flex;
@@ -369,8 +642,10 @@
     .hud-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+      font-size: 0.82rem;
       color: #f9e8c3;
     }
 
@@ -378,31 +653,136 @@
       background: rgba(255, 244, 214, 0.13);
       border: 1px solid rgba(201, 157, 91, 0.55);
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       font-weight: 600;
     }
 
+    .hud-btn {
+      background: linear-gradient(180deg, #b87e45 0%, #8e5928 100%);
+      color: #fff8e7;
+      border: 2px solid #e0b36b;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hud-btn:hover {
+      filter: brightness(1.1);
+    }
+
     .lamp-status {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #e6cda0;
+    }
+
+    /* Hotbar Inventaris Bawah */
+    #hotbar {
+      position: fixed;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 6px;
+      background: rgba(46, 29, 14, 0.9);
+      border: 3px solid #c99d5b;
+      border-radius: 14px;
+      padding: 6px 8px;
+      z-index: 12;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    #hotbar.visible {
+      display: flex;
+    }
+
+    .hotbar-slot {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: rgba(255, 244, 214, 0.12);
+      border: 2px solid rgba(201, 157, 91, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+      color: #fff6dc;
+    }
+
+    .hotbar-slot:hover {
+      background: rgba(255, 244, 214, 0.22);
+    }
+
+    .hotbar-slot.active {
+      border-color: #ffe27a;
+      background: rgba(255, 218, 102, 0.26);
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 224, 115, 0.45);
+    }
+
+    .slot-key {
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #dfcaa1;
+    }
+
+    .slot-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .slot-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      margin-top: 2px;
+      max-width: 50px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #f4e2bc;
+    }
+
+    .slot-count {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(28, 17, 7, 0.86);
+      color: #ffe484;
+      padding: 0 4px;
+      border-radius: 5px;
     }
 
     /* Petunjuk kontrol bawah layar */
     #controls-hint {
       position: fixed;
-      bottom: 14px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(42, 27, 14, 0.82);
+      background: rgba(42, 27, 14, 0.84);
       border: 2px solid rgba(201, 157, 91, 0.65);
       border-radius: 999px;
-      padding: 7px 18px;
-      font-size: 0.82rem;
+      padding: 5px 16px;
+      font-size: 0.78rem;
       color: #f6e7c6;
       z-index: 10;
       display: none;
       white-space: nowrap;
       pointer-events: none;
+      max-width: 96vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     #controls-hint.visible {
@@ -412,20 +792,20 @@
     /* Toast pesan interaksi */
     #toast {
       position: fixed;
-      bottom: 58px;
+      bottom: 120px;
       left: 50%;
       transform: translateX(-50%) translateY(12px);
-      background: rgba(49, 31, 15, 0.94);
+      background: rgba(49, 31, 15, 0.95);
       border: 2px solid #e0b36b;
       color: #fff8e6;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 15;
+      z-index: 40;
       text-align: center;
       max-width: 90vw;
     }
@@ -479,14 +859,14 @@
   <!-- ===================================================================
        MODAL PILIHAN MODE (MUDAH / NORMAL / SULIT)
        =================================================================== -->
-  <div id="mode-modal" role="dialog" aria-modal="true" aria-labelledby="mode-modal-title">
+  <div id="mode-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mode-modal-title">
     <div class="modal-box">
       <div class="modal-header">
         <h2 id="mode-modal-title">Pilih Mode Permainan</h2>
         <button id="btn-close-modal" class="modal-close" type="button" aria-label="Tutup">✕</button>
       </div>
       <p class="modal-desc">
-        Setiap mode memengaruhi peluang kemunculan serigala, harga toko, dan kecepatan turunnya kondisi petani.
+        Setiap mode memengaruhi peluang kemunculan serigala, harga beli di toko, dan kecepatan turunnya kondisi petani.
       </p>
       <div id="mode-grid" class="mode-grid">
         <!-- Kartu mode dirender otomatis dari BALANCE_CONFIG.MODES -->
@@ -495,36 +875,134 @@
   </div>
 
   <!-- ===================================================================
+       MODAL SUMUR DESA (ISI PENYIRAM & MINUM LANGSUNG)
+       =================================================================== -->
+  <div id="well-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="well-modal-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h2 id="well-modal-title">⛲ Sumur Air Desa</h2>
+        <button class="modal-close" data-close-modal="well-modal" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p id="well-status-text" class="modal-desc">
+        Air sumur jernih dan sejuk! Pilih aksi yang ingin kamu lakukan:
+      </p>
+      <div class="well-actions">
+        <button id="btn-well-refill" class="btn btn-blue" type="button">🚿 Ambil Air ke Penyiram (Penuh)</button>
+        <button id="btn-well-drink" class="btn btn-primary" type="button">💧 Minum Air Langsung (+45 Haus)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL TOKO DESA LENGKAP
+       =================================================================== -->
+  <div id="shop-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2 id="shop-modal-title">🏪 Toko Desa Lembah Panen</h2>
+        <button class="modal-close" data-close-modal="shop-modal" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="shop-meta-bar">
+        <span id="shop-money-display">💰 Uang: 500 G</span>
+        <span id="shop-barn-display">🐄 Kandang: 0 / 4</span>
+        <span id="shop-mult-display">⚖️ Harga Beli Mode Normal: x1.00</span>
+      </div>
+      <div id="shop-tabs" class="tab-bar">
+        <button class="tab-btn active" data-shop-tab="bibit" type="button">🌱 Bibit</button>
+        <button class="tab-btn" data-shop-tab="ternak" type="button">🐄 Ternak & Pakan</button>
+        <button class="tab-btn" data-shop-tab="konsumsi" type="button">🍎 Makanan & Obat</button>
+        <button class="tab-btn" data-shop-tab="senjata" type="button">⚔️ Senjata</button>
+        <button class="tab-btn" data-shop-tab="perluasan" type="button">🏗️ Perluasan</button>
+        <button class="tab-btn" data-shop-tab="jual" type="button">💰 Jual Panen & Ternak</button>
+      </div>
+      <div id="shop-content" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL TAS / INVENTARIS LENGKAP
+       =================================================================== -->
+  <div id="inventory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inv-modal-title">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2 id="inv-modal-title">🎒 Tas & Inventaris Petani</h2>
+        <button class="modal-close" data-close-modal="inventory-modal" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="shop-meta-bar">
+        <span id="inv-money-display">💰 Uang: 500 G</span>
+        <span id="inv-water-display">🚿 Air Penyiram: 10 / 10</span>
+        <span id="inv-weapon-display">⚔️ Senjata: Belum ada</span>
+      </div>
+      <div id="inventory-content" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
        HUD POJOK ATAS
        =================================================================== -->
   <header id="hud" aria-label="Status Permainan">
-    <!-- Kiri Atas: Jam, Hari & Indikator Siang/Malam -->
-    <div class="hud-panel">
-      <div class="hud-time-row">
-        <div id="hud-phase-icon" class="phase-icon">☀️</div>
-        <div>
-          <div id="hud-clock" class="time-main">Hari 1 • 06:00</div>
-          <div class="time-sub">
-            <span id="hud-phase-badge" class="phase-badge pagi">Pagi</span>
-            <span id="hud-daynight-text">Siang Hari</span>
+    <!-- Kiri Atas: Jam, Hari, Siang/Malam + Uang & Bar Kondisi -->
+    <div class="hud-col">
+      <div class="hud-panel">
+        <div class="hud-time-row">
+          <div id="hud-phase-icon" class="phase-icon">☀️</div>
+          <div>
+            <div id="hud-clock" class="time-main">Hari 1 • 06:00</div>
+            <div class="time-sub">
+              <span id="hud-phase-badge" class="phase-badge pagi">Pagi</span>
+              <span id="hud-daynight-text">Siang Hari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <div class="hud-money-row">
+          <span id="hud-money">💰 500 G</span>
+          <span id="hud-target" class="hud-target">Target: 25.000 G</span>
+        </div>
+        <div class="stat-bars">
+          <div class="stat-item">
+            <div class="stat-label"><span>❤️ HP</span><span id="val-hp">100</span></div>
+            <div class="stat-track"><div id="bar-hp" class="stat-fill hp" style="width:100%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>🍖 Lapar</span><span id="val-hunger">100</span></div>
+            <div class="stat-track"><div id="bar-hunger" class="stat-fill hunger" style="width:100%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>💧 Haus</span><span id="val-thirst">100</span></div>
+            <div class="stat-track"><div id="bar-thirst" class="stat-fill thirst" style="width:100%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>⚡ Energi</span><span id="val-energy">100</span></div>
+            <div class="stat-track"><div id="bar-energy" class="stat-fill energy" style="width:100%"></div></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Kanan Atas: Mode Aktif, Lokasi & Status Lampu Jalan -->
+    <!-- Kanan Atas: Mode Aktif, Lokasi, Senjata, Tombol Tas & Status Lampu -->
     <div class="hud-panel hud-right">
       <div class="hud-meta">
         <span id="hud-mode" class="meta-chip">Mode: Normal</span>
-        <span id="hud-location" class="meta-chip">📍 Luar Rumah</span>
+        <span id="hud-location" class="meta-chip">🌾 Luar Rumah</span>
+        <button id="btn-open-inv" class="hud-btn" type="button">🎒 Tas (I)</button>
+      </div>
+      <div class="hud-meta">
+        <span id="hud-weapon" class="meta-chip">⚔️ Tangan Kosong</span>
+        <span id="hud-farm-count" class="meta-chip">🌱 Petak: 28 • 🐄 0/4</span>
       </div>
       <div id="hud-lamp-status" class="lamp-status">💡 Lampu Jalan: Mati</div>
     </div>
   </header>
 
+  <!-- Hotbar Inventaris Cepat -->
+  <nav id="hotbar" aria-label="Hotbar Inventaris"></nav>
+
   <!-- Petunjuk Kontrol & Toast -->
   <div id="toast" role="status" aria-live="polite"></div>
-  <div id="controls-hint">WASD / Panah: Bergerak • E / Spasi: Interaksi (Pintu, Kasur, Toko, Sumur)</div>
+  <div id="controls-hint">WASD/Panah: Gerak • E/Spasi/Klik: Interaksi (Kebun, Sumur, Ternak, Toko) • 1-9: Slot • F: Pakai • I: Tas</div>
 
   <script>
     /* =====================================================================
@@ -554,13 +1032,144 @@
     };
 
     /* =====================================================================
+       0.5 KATALOG DETAIL TANAMAN, TERNAK, TOKO & PERLUASAN
+       ===================================================================== */
+    const CROP_META = {
+      padi:       { name: 'Padi',       icon: '🌾', sproutColor: '#88c440', matureColor: '#e9c142', waterDuration: 55 },
+      jagung:     { name: 'Jagung',     icon: '🌽', sproutColor: '#69b34c', matureColor: '#f5cb38', waterDuration: 60 },
+      strawberry: { name: 'Strawberry', icon: '🍓', sproutColor: '#56a844', matureColor: '#e63946', waterDuration: 65 },
+      anggur:     { name: 'Anggur',     icon: '🍇', sproutColor: '#4c9a3d', matureColor: '#7b42bc', waterDuration: 70 },
+      kopi:       { name: 'Kopi',       icon: '☕', sproutColor: '#3f8435', matureColor: '#b5312c', waterDuration: 75 }
+    };
+
+    const ANIMAL_META = {
+      ayam: {
+        name: 'Ayam',
+        babyName: 'Anak Ayam',
+        icon: '🐔',
+        babyIcon: '🐥',
+        productId: 'telur',
+        productName: 'Telur Ayam',
+        productIcon: '🥚',
+        productPrice: 45,
+        productSec: 45,
+        feedDuration: 85
+      },
+      kambing: {
+        name: 'Kambing',
+        babyName: 'Anak Kambing',
+        icon: '🐐',
+        babyIcon: '🐐',
+        productId: 'susu_kambing',
+        productName: 'Susu Kambing',
+        productIcon: '🥛',
+        productPrice: 110,
+        productSec: 70,
+        feedDuration: 105
+      },
+      sapi: {
+        name: 'Sapi',
+        babyName: 'Anak Sapi',
+        icon: '🐄',
+        babyIcon: '🐮',
+        productId: 'susu_sapi',
+        productName: 'Susu Sapi',
+        productIcon: '🍼',
+        productPrice: 210,
+        productSec: 90,
+        feedDuration: 125
+      }
+    };
+
+    const PRODUCT_META = {
+      telur:        { name: 'Telur Ayam',   icon: '🥚', sellPrice: 45 },
+      susu_kambing: { name: 'Susu Kambing', icon: '🥛', sellPrice: 110 },
+      susu_sapi:    { name: 'Susu Sapi',    icon: '🍼', sellPrice: 210 }
+    };
+
+    const SHOP_ITEMS = {
+      feed: {
+        id: 'pakan',
+        name: 'Pakan Ternak',
+        icon: '🧺',
+        basePrice: 15,
+        desc: 'Memberi makan Ayam, Kambing, atau Sapi agar tumbuh dewasa & menghasilkan produk.'
+      },
+      foods: [
+        { id: 'roti',       name: 'Roti Desa',          icon: '🍞', basePrice: 35,  hunger: 35, thirst: 0,  energy: 15, hp: 0,  desc: '+35 Lapar, +15 Energi' },
+        { id: 'sup_sayur',  name: 'Sup Sayur Hangat',   icon: '🍲', basePrice: 75,  hunger: 65, thirst: 20, energy: 35, hp: 5,  desc: '+65 Lapar, +20 Haus, +35 Energi, +5 HP' },
+        { id: 'nasi_bakar', name: 'Nasi Bakar Spesial', icon: '🍱', basePrice: 130, hunger: 100, thirst: 10, energy: 65, hp: 15, desc: '+100 Lapar, +10 Haus, +65 Energi, +15 HP' }
+      ],
+      medicines: [
+        { id: 'herbal',     name: 'Ramuan Herbal',      icon: '🌿', basePrice: 60,  hp: 35, energy: 10, desc: 'Memulihkan +35 HP & +10 Energi' },
+        { id: 'obat_super', name: 'Obat Luka Super',    icon: '🧪', basePrice: 140, hp: 85, energy: 20, desc: 'Memulihkan +85 HP & +20 Energi' }
+      ],
+      weapons: [
+        { id: 'ketapel', name: 'Ketapel Kayu',       icon: '🪃', basePrice: 180,  damage: 18, range: 'Jauh',   desc: 'Serangan 18 DMG (Jarak Jauh)' },
+        { id: 'sabit',   name: 'Sabit Besi',         icon: '🪓', basePrice: 420,  damage: 34, range: 'Dekat',  desc: 'Serangan 34 DMG (Cepat)' },
+        { id: 'tombak',  name: 'Tombak Pemburu',     icon: '🔱', basePrice: 850,  damage: 56, range: 'Sedang', desc: 'Serangan 56 DMG (Efektif lawan Serigala)' },
+        { id: 'pedang',  name: 'Pedang Baja Lembah', icon: '⚔️', basePrice: 1500, damage: 85, range: 'Dekat',  desc: 'Serangan 85 DMG (Senjata Terkuat)' }
+      ]
+    };
+
+    const EXPANSIONS = {
+      farm_ext_1: {
+        id: 'farm_ext_1',
+        type: 'farm',
+        name: 'Perluasan Kebun Barat',
+        icon: '🌱',
+        basePrice: 450,
+        plotsAdded: 12,
+        desc: 'Membuka 12 petak tanah baru di sisi barat daya desa.',
+        area: { col: 3, row: 25, w: 6, h: 5 },
+        plotBounds: { colStart: 4, colCount: 4, rowStart: 26, rowCount: 3 }
+      },
+      farm_ext_2: {
+        id: 'farm_ext_2',
+        type: 'farm',
+        name: 'Perluasan Kebun Timur',
+        icon: '🌾',
+        basePrice: 950,
+        plotsAdded: 12,
+        desc: 'Membuka 12 petak tanah subur tambahan di selatan kebun awal.',
+        area: { col: 10, row: 25, w: 5, h: 5 },
+        plotBounds: { colStart: 11, colCount: 4, rowStart: 26, rowCount: 3 }
+      },
+      barn_ext_1: {
+        id: 'barn_ext_1',
+        type: 'barn',
+        name: 'Kandang Ternak Baru I',
+        icon: '🏚️',
+        basePrice: 800,
+        capacityAdded: 4,
+        desc: 'Membangun kandang & padang baru (+4 kapasitas ternak).',
+        area: { col: 19, row: 25, w: 6, h: 5 },
+        wanderBounds: { minX: 19.8, maxX: 24.2, minY: 27.1, maxY: 29.2 }
+      },
+      barn_ext_2: {
+        id: 'barn_ext_2',
+        type: 'barn',
+        name: 'Kandang Ternak Baru II',
+        icon: '🏡',
+        basePrice: 1650,
+        capacityAdded: 6,
+        desc: 'Membangun kandang besar di tenggara (+6 kapasitas ternak).',
+        area: { col: 26, row: 25, w: 6, h: 5 },
+        wanderBounds: { minX: 26.8, maxX: 31.2, minY: 27.1, maxY: 29.2 }
+      }
+    };
+
+    const BASE_BARN_CAPACITY = 4;
+    const WATER_CAN_MAX = 10;
+
+    /* =====================================================================
        1. KONSTANTA DUNIA & REFERENSI DOM
        ===================================================================== */
     const TILE_SIZE = 48;
 
-    // Ukuran peta luar ruangan (Outdoor)
+    // Ukuran peta luar ruangan (Outdoor) — diperluas ke selatan untuk zona perluasan lahan & kandang
     const WORLD_COLS = 36;
-    const WORLD_ROWS = 26;
+    const WORLD_ROWS = 32;
     const WORLD_WIDTH = WORLD_COLS * TILE_SIZE;
     const WORLD_HEIGHT = WORLD_ROWS * TILE_SIZE;
 
@@ -570,9 +1179,6 @@
     const HOUSE_WIDTH = HOUSE_COLS * TILE_SIZE;
     const HOUSE_HEIGHT = HOUSE_ROWS * TILE_SIZE;
 
-    // 1 detik dunia nyata * TIME_SCALE = GAME_MINUTES_PER_REAL_SEC menit in-game
-    // Default 1.0 -> 24 menit real-time untuk 1 hari penuh (06:00 -> 06:00).
-    // Naikkan BALANCE_CONFIG.TIME_SCALE (misal 15-30) untuk mempercepat pengujian siklus siang/malam.
     const GAME_MINUTES_PER_REAL_SEC = 1.0;
 
     // Referensi elemen DOM
@@ -589,121 +1195,221 @@
       modeModal: document.getElementById('mode-modal'),
       modeGrid: document.getElementById('mode-grid'),
       btnCloseModal: document.getElementById('btn-close-modal'),
+      wellModal: document.getElementById('well-modal'),
+      wellStatusText: document.getElementById('well-status-text'),
+      btnWellRefill: document.getElementById('btn-well-refill'),
+      btnWellDrink: document.getElementById('btn-well-drink'),
+      shopModal: document.getElementById('shop-modal'),
+      shopTabs: document.getElementById('shop-tabs'),
+      shopContent: document.getElementById('shop-content'),
+      shopMoneyDisplay: document.getElementById('shop-money-display'),
+      shopBarnDisplay: document.getElementById('shop-barn-display'),
+      shopMultDisplay: document.getElementById('shop-mult-display'),
+      inventoryModal: document.getElementById('inventory-modal'),
+      inventoryContent: document.getElementById('inventory-content'),
+      invMoneyDisplay: document.getElementById('inv-money-display'),
+      invWaterDisplay: document.getElementById('inv-water-display'),
+      invWeaponDisplay: document.getElementById('inv-weapon-display'),
       hud: document.getElementById('hud'),
       hudClock: document.getElementById('hud-clock'),
       hudPhaseIcon: document.getElementById('hud-phase-icon'),
       hudPhaseBadge: document.getElementById('hud-phase-badge'),
       hudDayNightText: document.getElementById('hud-daynight-text'),
+      hudMoney: document.getElementById('hud-money'),
+      hudTarget: document.getElementById('hud-target'),
+      valHp: document.getElementById('val-hp'),
+      valHunger: document.getElementById('val-hunger'),
+      valThirst: document.getElementById('val-thirst'),
+      valEnergy: document.getElementById('val-energy'),
+      barHp: document.getElementById('bar-hp'),
+      barHunger: document.getElementById('bar-hunger'),
+      barThirst: document.getElementById('bar-thirst'),
+      barEnergy: document.getElementById('bar-energy'),
       hudMode: document.getElementById('hud-mode'),
       hudLocation: document.getElementById('hud-location'),
+      hudWeapon: document.getElementById('hud-weapon'),
+      hudFarmCount: document.getElementById('hud-farm-count'),
       hudLampStatus: document.getElementById('hud-lamp-status'),
+      btnOpenInv: document.getElementById('btn-open-inv'),
+      hotbar: document.getElementById('hotbar'),
       controlsHint: document.getElementById('controls-hint'),
       toast: document.getElementById('toast'),
       fadeOverlay: document.getElementById('fade-overlay')
     };
 
     /* =====================================================================
-       2. STRUKTUR STATE UTAMA GAME (SIAP DIKEMBANGKAN TAHAP BERIKUTNYA)
+       2. STRUKTUR STATE UTAMA GAME
        ===================================================================== */
     const gameState = {
-      // Layar aktif: 'title' | 'playing'
-      screen: 'title',
-
-      // Adegan aktif: 'outdoor' | 'house'
-      scene: 'outdoor',
-
-      // Mode kesulitan terpilih ('mudah' | 'normal' | 'sulit')
+      screen: 'title',       // 'title' | 'playing'
+      scene: 'outdoor',      // 'outdoor' | 'house'
       selectedMode: 'normal',
+      activeShopTab: 'bibit',
+      winCelebrated: false,
 
-      // Sistem Waktu (dalam menit: 0 - 1439, mulai pukul 06:00 = 360 menit)
       time: {
         day: 1,
-        minutes: 6 * 60, // 06:00 pagi
-        phase: 'pagi',   // 'pagi' | 'siang' | 'sore' | 'malam'
+        minutes: 6 * 60,     // 06:00 pagi
+        phase: 'pagi',
         isNight: false
       },
 
-      // Status Pencahayaan & Lampu Jalan otomatis
       lighting: {
-        lampsOn: false,  // Otomatis true saat malam (18:00 - 05:59), false saat pagi (06:00 - 17:59)
+        lampsOn: false,
         darkness: 0,
         ambientRGB: [15, 24, 52]
       },
 
-      // Data Pemain
       player: {
         x: 7.5 * TILE_SIZE,
         y: 8.8 * TILE_SIZE,
         width: 28,
-        height: 22,      // Hitbox kaki agar pergerakan terasa natural secara top-down
-        speed: 190,      // Piksel per detik
-        dir: 'down',     // 'up' | 'down' | 'left' | 'right'
+        height: 22,
+        speed: 190,
+        dir: 'down',
         isMoving: false,
         animTimer: 0,
-        // Posisi kembali saat keluar dari rumah
         outdoorReturnX: 7.5 * TILE_SIZE,
         outdoorReturnY: 8.8 * TILE_SIZE
       },
 
-      // Kamera mengikuti pemain
       camera: {
         x: 0,
         y: 0,
         smooth: 0.14
       },
 
-      // Status transisi adegan (masuk/keluar rumah, tidur)
       transition: {
         active: false
       },
 
-      // Objek interaktif terdekat saat ini (untuk menampilkan prompt [E])
       activeInteractable: null,
+      hoveredWorldPos: { x: 0, y: 0 },
 
-      // Placeholder state ekonomi, kondisi, kebun, ternak & musuh (untuk tahap pengembangan berikutnya)
       economy: {
         money: 500,
         targetMoney: BALANCE_CONFIG.WIN_TARGET_MONEY
       },
+
       survival: {
+        hp: 100,
+        maxHp: 100,
         hunger: 100,
         thirst: 100,
         energy: 100
       },
+
+      // Sistem Inventaris Lengkap
       inventory: {
-        seeds: {},
-        harvest: {},
-        tools: ['cangkul', 'penyiram']
+        selectedSlot: 0, // Indeks 0..8 di hotbar
+        waterCan: WATER_CAN_MAX,
+        maxWaterCan: WATER_CAN_MAX,
+        feed: 2,
+        seeds: {
+          padi: 4,
+          jagung: 0,
+          strawberry: 0,
+          anggur: 0,
+          kopi: 0
+        },
+        harvest: {
+          padi: 0,
+          jagung: 0,
+          strawberry: 0,
+          anggur: 0,
+          kopi: 0
+        },
+        products: {
+          telur: 0,
+          susu_kambing: 0,
+          susu_sapi: 0
+        },
+        foods: {
+          roti: 1,
+          sup_sayur: 0,
+          nasi_bakar: 0
+        },
+        medicines: {
+          herbal: 0,
+          obat_super: 0
+        },
+        weapons: [],        // ID senjata yang dimiliki
+        equippedWeapon: null
       },
-      farmPlots: [], // Diisi petak tanah kebun awal saat inisialisasi
-      animals: [],   // Siap untuk ayam, kambing, sapi
-      wolves: []     // Siap untuk sistem ancaman serigala
+
+      // Status perluasan lahan & kandang
+      expansions: {
+        farm_ext_1: false,
+        farm_ext_2: false,
+        barn_ext_1: false,
+        barn_ext_2: false
+      },
+
+      farmPlots: [],
+      animals: [],
+      nextAnimalId: 1,
+      wolves: []
     };
 
-    // State tombol input keyboard
-    const keys = {
-      up: false,
-      down: false,
-      left: false,
-      right: false
-    };
+    const HOTBAR_SLOTS = [
+      { id: 'watering_can', type: 'tool',     label: 'Penyiram', icon: '🚿' },
+      { id: 'padi',         type: 'seed',     label: 'Padi',     icon: '🌾' },
+      { id: 'jagung',       type: 'seed',     label: 'Jagung',   icon: '🌽' },
+      { id: 'strawberry',   type: 'seed',     label: 'Strawb.',  icon: '🍓' },
+      { id: 'anggur',       type: 'seed',     label: 'Anggur',   icon: '🍇' },
+      { id: 'kopi',         type: 'seed',     label: 'Kopi',     icon: '☕' },
+      { id: 'pakan',        type: 'feed',     label: 'Pakan',    icon: '🧺' },
+      { id: 'food_quick',   type: 'food',     label: 'Makanan',  icon: '🍞' },
+      { id: 'med_quick',    type: 'medicine', label: 'Obat HP',  icon: '🧪' }
+    ];
 
-    // Timer internal untuk animasi latar title screen & efek lingkungan
+    const keys = { up: false, down: false, left: false, right: false };
     let globalAnimTime = 0;
     let toastTimeout = null;
 
-    /**
-     * Mengambil konfigurasi multiplier aktif berdasarkan selectedMode.
-     */
     function getActiveModeConfig() {
       return BALANCE_CONFIG.MODES[gameState.selectedMode] || BALANCE_CONFIG.MODES.normal;
+    }
+
+    function getBuyPrice(basePrice) {
+      return Math.max(1, Math.round(basePrice * getActiveModeConfig().shopPriceMult));
+    }
+
+    function formatMoney(val) {
+      return `${Math.floor(val).toLocaleString('id-ID')} G`;
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      if (s < 60) return `${s} dtk`;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return rem === 0 ? `${m} mnt` : `${m} mnt ${rem} dtk`;
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function isAnyModalOpen() {
+      return (
+        dom.modeModal.classList.contains('open') ||
+        dom.wellModal.classList.contains('open') ||
+        dom.shopModal.classList.contains('open') ||
+        dom.inventoryModal.classList.contains('open')
+      );
+    }
+
+    function closeAllModals() {
+      dom.modeModal.classList.remove('open');
+      dom.wellModal.classList.remove('open');
+      dom.shopModal.classList.remove('open');
+      dom.inventoryModal.classList.remove('open');
     }
 
     /* =====================================================================
        3. DEFINISI PETA, AREA, COLLIDER, LAMPU JALAN & INTERAKTIF
        ===================================================================== */
-
-    // Definisi jalanan (tiles) untuk dirender dengan tekstur jalan tanah/batu
     const OUTDOOR_ROADS = [
       // Jalan utama horizontal desa
       { col: 2, row: 13, w: 32, h: 2 },
@@ -716,22 +1422,26 @@
       // Cabang ke Kebun Awal
       { col: 9, row: 15, w: 2, h: 2 },
       // Cabang ke Area Kandang
-      { col: 22, row: 15, w: 2, h: 2 }
+      { col: 22, row: 15, w: 2, h: 2 },
+      // Jalan poros selatan menuju area perluasan kebun & kandang baru
+      { col: 16, row: 15, w: 2, h: 14 },
+      // Lorong cabang ke zona perluasan barat & timur
+      { col: 6, row: 23.4, w: 23, h: 1.2 }
     ];
 
-    // Daftar Lampu Jalan (otomatis menyala malam hari & mati pagi hari)
     const STREET_LAMPS = [
-      { id: 'lamp-1', x: 3.5 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
-      { id: 'lamp-2', x: 6.3 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
-      { id: 'lamp-3', x: 13.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
-      { id: 'lamp-4', x: 18.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
-      { id: 'lamp-5', x: 25.3 * TILE_SIZE, y: 12.4 * TILE_SIZE },
-      { id: 'lamp-6', x: 31.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
-      { id: 'lamp-7', x: 8.3 * TILE_SIZE,  y: 15.5 * TILE_SIZE },
-      { id: 'lamp-8', x: 21.3 * TILE_SIZE, y: 15.5 * TILE_SIZE }
+      { id: 'lamp-1',  x: 3.5 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
+      { id: 'lamp-2',  x: 6.3 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
+      { id: 'lamp-3',  x: 13.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-4',  x: 18.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-5',  x: 25.3 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-6',  x: 31.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-7',  x: 8.3 * TILE_SIZE,  y: 15.5 * TILE_SIZE },
+      { id: 'lamp-8',  x: 21.3 * TILE_SIZE, y: 15.5 * TILE_SIZE },
+      { id: 'lamp-9',  x: 15.5 * TILE_SIZE, y: 23.2 * TILE_SIZE },
+      { id: 'lamp-10', x: 18.5 * TILE_SIZE, y: 23.2 * TILE_SIZE }
     ];
 
-    // Area penting (digunakan untuk rendering, batas area & referensi tahap berikutnya)
     const OUTDOOR_AREAS = {
       house:   { x: 4 * TILE_SIZE,  y: 3 * TILE_SIZE,  w: 7 * TILE_SIZE,  h: 5 * TILE_SIZE },
       shop:    { x: 23 * TILE_SIZE, y: 3 * TILE_SIZE,  w: 8 * TILE_SIZE,  h: 5 * TILE_SIZE },
@@ -741,7 +1451,13 @@
       barn:    { x: 26 * TILE_SIZE, y: 16 * TILE_SIZE, w: 5 * TILE_SIZE,  h: 4 * TILE_SIZE }
     };
 
-    // Collider statis di luar ruangan (AABB: x, y, w, h)
+    const BASE_PASTURE_BOUNDS = {
+      minX: 20.1,
+      maxX: 25.4,
+      minY: 19.4,
+      maxY: 22.1
+    };
+
     const OUTDOOR_COLLIDERS = [
       // Batas hutan sekeliling peta
       { x: 0, y: 0, w: WORLD_WIDTH, h: 2 * TILE_SIZE },
@@ -749,7 +1465,7 @@
       { x: 0, y: 0, w: 2 * TILE_SIZE, h: WORLD_HEIGHT },
       { x: (WORLD_COLS - 2) * TILE_SIZE, y: 0, w: 2 * TILE_SIZE, h: WORLD_HEIGHT },
 
-      // Rumah Pemain (badan bangunan)
+      // Rumah Pemain
       { x: 4 * TILE_SIZE, y: 3.3 * TILE_SIZE, w: 7 * TILE_SIZE, h: 4.5 * TILE_SIZE },
 
       // Toko Desa
@@ -758,14 +1474,14 @@
       // Sumur Desa
       { x: 15.1 * TILE_SIZE, y: 9.2 * TILE_SIZE, w: 1.8 * TILE_SIZE, h: 1.6 * TILE_SIZE },
 
-      // Pagar Kebun Awal (pintu masuk terbuka di kolom 9-10 baris 17)
+      // Pagar Kebun Awal (pintu masuk di kolom 9-10 baris 17)
       { x: 4 * TILE_SIZE,  y: 17 * TILE_SIZE, w: 5 * TILE_SIZE,  h: 14 },
       { x: 11 * TILE_SIZE, y: 17 * TILE_SIZE, w: 4 * TILE_SIZE,  h: 14 },
       { x: 4 * TILE_SIZE,  y: 22.7 * TILE_SIZE, w: 11 * TILE_SIZE, h: 14 },
       { x: 4 * TILE_SIZE,  y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
       { x: 14.7 * TILE_SIZE, y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
 
-      // Pagar Kandang & Bangunan Lumbung (pintu masuk terbuka di kolom 22-23 baris 17)
+      // Pagar Kandang & Bangunan Lumbung (pintu masuk di kolom 22-23 baris 17)
       { x: 19 * TILE_SIZE, y: 17 * TILE_SIZE, w: 3 * TILE_SIZE, h: 14 },
       { x: 24 * TILE_SIZE, y: 17 * TILE_SIZE, w: 2 * TILE_SIZE, h: 14 },
       { x: 19 * TILE_SIZE, y: 22.7 * TILE_SIZE, w: 12 * TILE_SIZE, h: 14 },
@@ -778,7 +1494,6 @@
       ...STREET_LAMPS.map(l => ({ x: l.x - 8, y: l.y - 6, w: 16, h: 14 }))
     ];
 
-    // Daftar objek interaktif di luar ruangan
     const OUTDOOR_INTERACTABLES = [
       {
         id: 'enter-house',
@@ -792,64 +1507,51 @@
         id: 'shop-door',
         x: 27 * TILE_SIZE,
         y: 8.0 * TILE_SIZE,
-        radius: 62,
-        label: '[E] Toko Desa',
-        action: () => {
-          const mult = getActiveModeConfig().shopPriceMult;
-          showToast(`Toko Desa (Pengali Harga Mode ${capitalize(gameState.selectedMode)}: x${mult.toFixed(2)}) — Siap untuk transaksi di tahap berikutnya.`);
-        }
+        radius: 68,
+        label: '[E] Buka Toko Desa',
+        action: () => openShopModal('bibit')
       },
       {
         id: 'well-interact',
         x: 16 * TILE_SIZE,
         y: 10.6 * TILE_SIZE,
-        radius: 66,
-        label: '[E] Sumur Air',
-        action: () => {
-          showToast('Sumur Desa — Air jernih dan segar! Siap untuk isi penyiram & minum.');
-        }
+        radius: 72,
+        label: '[E] Sumur (Isi Air / Minum)',
+        action: () => openWellModal()
       },
       {
         id: 'farm-sign',
         x: 8.3 * TILE_SIZE,
         y: 17.3 * TILE_SIZE,
-        radius: 52,
-        label: '[E] Papan Kebun',
+        radius: 50,
+        label: '[E] Info Kebun',
         action: () => {
-          showToast(`Kebun Awal (${gameState.farmPlots.length} petak tanah siap tanam: Padi, Jagung, Strawberry, Anggur, Kopi).`);
+          const planted = gameState.farmPlots.filter(p => p.cropType).length;
+          const ready = gameState.farmPlots.filter(p => isPlotReady(p)).length;
+          showToast(`Kebun: ${gameState.farmPlots.length} petak (${planted} ditanam, ${ready} siap panen).`);
         }
       },
       {
         id: 'barn-door',
         x: 28 * TILE_SIZE,
         y: 20.1 * TILE_SIZE,
-        radius: 62,
-        label: '[E] Area Kandang',
-        action: () => {
-          showToast('Area Kandang — Siap menampung Ayam, Kambing, dan Sapi.');
-        }
+        radius: 66,
+        label: '[E] Beri Pakan Semua Ternak',
+        action: () => feedAllHungryAnimals()
       }
     ];
 
-    // Collider interior rumah pemain
     const HOUSE_COLLIDERS = [
-      // Dinding keliling interior
       { x: 0, y: 0, w: HOUSE_WIDTH, h: 2 * TILE_SIZE },
       { x: 0, y: HOUSE_HEIGHT - 16, w: HOUSE_WIDTH, h: 16 },
       { x: 0, y: 0, w: 16, h: HOUSE_HEIGHT },
       { x: HOUSE_WIDTH - 16, y: 0, w: 16, h: HOUSE_HEIGHT },
-
-      // Tempat Tidur (kiri atas)
       { x: 1 * TILE_SIZE, y: 2.1 * TILE_SIZE, w: 2 * TILE_SIZE, h: 2.2 * TILE_SIZE },
-      // Rak Buku / Lemari (kanan atas)
       { x: 9 * TILE_SIZE, y: 1.7 * TILE_SIZE, w: 2 * TILE_SIZE, h: 1.1 * TILE_SIZE },
-      // Meja Makan & Kursi (kanan tengah)
       { x: 7.4 * TILE_SIZE, y: 4.3 * TILE_SIZE, w: 2.4 * TILE_SIZE, h: 1.6 * TILE_SIZE },
-      // Peti Penyimpanan (kiri bawah)
       { x: 1 * TILE_SIZE, y: 5.4 * TILE_SIZE, w: 1.3 * TILE_SIZE, h: 1.0 * TILE_SIZE }
     ];
 
-    // Objek interaktif interior rumah pemain
     const HOUSE_INTERACTABLES = [
       {
         id: 'exit-house',
@@ -872,28 +1574,20 @@
         x: 1.8 * TILE_SIZE,
         y: 5.9 * TILE_SIZE,
         radius: 56,
-        label: '[E] Peti Penyimpanan',
-        action: () => showToast('Peti Penyimpanan — Siap menyimpan hasil panen & perlengkapan.')
+        label: '[E] Buka Tas & Inventaris',
+        action: () => openInventoryModal()
       }
     ];
 
-    // Dekorasi pohon dan bunga statis (dihasilkan deterministik agar stabil setiap frame)
     const DECOR_TREES = [];
     const DECOR_FLOWERS = [];
 
     function initWorldProps() {
-      // Inisialisasi petak tanah kebun awal (7 kolom x 4 baris = 28 petak)
+      // Petak tanah kebun awal (7 kolom x 4 baris = 28 petak)
       gameState.farmPlots = [];
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 7; c++) {
-          gameState.farmPlots.push({
-            id: `plot-${c}-${r}`,
-            col: 6 + c,
-            row: 18 + r,
-            cropType: null,
-            growthSec: 0,
-            watered: false
-          });
+          gameState.farmPlots.push(createFarmPlot(`plot-base-${c}-${r}`, 6 + c, 18 + r));
         }
       }
 
@@ -913,7 +1607,8 @@
       const flowerColors = ['#fff275', '#ff99c8', '#ffffff', '#8ecae6'];
       const spots = [
         [3, 9], [5, 10], [12, 5], [13, 7], [19, 5], [20, 9], [32, 6], [32, 10],
-        [3, 18], [16, 17], [17, 21], [32, 18], [32, 22], [12, 10], [21, 7]
+        [3, 18], [18, 18], [18, 21], [32, 18], [32, 22], [12, 10], [21, 7],
+        [2, 26], [33, 27]
       ];
       spots.forEach(([c, r], idx) => {
         DECOR_FLOWERS.push({
@@ -924,16 +1619,517 @@
       });
     }
 
+    function createFarmPlot(id, col, row) {
+      return {
+        id,
+        col,
+        row,
+        cropType: null,
+        growthSec: 0,
+        watered: false,
+        waterTimer: 0
+      };
+    }
+
+    function getActiveColliders() {
+      if (gameState.scene === 'house') return HOUSE_COLLIDERS;
+      const list = [...OUTDOOR_COLLIDERS];
+      // Tambahkan bangunan kandang kecil pada perluasan kandang yang sudah dibeli
+      if (gameState.expansions.barn_ext_1) {
+        list.push({ x: 19.3 * TILE_SIZE, y: 25.1 * TILE_SIZE, w: 5.4 * TILE_SIZE, h: 1.5 * TILE_SIZE });
+      }
+      if (gameState.expansions.barn_ext_2) {
+        list.push({ x: 26.3 * TILE_SIZE, y: 25.1 * TILE_SIZE, w: 5.4 * TILE_SIZE, h: 1.5 * TILE_SIZE });
+      }
+      return list;
+    }
+
     /* =====================================================================
-       4. UI: MODAL PILIHAN MODE, HUD & NOTIFIKASI
+       4. SISTEM KEBUN, SUMUR, PERLUASAN, PETERNAKAN & INVENTARIS
        ===================================================================== */
-    function capitalize(str) {
-      return str.charAt(0).toUpperCase() + str.slice(1);
+    function isPlotReady(plot) {
+      if (!plot || !plot.cropType) return false;
+      const cfg = BALANCE_CONFIG.CROPS[plot.cropType];
+      return plot.growthSec >= cfg.growSec;
+    }
+
+    function getSelectedHotbarSlot() {
+      return HOTBAR_SLOTS[gameState.inventory.selectedSlot] || HOTBAR_SLOTS[0];
+    }
+
+    function getFirstAvailableFood() {
+      return SHOP_ITEMS.foods.find(f => (gameState.inventory.foods[f.id] || 0) > 0) || null;
+    }
+
+    function getFirstAvailableMedicine() {
+      return SHOP_ITEMS.medicines.find(m => (gameState.inventory.medicines[m.id] || 0) > 0) || null;
+    }
+
+    function getTotalFoodsCount() {
+      return Object.values(gameState.inventory.foods).reduce((a, b) => a + b, 0);
+    }
+
+    function getTotalMedicinesCount() {
+      return Object.values(gameState.inventory.medicines).reduce((a, b) => a + b, 0);
+    }
+
+    function getMaxAnimalCapacity() {
+      let cap = BASE_BARN_CAPACITY;
+      if (gameState.expansions.barn_ext_1) cap += EXPANSIONS.barn_ext_1.capacityAdded;
+      if (gameState.expansions.barn_ext_2) cap += EXPANSIONS.barn_ext_2.capacityAdded;
+      return cap;
+    }
+
+    function getUnlockedPastureZones() {
+      const zones = [{ id: 'base', capacity: BASE_BARN_CAPACITY, bounds: BASE_PASTURE_BOUNDS }];
+      if (gameState.expansions.barn_ext_1) {
+        zones.push({ id: 'barn_ext_1', capacity: EXPANSIONS.barn_ext_1.capacityAdded, bounds: EXPANSIONS.barn_ext_1.wanderBounds });
+      }
+      if (gameState.expansions.barn_ext_2) {
+        zones.push({ id: 'barn_ext_2', capacity: EXPANSIONS.barn_ext_2.capacityAdded, bounds: EXPANSIONS.barn_ext_2.wanderBounds });
+      }
+      return zones;
     }
 
     /**
-     * Merender pilihan mode (Mudah, Normal, Sulit) ke dalam modal dari BALANCE_CONFIG.MODES.
+     * Memeriksa apakah target kemenangan uang sudah tercapai.
      */
+    function checkWinTarget() {
+      if (!gameState.winCelebrated && gameState.economy.money >= gameState.economy.targetMoney) {
+        gameState.winCelebrated = true;
+        showToast(`🎉 Selamat! Kamu mencapai target ${formatMoney(gameState.economy.targetMoney)} di Lembah Panen!`);
+      }
+    }
+
+    /**
+     * Interaksi pada satu petak kebun (Panen -> Siram -> Tanam -> Info).
+     */
+    function interactWithFarmPlot(plot) {
+      if (!plot) return;
+
+      // 1. Jika tanaman sudah siap panen -> langsung panen!
+      if (isPlotReady(plot)) {
+        const cropKey = plot.cropType;
+        const meta = CROP_META[cropKey];
+        gameState.inventory.harvest[cropKey] = (gameState.inventory.harvest[cropKey] || 0) + 1;
+        plot.cropType = null;
+        plot.growthSec = 0;
+        plot.watered = false;
+        plot.waterTimer = 0;
+        gameState.survival.energy = Math.max(0, gameState.survival.energy - 1.5);
+        renderHotbar();
+        showToast(`${meta.icon} Berhasil memanen ${meta.name}! (Total di tas: ${gameState.inventory.harvest[cropKey]})`);
+        return;
+      }
+
+      const activeSlot = getSelectedHotbarSlot();
+
+      // 2. Jika petak masih kosong -> tanam bibit yang sedang dipilih
+      if (!plot.cropType) {
+        let seedKey = null;
+        if (activeSlot.type === 'seed' && (gameState.inventory.seeds[activeSlot.id] || 0) > 0) {
+          seedKey = activeSlot.id;
+        } else {
+          // Jika slot bukan bibit, informasikan atau cek apakah player tidak punya bibit sama sekali
+          const anySeed = Object.keys(gameState.inventory.seeds).find(k => gameState.inventory.seeds[k] > 0);
+          if (activeSlot.type === 'seed') {
+            showToast(`Stok bibit ${CROP_META[activeSlot.id].name} habis! Beli di Toko Desa.`);
+            return;
+          }
+          if (!anySeed) {
+            showToast('Tidak ada bibit di tas! Beli bibit di Toko Desa terlebih dahulu.');
+            return;
+          }
+          showToast('Pilih slot Bibit (tombol 2-6) di hotbar untuk menanam di petak ini.');
+          return;
+        }
+
+        gameState.inventory.seeds[seedKey] -= 1;
+        plot.cropType = seedKey;
+        plot.growthSec = 0;
+        plot.watered = false;
+        plot.waterTimer = 0;
+        gameState.survival.energy = Math.max(0, gameState.survival.energy - 1.5);
+        renderHotbar();
+        showToast(`${CROP_META[seedKey].icon} Menanam bibit ${CROP_META[seedKey].name}. Jangan lupa disiram agar tumbuh!`);
+        return;
+      }
+
+      // 3. Jika sudah ada tanaman & status KERING -> siram pakai Penyiram
+      if (!plot.watered) {
+        if (gameState.inventory.waterCan <= 0) {
+          showToast('🚿 Air di penyiram habis! Pergi ke Sumur Desa untuk mengisi air.');
+          return;
+        }
+        const meta = CROP_META[plot.cropType];
+        gameState.inventory.waterCan -= 1;
+        plot.watered = true;
+        plot.waterTimer = meta.waterDuration;
+        gameState.survival.energy = Math.max(0, gameState.survival.energy - 1);
+        renderHotbar();
+        showToast(`💧 Menyiram ${meta.name}! (Air penyiram tersisa: ${gameState.inventory.waterCan}/${gameState.inventory.maxWaterCan})`);
+        return;
+      }
+
+      // 4. Jika sudah tersiram & masih tumbuh -> tampilkan progres
+      const cfg = BALANCE_CONFIG.CROPS[plot.cropType];
+      const meta = CROP_META[plot.cropType];
+      const pct = Math.min(99, Math.floor((plot.growthSec / cfg.growSec) * 100));
+      const rem = Math.max(1, cfg.growSec - plot.growthSec);
+      showToast(`${meta.icon} ${meta.name}: ${pct}% (Tersiram, sisa ~${formatDuration(rem)})`);
+    }
+
+    /**
+     * Memperbarui pertumbuhan seluruh tanaman di kebun setiap frame.
+     */
+    function updateCrops(dt) {
+      if (gameState.screen !== 'playing') return;
+      const scaledDt = dt * BALANCE_CONFIG.TIME_SCALE;
+
+      for (const plot of gameState.farmPlots) {
+        if (!plot.cropType) continue;
+        const cfg = BALANCE_CONFIG.CROPS[plot.cropType];
+        if (plot.growthSec >= cfg.growSec) continue;
+
+        if (plot.watered) {
+          plot.growthSec = Math.min(cfg.growSec, plot.growthSec + scaledDt);
+          plot.waterTimer -= scaledDt;
+          if (plot.waterTimer <= 0 && plot.growthSec < cfg.growSec) {
+            plot.watered = false;
+            plot.waterTimer = 0;
+          }
+        }
+      }
+    }
+
+    /**
+     * Interaksi Sumur: Isi Penyiram & Minum Langsung.
+     */
+    function openWellModal() {
+      dom.wellStatusText.textContent =
+        `Air Penyiram saat ini: ${gameState.inventory.waterCan}/${gameState.inventory.maxWaterCan} • Haus: ${Math.round(gameState.survival.thirst)}/100.`;
+      dom.wellModal.classList.add('open');
+      clearMovementKeys();
+    }
+
+    function wellRefillWaterCan() {
+      gameState.inventory.waterCan = gameState.inventory.maxWaterCan;
+      renderHotbar();
+      dom.wellModal.classList.remove('open');
+      showToast(`🚿 Penyiram diisi penuh (${gameState.inventory.waterCan}/${gameState.inventory.maxWaterCan}) dari Sumur!`);
+    }
+
+    function wellDrinkDirectly() {
+      gameState.survival.thirst = Math.min(100, gameState.survival.thirst + 45);
+      gameState.survival.energy = Math.min(100, gameState.survival.energy + 8);
+      dom.wellModal.classList.remove('open');
+      updateHUD();
+      showToast('💧 Segarnya air sumur! Haus +45, Energi +8.');
+    }
+
+    /**
+     * Membeli & membuka perluasan kebun atau kandang ternak baru.
+     */
+    function buyExpansion(expId) {
+      const exp = EXPANSIONS[expId];
+      if (!exp || gameState.expansions[expId]) return;
+
+      const price = getBuyPrice(exp.basePrice);
+      if (gameState.economy.money < price) {
+        showToast(`Uang tidak cukup! Butuh ${formatMoney(price)} untuk ${exp.name}.`);
+        return;
+      }
+
+      gameState.economy.money -= price;
+      gameState.expansions[expId] = true;
+
+      if (exp.type === 'farm') {
+        const b = exp.plotBounds;
+        for (let r = 0; r < b.rowCount; r++) {
+          for (let c = 0; c < b.colCount; c++) {
+            gameState.farmPlots.push(createFarmPlot(`plot-${expId}-${c}-${r}`, b.colStart + c, b.rowStart + r));
+          }
+        }
+        showToast(`🌱 ${exp.name} dibuka! +${exp.plotsAdded} petak tanah siap ditanami.`);
+      } else if (exp.type === 'barn') {
+        showToast(`🏡 ${exp.name} selesai dibangun! Kapasitas kandang sekarang ${getMaxAnimalCapacity()} ternak.`);
+      }
+
+      updateHUD();
+      if (dom.shopModal.classList.contains('open')) renderShopContent();
+    }
+
+    /**
+     * Membeli anak ternak & menempatkannya di kandang yang tersedia.
+     */
+    function buyAnimal(animalType) {
+      const cfg = BALANCE_CONFIG.ANIMALS[animalType];
+      const meta = ANIMAL_META[animalType];
+      if (!cfg || !meta) return;
+
+      const maxCap = getMaxAnimalCapacity();
+      if (gameState.animals.length >= maxCap) {
+        showToast(`Kandang penuh (${gameState.animals.length}/${maxCap})! Beli Kandang Ternak Baru di tab Perluasan.`);
+        return;
+      }
+
+      const price = getBuyPrice(cfg.buyPrice);
+      if (gameState.economy.money < price) {
+        showToast(`Uang tidak cukup! ${meta.babyName} seharga ${formatMoney(price)}.`);
+        return;
+      }
+
+      // Pilih zona kandang yang masih memiliki slot kosong
+      const zones = getUnlockedPastureZones();
+      let chosenZone = zones[0];
+      for (const z of zones) {
+        const countInZone = gameState.animals.filter(a => a.zoneId === z.id).length;
+        if (countInZone < z.capacity) {
+          chosenZone = z;
+          break;
+        }
+      }
+
+      const b = chosenZone.bounds;
+      const spawnX = (b.minX + Math.random() * (b.maxX - b.minX)) * TILE_SIZE;
+      const spawnY = (b.minY + Math.random() * (b.maxY - b.minY)) * TILE_SIZE;
+
+      gameState.economy.money -= price;
+      gameState.animals.push({
+        id: gameState.nextAnimalId++,
+        type: animalType,
+        zoneId: chosenZone.id,
+        x: spawnX,
+        y: spawnY,
+        targetX: spawnX,
+        targetY: spawnY,
+        moveWait: 1 + Math.random() * 2,
+        facing: Math.random() > 0.5 ? 1 : -1,
+        growthSec: 0,
+        isAdult: false,
+        fed: false,
+        feedTimer: 0,
+        productTimer: 0,
+        productReady: false
+      });
+
+      updateHUD();
+      if (dom.shopModal.classList.contains('open')) renderShopContent();
+      showToast(`${meta.babyIcon} Membeli ${meta.babyName}! Beri pakan di kandang agar cepat tumbuh dewasa.`);
+    }
+
+    /**
+     * Interaksi langsung pada satu ekor ternak (Panen produk / Beri pakan / Info status).
+     */
+    function interactWithAnimal(animal) {
+      if (!animal) return;
+      const cfg = BALANCE_CONFIG.ANIMALS[animal.type];
+      const meta = ANIMAL_META[animal.type];
+
+      // 1. Jika dewasa & produk siap panen -> panen produk!
+      if (animal.isAdult && animal.productReady) {
+        animal.productReady = false;
+        animal.productTimer = 0;
+        gameState.inventory.products[meta.productId] = (gameState.inventory.products[meta.productId] || 0) + 1;
+        showToast(`${meta.productIcon} Memanen ${meta.productName} dari ${meta.name}! Jual di Toko Desa.`);
+        return;
+      }
+
+      // 2. Jika ternak lapar -> beri pakan
+      if (!animal.fed) {
+        if (gameState.inventory.feed <= 0) {
+          showToast('🧺 Pakan ternak habis! Beli Pakan Ternak di Toko Desa.');
+          return;
+        }
+        gameState.inventory.feed -= 1;
+        animal.fed = true;
+        animal.feedTimer = meta.feedDuration;
+        renderHotbar();
+        showToast(`🧺 Memberi makan ${animal.isAdult ? meta.name : meta.babyName}! (Sisa pakan: ${gameState.inventory.feed})`);
+        return;
+      }
+
+      // 3. Jika sudah kenyang -> tampilkan progres
+      if (!animal.isAdult) {
+        const pct = Math.min(99, Math.floor((animal.growthSec / cfg.growSec) * 100));
+        const rem = Math.max(1, cfg.growSec - animal.growthSec);
+        showToast(`${meta.babyIcon} ${meta.babyName} kenyang • Tumbuh ${pct}% (dewasa dalam ~${formatDuration(rem)})`);
+      } else {
+        const prodRem = Math.max(1, meta.productSec - animal.productTimer);
+        showToast(`${meta.icon} ${meta.name} Dewasa kenyang • ${meta.productName} siap dalam ~${formatDuration(prodRem)} (atau jual di Toko).`);
+      }
+    }
+
+    /**
+     * Memberi pakan seluruh ternak yang lapar sekaligus dari pintu lumbung.
+     */
+    function feedAllHungryAnimals() {
+      if (gameState.animals.length === 0) {
+        showToast('Belum ada ternak di kandang! Beli anak Ayam, Kambing, atau Sapi di Toko Desa.');
+        return;
+      }
+      const hungry = gameState.animals.filter(a => !a.fed);
+      if (hungry.length === 0) {
+        showToast('Semua ternak sudah kenyang dan sehat!');
+        return;
+      }
+      if (gameState.inventory.feed <= 0) {
+        showToast('🧺 Pakan ternak habis! Beli Pakan Ternak di Toko Desa.');
+        return;
+      }
+      let fedCount = 0;
+      for (const a of hungry) {
+        if (gameState.inventory.feed <= 0) break;
+        gameState.inventory.feed -= 1;
+        a.fed = true;
+        a.feedTimer = ANIMAL_META[a.type].feedDuration;
+        fedCount++;
+      }
+      renderHotbar();
+      showToast(`🧺 Memberi pakan ${fedCount} ternak lapar! (Sisa pakan: ${gameState.inventory.feed})`);
+    }
+
+    /**
+     * Memperbarui gerakan santai, pertumbuhan & produksi ternak.
+     */
+    function updateAnimals(dt) {
+      if (gameState.screen !== 'playing') return;
+      const scaledDt = dt * BALANCE_CONFIG.TIME_SCALE;
+      const zones = getUnlockedPastureZones();
+
+      for (const a of gameState.animals) {
+        const cfg = BALANCE_CONFIG.ANIMALS[a.type];
+        const meta = ANIMAL_META[a.type];
+
+        // Pertumbuhan & produksi berjalan saat ternak sudah diberi pakan
+        if (a.fed) {
+          if (!a.isAdult) {
+            a.growthSec = Math.min(cfg.growSec, a.growthSec + scaledDt);
+            if (a.growthSec >= cfg.growSec) {
+              a.isAdult = true;
+              showToast(`${meta.icon} ${meta.babyName} telah tumbuh menjadi ${meta.name} Dewasa!`);
+            }
+          } else if (!a.productReady) {
+            a.productTimer += scaledDt;
+            if (a.productTimer >= meta.productSec) {
+              a.productTimer = meta.productSec;
+              a.productReady = true;
+            }
+          }
+
+          a.feedTimer -= scaledDt;
+          if (a.feedTimer <= 0) {
+            a.fed = false;
+            a.feedTimer = 0;
+          }
+        }
+
+        // Gerakan jalan santai di dalam batas kandangnya
+        const zone = zones.find(z => z.id === a.zoneId) || zones[0];
+        const b = zone.bounds;
+        const dx = a.targetX - a.x;
+        const dy = a.targetY - a.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 4) {
+          const speed = a.type === 'ayam' ? 32 : 22;
+          a.x += (dx / dist) * speed * dt;
+          a.y += (dy / dist) * speed * dt;
+          if (Math.abs(dx) > 1) a.facing = dx > 0 ? 1 : -1;
+        } else {
+          a.moveWait -= dt;
+          if (a.moveWait <= 0) {
+            a.targetX = (b.minX + Math.random() * (b.maxX - b.minX)) * TILE_SIZE;
+            a.targetY = (b.minY + Math.random() * (b.maxY - b.minY)) * TILE_SIZE;
+            a.moveWait = 2 + Math.random() * 3.5;
+          }
+        }
+      }
+    }
+
+    /**
+     * Menggunakan makanan atau obat dari inventaris/hotbar.
+     */
+    function useFoodItem(foodId) {
+      const food = SHOP_ITEMS.foods.find(f => f.id === foodId);
+      if (!food || (gameState.inventory.foods[foodId] || 0) <= 0) {
+        showToast('Stok makanan habis! Beli makanan di Toko Desa.');
+        return;
+      }
+      gameState.inventory.foods[foodId] -= 1;
+      gameState.survival.hunger = Math.min(100, gameState.survival.hunger + food.hunger);
+      gameState.survival.thirst = Math.min(100, gameState.survival.thirst + food.thirst);
+      gameState.survival.energy = Math.min(100, gameState.survival.energy + food.energy);
+      gameState.survival.hp = Math.min(gameState.survival.maxHp, gameState.survival.hp + food.hp);
+      renderHotbar();
+      updateHUD();
+      if (dom.inventoryModal.classList.contains('open')) renderInventoryContent();
+      showToast(`${food.icon} Memakan ${food.name} (${food.desc}).`);
+    }
+
+    function useMedicineItem(medId) {
+      const med = SHOP_ITEMS.medicines.find(m => m.id === medId);
+      if (!med || (gameState.inventory.medicines[medId] || 0) <= 0) {
+        showToast('Stok obat habis! Beli obat HP di Toko Desa.');
+        return;
+      }
+      if (gameState.survival.hp >= gameState.survival.maxHp && gameState.survival.energy >= 100) {
+        showToast('HP dan Energi sudah penuh!');
+        return;
+      }
+      gameState.inventory.medicines[medId] -= 1;
+      gameState.survival.hp = Math.min(gameState.survival.maxHp, gameState.survival.hp + med.hp);
+      gameState.survival.energy = Math.min(100, gameState.survival.energy + med.energy);
+      renderHotbar();
+      updateHUD();
+      if (dom.inventoryModal.classList.contains('open')) renderInventoryContent();
+      showToast(`${med.icon} Menggunakan ${med.name} (${med.desc}).`);
+    }
+
+    function equipWeapon(weaponId) {
+      if (!gameState.inventory.weapons.includes(weaponId)) return;
+      gameState.inventory.equippedWeapon = weaponId;
+      const w = SHOP_ITEMS.weapons.find(x => x.id === weaponId);
+      updateHUD();
+      if (dom.shopModal.classList.contains('open')) renderShopContent();
+      if (dom.inventoryModal.classList.contains('open')) renderInventoryContent();
+      showToast(`${w.icon} ${w.name} terpasang (${w.damage} DMG)!`);
+    }
+
+    function useSelectedHotbarConsumable() {
+      const slot = getSelectedHotbarSlot();
+      if (slot.type === 'food') {
+        const f = getFirstAvailableFood();
+        if (f) useFoodItem(f.id);
+        else showToast('Tidak ada makanan di tas! Beli di Toko Desa.');
+      } else if (slot.type === 'medicine') {
+        const m = getFirstAvailableMedicine();
+        if (m) useMedicineItem(m.id);
+        else showToast('Tidak ada obat HP di tas! Beli di Toko Desa.');
+      } else {
+        showToast('Pilih slot 8 (Makanan) atau 9 (Obat HP) untuk menggunakan item konsumsi.');
+      }
+    }
+
+    /**
+     * Penurunan pelan lapar & haus seiring waktu (dipengaruhi decayMult mode).
+     */
+    function updateSurvival(dt) {
+      if (gameState.screen !== 'playing' || isAnyModalOpen()) return;
+      const decay = getActiveModeConfig().decayMult * BALANCE_CONFIG.TIME_SCALE;
+
+      gameState.survival.hunger = Math.max(0, gameState.survival.hunger - 0.14 * decay * dt);
+      gameState.survival.thirst = Math.max(0, gameState.survival.thirst - 0.18 * decay * dt);
+
+      // Jika lapar atau haus menyentuh 0, HP berkurang perlahan sebagai pengingat
+      if (gameState.survival.hunger <= 0 || gameState.survival.thirst <= 0) {
+        gameState.survival.hp = Math.max(10, gameState.survival.hp - 0.5 * dt);
+      }
+    }
+
+    /* =====================================================================
+       5. UI: MODAL PILIHAN MODE, TOKO DESA, TAS, HOTBAR & HUD
+       ===================================================================== */
     function buildModeModalCards() {
       const modeDescriptions = {
         mudah: 'Santai untuk pemula, harga toko lebih ramah & serigala jarang muncul.',
@@ -963,40 +2159,796 @@
       });
     }
 
-    /**
-     * Memulai permainan dengan mode yang dipilih dan menyimpan selectedMode di state.
-     */
+    function resetGameplayState() {
+      gameState.time.day = 1;
+      gameState.time.minutes = 6 * 60;
+      gameState.winCelebrated = false;
+
+      gameState.economy.money = 500;
+      gameState.survival = { hp: 100, maxHp: 100, hunger: 100, thirst: 100, energy: 100 };
+
+      gameState.inventory = {
+        selectedSlot: 0,
+        waterCan: WATER_CAN_MAX,
+        maxWaterCan: WATER_CAN_MAX,
+        feed: 2,
+        seeds: { padi: 4, jagung: 0, strawberry: 0, anggur: 0, kopi: 0 },
+        harvest: { padi: 0, jagung: 0, strawberry: 0, anggur: 0, kopi: 0 },
+        products: { telur: 0, susu_kambing: 0, susu_sapi: 0 },
+        foods: { roti: 1, sup_sayur: 0, nasi_bakar: 0 },
+        medicines: { herbal: 0, obat_super: 0 },
+        weapons: [],
+        equippedWeapon: null
+      };
+
+      gameState.expansions = {
+        farm_ext_1: false,
+        farm_ext_2: false,
+        barn_ext_1: false,
+        barn_ext_2: false
+      };
+
+      gameState.animals = [];
+      gameState.nextAnimalId = 1;
+      initWorldProps();
+    }
+
     function startGameWithMode(modeKey) {
       gameState.selectedMode = modeKey;
       gameState.screen = 'playing';
       gameState.scene = 'outdoor';
 
-      // Reset waktu ke Hari 1 pukul 06:00 pagi
-      gameState.time.day = 1;
-      gameState.time.minutes = 6 * 60;
+      resetGameplayState();
 
-      // Reset posisi pemain di depan rumah
       gameState.player.x = 7.5 * TILE_SIZE;
       gameState.player.y = 8.8 * TILE_SIZE;
       gameState.player.dir = 'down';
 
-      // Tutup title screen & modal, tampilkan HUD
-      dom.modeModal.classList.remove('open');
+      closeAllModals();
       dom.titleScreen.classList.add('hidden');
       dom.hud.classList.add('visible');
+      dom.hotbar.classList.add('visible');
       dom.controlsHint.classList.add('visible');
 
-      // Langsung posisikan kamera ke pemain tanpa jeda
       snapCameraToPlayer();
       updateTimeAndLighting(0);
+      renderHotbar();
       updateHUD();
 
-      showToast(`Selamat datang di Lembah Panen! Mode ${capitalize(modeKey)} aktif.`);
+      showToast(`Selamat datang di Lembah Panen! Mode ${capitalize(modeKey)} aktif. Kamu mendapat 4 Bibit Padi awal!`);
     }
 
-    /**
-     * Menampilkan pesan toast singkat di bagian bawah layar.
-     */
+    function renderHotbar() {
+      dom.hotbar.innerHTML = '';
+      HOTBAR_SLOTS.forEach((slot, idx) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = `hotbar-slot ${gameState.inventory.selectedSlot === idx ? 'active' : ''}`;
+
+        let countText = '';
+        let icon = slot.icon;
+        let label = slot.label;
+
+        if (slot.type === 'tool') {
+          countText = `${gameState.inventory.waterCan}/${gameState.inventory.maxWaterCan}`;
+        } else if (slot.type === 'seed') {
+          countText = `x${gameState.inventory.seeds[slot.id] || 0}`;
+        } else if (slot.type === 'feed') {
+          countText = `x${gameState.inventory.feed}`;
+        } else if (slot.type === 'food') {
+          const firstFood = getFirstAvailableFood();
+          if (firstFood) {
+            icon = firstFood.icon;
+            label = firstFood.name.split(' ')[0];
+          }
+          countText = `x${getTotalFoodsCount()}`;
+        } else if (slot.type === 'medicine') {
+          const firstMed = getFirstAvailableMedicine();
+          if (firstMed) {
+            icon = firstMed.icon;
+            label = firstMed.name.split(' ')[0];
+          }
+          countText = `x${getTotalMedicinesCount()}`;
+        }
+
+        el.innerHTML = `
+          <span class="slot-key">${idx + 1}</span>
+          <span class="slot-icon">${icon}</span>
+          <span class="slot-label">${label}</span>
+          <span class="slot-count">${countText}</span>
+        `;
+
+        el.addEventListener('click', () => {
+          const alreadyActive = gameState.inventory.selectedSlot === idx;
+          gameState.inventory.selectedSlot = idx;
+          renderHotbar();
+          if (alreadyActive && (slot.type === 'food' || slot.type === 'medicine')) {
+            useSelectedHotbarConsumable();
+          }
+        });
+
+        dom.hotbar.appendChild(el);
+      });
+    }
+
+    function openShopModal(initialTab = 'bibit') {
+      gameState.activeShopTab = initialTab;
+      dom.shopModal.classList.add('open');
+      clearMovementKeys();
+      syncShopTabsUI();
+      renderShopContent();
+    }
+
+    function syncShopTabsUI() {
+      dom.shopTabs.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shopTab === gameState.activeShopTab);
+      });
+    }
+
+    function renderShopContent() {
+      const mult = getActiveModeConfig().shopPriceMult;
+      dom.shopMoneyDisplay.textContent = `💰 Uang: ${formatMoney(gameState.economy.money)}`;
+      dom.shopBarnDisplay.textContent = `🐄 Kandang: ${gameState.animals.length} / ${getMaxAnimalCapacity()}`;
+      dom.shopMultDisplay.textContent = `⚖️ Harga Beli Mode ${capitalize(gameState.selectedMode)}: x${mult.toFixed(2)}`;
+
+      const tab = gameState.activeShopTab;
+      const container = dom.shopContent;
+      container.innerHTML = '';
+
+      // TAB 1: BIBIT TANAMAN
+      if (tab === 'bibit') {
+        const grid = document.createElement('div');
+        grid.className = 'item-grid';
+
+        Object.entries(BALANCE_CONFIG.CROPS).forEach(([cropKey, cfg]) => {
+          const meta = CROP_META[cropKey];
+          const buy1 = getBuyPrice(cfg.seedPrice);
+          const buy5 = buy1 * 5;
+          const owned = gameState.inventory.seeds[cropKey] || 0;
+
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${meta.icon}</div>
+              <div>
+                <div class="item-name">Bibit ${meta.name} <small style="color:#6b4623;">(Dimiliki: ${owned})</small></div>
+                <div class="item-sub">
+                  ⏱️ Tumbuh: <strong>${formatDuration(cfg.growSec)}</strong><br>
+                  💰 Jual Panen: <strong>${formatMoney(cfg.sellPrice)}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${formatMoney(buy1)} / bibit</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-sm btn-buy" data-act="buy-seed" data-id="${cropKey}" data-qty="1" ${gameState.economy.money < buy1 ? 'disabled' : ''}>Beli x1</button>
+                <button class="btn-sm btn-buy" data-act="buy-seed" data-id="${cropKey}" data-qty="5" ${gameState.economy.money < buy5 ? 'disabled' : ''}>x5 (${formatMoney(buy5)})</button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      // TAB 2: TERNAK & PAKAN
+      else if (tab === 'ternak') {
+        const feedPrice = getBuyPrice(SHOP_ITEMS.feed.basePrice);
+        const feedPrice5 = feedPrice * 5;
+
+        container.innerHTML = `<div class="section-label">Pakan Ternak</div>`;
+        const feedGrid = document.createElement('div');
+        feedGrid.className = 'item-grid';
+        feedGrid.innerHTML = `
+          <div class="item-card">
+            <div class="item-top">
+              <div class="item-icon">${SHOP_ITEMS.feed.icon}</div>
+              <div>
+                <div class="item-name">${SHOP_ITEMS.feed.name} <small style="color:#6b4623;">(Stok: ${gameState.inventory.feed})</small></div>
+                <div class="item-sub">${SHOP_ITEMS.feed.desc}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${formatMoney(feedPrice)}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-sm btn-buy" data-act="buy-feed" data-qty="1" ${gameState.economy.money < feedPrice ? 'disabled' : ''}>Beli x1</button>
+                <button class="btn-sm btn-buy" data-act="buy-feed" data-qty="5" ${gameState.economy.money < feedPrice5 ? 'disabled' : ''}>x5 (${formatMoney(feedPrice5)})</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(feedGrid);
+
+        const label2 = document.createElement('div');
+        label2.className = 'section-label';
+        label2.textContent = `Anak Ternak (Kapasitas Kandang: ${gameState.animals.length}/${getMaxAnimalCapacity()})`;
+        container.appendChild(label2);
+
+        const animalGrid = document.createElement('div');
+        animalGrid.className = 'item-grid';
+        const barnFull = gameState.animals.length >= getMaxAnimalCapacity();
+
+        Object.entries(BALANCE_CONFIG.ANIMALS).forEach(([aKey, cfg]) => {
+          const meta = ANIMAL_META[aKey];
+          const buyPrice = getBuyPrice(cfg.buyPrice);
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${meta.babyIcon}</div>
+              <div>
+                <div class="item-name">${meta.babyName}</div>
+                <div class="item-sub">
+                  ⏱️ Dewasa: <strong>${formatDuration(cfg.growSec)}</strong><br>
+                  💰 Jual Dewasa: <strong>${formatMoney(cfg.sellPrice)}</strong><br>
+                  ${meta.productIcon} Produk: ${meta.productName} (${formatMoney(meta.productPrice)})
+                </div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${formatMoney(buyPrice)}</span>
+              <button class="btn-sm btn-buy" data-act="buy-animal" data-id="${aKey}" ${(barnFull || gameState.economy.money < buyPrice) ? 'disabled' : ''}>
+                ${barnFull ? 'Kandang Penuh' : 'Beli Anak'}
+              </button>
+            </div>
+          `;
+          animalGrid.appendChild(card);
+        });
+        container.appendChild(animalGrid);
+      }
+
+      // TAB 3: MAKANAN PEMAIN & OBAT HP
+      else if (tab === 'konsumsi') {
+        const lblFood = document.createElement('div');
+        lblFood.className = 'section-label';
+        lblFood.textContent = 'Makanan Petani (Lapar & Energi)';
+        container.appendChild(lblFood);
+
+        const foodGrid = document.createElement('div');
+        foodGrid.className = 'item-grid';
+        SHOP_ITEMS.foods.forEach(f => {
+          const price = getBuyPrice(f.basePrice);
+          const owned = gameState.inventory.foods[f.id] || 0;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${f.icon}</div>
+              <div>
+                <div class="item-name">${f.name} <small style="color:#6b4623;">(Stok: ${owned})</small></div>
+                <div class="item-sub">${f.desc}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${formatMoney(price)}</span>
+              <button class="btn-sm btn-buy" data-act="buy-food" data-id="${f.id}" ${gameState.economy.money < price ? 'disabled' : ''}>Beli x1</button>
+            </div>
+          `;
+          foodGrid.appendChild(card);
+        });
+        container.appendChild(foodGrid);
+
+        const lblMed = document.createElement('div');
+        lblMed.className = 'section-label';
+        lblMed.textContent = 'Obat Pemulih HP';
+        container.appendChild(lblMed);
+
+        const medGrid = document.createElement('div');
+        medGrid.className = 'item-grid';
+        SHOP_ITEMS.medicines.forEach(m => {
+          const price = getBuyPrice(m.basePrice);
+          const owned = gameState.inventory.medicines[m.id] || 0;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${m.icon}</div>
+              <div>
+                <div class="item-name">${m.name} <small style="color:#6b4623;">(Stok: ${owned})</small></div>
+                <div class="item-sub">${m.desc}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${formatMoney(price)}</span>
+              <button class="btn-sm btn-buy" data-act="buy-med" data-id="${m.id}" ${gameState.economy.money < price ? 'disabled' : ''}>Beli x1</button>
+            </div>
+          `;
+          medGrid.appendChild(card);
+        });
+        container.appendChild(medGrid);
+      }
+
+      // TAB 4: SENJATA
+      else if (tab === 'senjata') {
+        const grid = document.createElement('div');
+        grid.className = 'item-grid';
+        SHOP_ITEMS.weapons.forEach(w => {
+          const price = getBuyPrice(w.basePrice);
+          const owned = gameState.inventory.weapons.includes(w.id);
+          const equipped = gameState.inventory.equippedWeapon === w.id;
+
+          const card = document.createElement('div');
+          card.className = `item-card ${owned ? 'owned' : ''}`;
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${w.icon}</div>
+              <div>
+                <div class="item-name">${w.name}</div>
+                <div class="item-sub">${w.desc}<br>Jangkauan: <strong>${w.range}</strong></div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${owned ? 'Sudah Dimiliki' : formatMoney(price)}</span>
+              ${
+                owned
+                  ? `<button class="btn-sm btn-blue" data-act="equip-weapon" data-id="${w.id}" ${equipped ? 'disabled' : ''}>${equipped ? 'Terpasang' : 'Pasang'}</button>`
+                  : `<button class="btn-sm btn-buy" data-act="buy-weapon" data-id="${w.id}" ${gameState.economy.money < price ? 'disabled' : ''}>Beli</button>`
+              }
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      // TAB 5: PERLUASAN LAHAN & KANDANG
+      else if (tab === 'perluasan') {
+        const grid = document.createElement('div');
+        grid.className = 'item-grid';
+
+        Object.values(EXPANSIONS).forEach(exp => {
+          const owned = gameState.expansions[exp.id];
+          const price = getBuyPrice(exp.basePrice);
+          const card = document.createElement('div');
+          card.className = `item-card ${owned ? 'owned' : ''}`;
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${exp.icon}</div>
+              <div>
+                <div class="item-name">${exp.name}</div>
+                <div class="item-sub">${exp.desc}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${owned ? '✅ Sudah Dibuka' : formatMoney(price)}</span>
+              <button class="btn-sm btn-buy" data-act="buy-expansion" data-id="${exp.id}" ${(owned || gameState.economy.money < price) ? 'disabled' : ''}>
+                ${owned ? 'Terbuka' : 'Beli Lahan'}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      // TAB 6: JUAL HASIL PANEN, PRODUK TERNAK & TERNAK
+      else if (tab === 'jual') {
+        // Tombol jual semua hasil panen & produk
+        let totalQuickSell = 0;
+        Object.entries(gameState.inventory.harvest).forEach(([k, qty]) => {
+          totalQuickSell += qty * BALANCE_CONFIG.CROPS[k].sellPrice;
+        });
+        Object.entries(gameState.inventory.products).forEach(([k, qty]) => {
+          totalQuickSell += qty * PRODUCT_META[k].sellPrice;
+        });
+
+        const topAction = document.createElement('div');
+        topAction.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;';
+        topAction.innerHTML = `
+          <span style="font-size:0.86rem; color:#5a3717;">Harga jual hasil panen & ternak tetap penuh sesuai kualitas terbaik Lembah Panen.</span>
+          <button class="btn-sm btn-sell" data-act="sell-all-goods" ${totalQuickSell <= 0 ? 'disabled' : ''}>
+            💰 Jual Semua Panen & Produk (${formatMoney(totalQuickSell)})
+          </button>
+        `;
+        container.appendChild(topAction);
+
+        // Hasil Panen Kebun
+        const lblCrop = document.createElement('div');
+        lblCrop.className = 'section-label';
+        lblCrop.textContent = 'Hasil Panen Kebun';
+        container.appendChild(lblCrop);
+
+        const harvestItems = Object.entries(gameState.inventory.harvest).filter(([, qty]) => qty > 0);
+        if (harvestItems.length === 0) {
+          container.innerHTML += `<div class="empty-state">Belum ada hasil panen di tas. Tanam, siram, dan panen tanaman di kebun!</div>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'item-grid';
+          harvestItems.forEach(([cropKey, qty]) => {
+            const meta = CROP_META[cropKey];
+            const unitPrice = BALANCE_CONFIG.CROPS[cropKey].sellPrice;
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+              <div class="item-top">
+                <div class="item-icon">${meta.icon}</div>
+                <div>
+                  <div class="item-name">${meta.name} (x${qty})</div>
+                  <div class="item-sub">Harga jual: <strong>${formatMoney(unitPrice)}</strong> / buah</div>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="price-tag">Total: ${formatMoney(unitPrice * qty)}</span>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn-sm btn-sell" data-act="sell-crop" data-id="${cropKey}" data-qty="1">Jual 1</button>
+                  <button class="btn-sm btn-sell" data-act="sell-crop" data-id="${cropKey}" data-qty="${qty}">Jual Semua</button>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        }
+
+        // Produk Ternak
+        const lblProd = document.createElement('div');
+        lblProd.className = 'section-label';
+        lblProd.textContent = 'Produk Ternak (Telur & Susu)';
+        container.appendChild(lblProd);
+
+        const prodItems = Object.entries(gameState.inventory.products).filter(([, qty]) => qty > 0);
+        if (prodItems.length === 0) {
+          const emp = document.createElement('div');
+          emp.className = 'empty-state';
+          emp.textContent = 'Belum ada produk ternak. Rawat ternak dewasa dan panen produknya di kandang!';
+          container.appendChild(emp);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'item-grid';
+          prodItems.forEach(([pKey, qty]) => {
+            const meta = PRODUCT_META[pKey];
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+              <div class="item-top">
+                <div class="item-icon">${meta.icon}</div>
+                <div>
+                  <div class="item-name">${meta.name} (x${qty})</div>
+                  <div class="item-sub">Harga jual: <strong>${formatMoney(meta.sellPrice)}</strong></div>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="price-tag">Total: ${formatMoney(meta.sellPrice * qty)}</span>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn-sm btn-sell" data-act="sell-product" data-id="${pKey}" data-qty="1">Jual 1</button>
+                  <button class="btn-sm btn-sell" data-act="sell-product" data-id="${pKey}" data-qty="${qty}">Jual Semua</button>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        }
+
+        // Ternak di Kandang
+        const lblAnim = document.createElement('div');
+        lblAnim.className = 'section-label';
+        lblAnim.textContent = `Jual Ternak (${gameState.animals.length} ekor dimiliki)`;
+        container.appendChild(lblAnim);
+
+        if (gameState.animals.length === 0) {
+          const emp = document.createElement('div');
+          emp.className = 'empty-state';
+          emp.textContent = 'Belum ada ternak di kandang. Beli anak ternak di tab Ternak & Pakan.';
+          container.appendChild(emp);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'item-grid';
+          gameState.animals.forEach(a => {
+            const cfg = BALANCE_CONFIG.ANIMALS[a.type];
+            const meta = ANIMAL_META[a.type];
+            const pct = Math.min(100, Math.floor((a.growthSec / cfg.growSec) * 100));
+            const sellVal = a.isAdult ? cfg.sellPrice : Math.round(cfg.buyPrice * 0.5);
+
+            const card = document.createElement('div');
+            card.className = `item-card ${a.isAdult ? 'owned' : ''}`;
+            card.innerHTML = `
+              <div class="item-top">
+                <div class="item-icon">${a.isAdult ? meta.icon : meta.babyIcon}</div>
+                <div>
+                  <div class="item-name">${a.isAdult ? `${meta.name} Dewasa` : `${meta.babyName} (${pct}%)`}</div>
+                  <div class="item-sub">
+                    Status: <strong>${a.isAdult ? 'Harga Jual Penuh!' : 'Masih Anak (50% nilai)'}</strong><br>
+                    Pakan: ${a.fed ? '✅ Kenyang' : '⚠️ Lapar'}
+                  </div>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="price-tag">${formatMoney(sellVal)}</span>
+                <button class="btn-sm btn-sell" data-act="sell-animal" data-id="${a.id}">Jual Ternak</button>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        }
+      }
+    }
+
+    function handleShopActionClick(e) {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn || btn.disabled) return;
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+      const qty = parseInt(btn.dataset.qty || '1', 10);
+
+      if (act === 'buy-seed') {
+        const cost = getBuyPrice(BALANCE_CONFIG.CROPS[id].seedPrice) * qty;
+        if (gameState.economy.money < cost) return showToast('Uang tidak cukup!');
+        gameState.economy.money -= cost;
+        gameState.inventory.seeds[id] = (gameState.inventory.seeds[id] || 0) + qty;
+        showToast(`${CROP_META[id].icon} Membeli ${qty}x Bibit ${CROP_META[id].name}.`);
+      } else if (act === 'buy-feed') {
+        const cost = getBuyPrice(SHOP_ITEMS.feed.basePrice) * qty;
+        if (gameState.economy.money < cost) return showToast('Uang tidak cukup!');
+        gameState.economy.money -= cost;
+        gameState.inventory.feed += qty;
+        showToast(`🧺 Membeli ${qty}x Pakan Ternak.`);
+      } else if (act === 'buy-animal') {
+        buyAnimal(id);
+        return;
+      } else if (act === 'buy-food') {
+        const f = SHOP_ITEMS.foods.find(x => x.id === id);
+        const cost = getBuyPrice(f.basePrice);
+        if (gameState.economy.money < cost) return showToast('Uang tidak cukup!');
+        gameState.economy.money -= cost;
+        gameState.inventory.foods[id] = (gameState.inventory.foods[id] || 0) + 1;
+        showToast(`${f.icon} Membeli ${f.name}.`);
+      } else if (act === 'buy-med') {
+        const m = SHOP_ITEMS.medicines.find(x => x.id === id);
+        const cost = getBuyPrice(m.basePrice);
+        if (gameState.economy.money < cost) return showToast('Uang tidak cukup!');
+        gameState.economy.money -= cost;
+        gameState.inventory.medicines[id] = (gameState.inventory.medicines[id] || 0) + 1;
+        showToast(`${m.icon} Membeli ${m.name}.`);
+      } else if (act === 'buy-weapon') {
+        const w = SHOP_ITEMS.weapons.find(x => x.id === id);
+        const cost = getBuyPrice(w.basePrice);
+        if (gameState.economy.money < cost) return showToast('Uang tidak cukup!');
+        gameState.economy.money -= cost;
+        gameState.inventory.weapons.push(id);
+        gameState.inventory.equippedWeapon = id;
+        showToast(`${w.icon} Membeli & memasang ${w.name}!`);
+      } else if (act === 'equip-weapon') {
+        equipWeapon(id);
+        return;
+      } else if (act === 'buy-expansion') {
+        buyExpansion(id);
+        return;
+      } else if (act === 'sell-crop') {
+        const have = gameState.inventory.harvest[id] || 0;
+        const sellQty = Math.min(have, qty);
+        if (sellQty <= 0) return;
+        const gain = sellQty * BALANCE_CONFIG.CROPS[id].sellPrice;
+        gameState.inventory.harvest[id] -= sellQty;
+        gameState.economy.money += gain;
+        showToast(`💰 Menjual ${sellQty}x ${CROP_META[id].name} seharga ${formatMoney(gain)}!`);
+        checkWinTarget();
+      } else if (act === 'sell-product') {
+        const have = gameState.inventory.products[id] || 0;
+        const sellQty = Math.min(have, qty);
+        if (sellQty <= 0) return;
+        const gain = sellQty * PRODUCT_META[id].sellPrice;
+        gameState.inventory.products[id] -= sellQty;
+        gameState.economy.money += gain;
+        showToast(`💰 Menjual ${sellQty}x ${PRODUCT_META[id].name} seharga ${formatMoney(gain)}!`);
+        checkWinTarget();
+      } else if (act === 'sell-all-goods') {
+        let total = 0;
+        Object.keys(gameState.inventory.harvest).forEach(k => {
+          const q = gameState.inventory.harvest[k];
+          if (q > 0) {
+            total += q * BALANCE_CONFIG.CROPS[k].sellPrice;
+            gameState.inventory.harvest[k] = 0;
+          }
+        });
+        Object.keys(gameState.inventory.products).forEach(k => {
+          const q = gameState.inventory.products[k];
+          if (q > 0) {
+            total += q * PRODUCT_META[k].sellPrice;
+            gameState.inventory.products[k] = 0;
+          }
+        });
+        if (total > 0) {
+          gameState.economy.money += total;
+          showToast(`💰 Semua panen & produk terjual! Pendapatan: +${formatMoney(total)}.`);
+          checkWinTarget();
+        }
+      } else if (act === 'sell-animal') {
+        const animalId = parseInt(id, 10);
+        const idx = gameState.animals.findIndex(a => a.id === animalId);
+        if (idx === -1) return;
+        const a = gameState.animals[idx];
+        const cfg = BALANCE_CONFIG.ANIMALS[a.type];
+        const meta = ANIMAL_META[a.type];
+        const gain = a.isAdult ? cfg.sellPrice : Math.round(cfg.buyPrice * 0.5);
+        gameState.animals.splice(idx, 1);
+        gameState.economy.money += gain;
+        showToast(`💰 Menjual ${a.isAdult ? meta.name + ' Dewasa' : meta.babyName} seharga ${formatMoney(gain)}!`);
+        checkWinTarget();
+      }
+
+      renderHotbar();
+      updateHUD();
+      renderShopContent();
+    }
+
+    function openInventoryModal() {
+      dom.inventoryModal.classList.add('open');
+      clearMovementKeys();
+      renderInventoryContent();
+    }
+
+    function renderInventoryContent() {
+      const equippedObj = SHOP_ITEMS.weapons.find(w => w.id === gameState.inventory.equippedWeapon);
+      dom.invMoneyDisplay.textContent = `💰 Uang: ${formatMoney(gameState.economy.money)}`;
+      dom.invWaterDisplay.textContent = `🚿 Air Penyiram: ${gameState.inventory.waterCan} / ${gameState.inventory.maxWaterCan}`;
+      dom.invWeaponDisplay.textContent = `⚔️ Senjata: ${equippedObj ? `${equippedObj.icon} ${equippedObj.name} (${equippedObj.damage} DMG)` : 'Tangan Kosong'}`;
+
+      const c = dom.inventoryContent;
+      c.innerHTML = '';
+
+      // 1. Makanan & Obat (bisa langsung dipakai)
+      const s1 = document.createElement('div');
+      s1.className = 'section-label';
+      s1.textContent = 'Makanan & Obat HP (Klik untuk Pakai)';
+      c.appendChild(s1);
+
+      const consGrid = document.createElement('div');
+      consGrid.className = 'item-grid';
+      let hasCons = false;
+
+      SHOP_ITEMS.foods.forEach(f => {
+        const qty = gameState.inventory.foods[f.id] || 0;
+        if (qty <= 0) return;
+        hasCons = true;
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-top">
+            <div class="item-icon">${f.icon}</div>
+            <div>
+              <div class="item-name">${f.name} (x${qty})</div>
+              <div class="item-sub">${f.desc}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <span class="price-tag">Makanan</span>
+            <button class="btn-sm btn-buy" data-inv-act="eat" data-id="${f.id}">Makan</button>
+          </div>
+        `;
+        consGrid.appendChild(card);
+      });
+
+      SHOP_ITEMS.medicines.forEach(m => {
+        const qty = gameState.inventory.medicines[m.id] || 0;
+        if (qty <= 0) return;
+        hasCons = true;
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-top">
+            <div class="item-icon">${m.icon}</div>
+            <div>
+              <div class="item-name">${m.name} (x${qty})</div>
+              <div class="item-sub">${m.desc}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <span class="price-tag">Obat HP</span>
+            <button class="btn-sm btn-blue" data-inv-act="heal" data-id="${m.id}">Pakai</button>
+          </div>
+        `;
+        consGrid.appendChild(card);
+      });
+
+      if (!hasCons) {
+        const emp = document.createElement('div');
+        emp.className = 'empty-state';
+        emp.textContent = 'Tidak ada makanan atau obat di tas. Beli di Toko Desa.';
+        c.appendChild(emp);
+      } else {
+        c.appendChild(consGrid);
+      }
+
+      // 2. Senjata Dimiliki
+      const s2 = document.createElement('div');
+      s2.className = 'section-label';
+      s2.textContent = 'Senjata Dimiliki';
+      c.appendChild(s2);
+
+      if (gameState.inventory.weapons.length === 0) {
+        const emp = document.createElement('div');
+        emp.className = 'empty-state';
+        emp.textContent = 'Belum memiliki senjata. Beli senjata di Toko Desa untuk bersiap menghadapi serigala.';
+        c.appendChild(emp);
+      } else {
+        const wGrid = document.createElement('div');
+        wGrid.className = 'item-grid';
+        gameState.inventory.weapons.forEach(wId => {
+          const w = SHOP_ITEMS.weapons.find(x => x.id === wId);
+          const equipped = gameState.inventory.equippedWeapon === wId;
+          const card = document.createElement('div');
+          card.className = `item-card ${equipped ? 'owned' : ''}`;
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-icon">${w.icon}</div>
+              <div>
+                <div class="item-name">${w.name}</div>
+                <div class="item-sub">${w.desc}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span class="price-tag">${w.damage} DMG</span>
+              <button class="btn-sm btn-blue" data-inv-act="equip" data-id="${wId}" ${equipped ? 'disabled' : ''}>${equipped ? 'Terpasang' : 'Pasang'}</button>
+            </div>
+          `;
+          wGrid.appendChild(card);
+        });
+        c.appendChild(wGrid);
+      }
+
+      // 3. Bibit, Pakan, Hasil Panen & Produk
+      const s3 = document.createElement('div');
+      s3.className = 'section-label';
+      s3.textContent = 'Stok Bibit, Pakan, Panen & Produk';
+      c.appendChild(s3);
+
+      const stockGrid = document.createElement('div');
+      stockGrid.className = 'item-grid';
+
+      // Pakan
+      stockGrid.innerHTML += `
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-icon">🧺</div>
+            <div>
+              <div class="item-name">Pakan Ternak</div>
+              <div class="item-sub">Stok: <strong>${gameState.inventory.feed}</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      Object.keys(BALANCE_CONFIG.CROPS).forEach(k => {
+        const seedQty = gameState.inventory.seeds[k] || 0;
+        const harvQty = gameState.inventory.harvest[k] || 0;
+        if (seedQty === 0 && harvQty === 0) return;
+        const m = CROP_META[k];
+        stockGrid.innerHTML += `
+          <div class="item-card">
+            <div class="item-top">
+              <div class="item-icon">${m.icon}</div>
+              <div>
+                <div class="item-name">${m.name}</div>
+                <div class="item-sub">Bibit: <strong>${seedQty}</strong> • Hasil Panen: <strong>${harvQty}</strong></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      Object.keys(PRODUCT_META).forEach(k => {
+        const qty = gameState.inventory.products[k] || 0;
+        if (qty <= 0) return;
+        const m = PRODUCT_META[k];
+        stockGrid.innerHTML += `
+          <div class="item-card">
+            <div class="item-top">
+              <div class="item-icon">${m.icon}</div>
+              <div>
+                <div class="item-name">${m.name}</div>
+                <div class="item-sub">Jumlah: <strong>${qty}</strong> • Nilai: ${formatMoney(qty * m.sellPrice)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      c.appendChild(stockGrid);
+    }
+
     function showToast(message) {
       dom.toast.textContent = message;
       dom.toast.classList.add('show');
@@ -1006,9 +2958,6 @@
       }, 3200);
     }
 
-    /**
-     * Memperbarui seluruh elemen HUD pojok atas (Jam, Hari, Siang/Malam, Mode, Lokasi, Lampu).
-     */
     function updateHUD() {
       const totalMins = Math.floor(gameState.time.minutes);
       const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, '0');
@@ -1029,15 +2978,34 @@
       dom.hudPhaseBadge.className = `phase-badge ${gameState.time.phase}`;
       dom.hudDayNightText.textContent = info.dn;
 
+      dom.hudMoney.textContent = `💰 ${formatMoney(gameState.economy.money)}`;
+      dom.hudTarget.textContent = `Target: ${formatMoney(gameState.economy.targetMoney)}`;
+
+      const s = gameState.survival;
+      dom.valHp.textContent = Math.round(s.hp);
+      dom.valHunger.textContent = Math.round(s.hunger);
+      dom.valThirst.textContent = Math.round(s.thirst);
+      dom.valEnergy.textContent = Math.round(s.energy);
+
+      dom.barHp.style.width = `${Math.max(0, Math.min(100, (s.hp / s.maxHp) * 100))}%`;
+      dom.barHunger.style.width = `${Math.max(0, Math.min(100, s.hunger))}%`;
+      dom.barThirst.style.width = `${Math.max(0, Math.min(100, s.thirst))}%`;
+      dom.barEnergy.style.width = `${Math.max(0, Math.min(100, s.energy))}%`;
+
       dom.hudMode.textContent = `Mode: ${capitalize(gameState.selectedMode)}`;
       dom.hudLocation.textContent = gameState.scene === 'house' ? '🏠 Dalam Rumah' : '🌾 Luar Rumah';
+
+      const eqWeapon = SHOP_ITEMS.weapons.find(w => w.id === gameState.inventory.equippedWeapon);
+      dom.hudWeapon.textContent = eqWeapon ? `${eqWeapon.icon} ${eqWeapon.name}` : '⚔️ Tangan Kosong';
+      dom.hudFarmCount.textContent = `🌱 Petak: ${gameState.farmPlots.length} • 🐄 ${gameState.animals.length}/${getMaxAnimalCapacity()}`;
+
       dom.hudLampStatus.textContent = gameState.lighting.lampsOn
         ? '💡 Lampu Jalan: Menyala (Otomatis)'
         : '💡 Lampu Jalan: Mati (Pagi/Siang)';
     }
 
     /* =====================================================================
-       5. SISTEM WAKTU, SIANG/MALAM & PENCAHAYAAN OTOMATIS
+       6. SISTEM WAKTU, SIANG/MALAM & PENCAHAYAAN OTOMATIS
        ===================================================================== */
     function lerp(a, b, t) {
       return a + (b - a) * Math.max(0, Math.min(1, t));
@@ -1051,18 +3019,12 @@
       ];
     }
 
-    /**
-     * Memperbarui jam in-game menggunakan BALANCE_CONFIG.TIME_SCALE,
-     * fase siang/malam, kurva pencahayaan, dan sakelar otomatis lampu jalan.
-     */
     function updateTimeAndLighting(dt) {
       if (gameState.screen !== 'playing') return;
 
-      // Tambah menit in-game sesuai TIME_SCALE
       const deltaGameMins = dt * GAME_MINUTES_PER_REAL_SEC * BALANCE_CONFIG.TIME_SCALE;
       gameState.time.minutes += deltaGameMins;
 
-      // Pergantian hari saat melewati 24:00 (1440 menit)
       if (gameState.time.minutes >= 1440) {
         gameState.time.minutes -= 1440;
         gameState.time.day += 1;
@@ -1071,7 +3033,6 @@
 
       const hour = gameState.time.minutes / 60;
 
-      // Tentukan fase waktu
       if (hour >= 5 && hour < 10) {
         gameState.time.phase = 'pagi';
         gameState.time.isNight = false;
@@ -1087,21 +3048,17 @@
       }
 
       // Lampu jalan menyala otomatis mulai 18:00 hingga 05:59, mati otomatis 06:00 pagi
-      const shouldLampsBeOn = hour >= 18 || hour < 6;
-      gameState.lighting.lampsOn = shouldLampsBeOn;
+      gameState.lighting.lampsOn = hour >= 18 || hour < 6;
 
-      // Hitung warna & tingkat kegelapan overlay sesuai jam
       const nightColor = [12, 18, 48];
       const dawnColor  = [235, 130, 75];
       const duskColor  = [210, 95, 45];
 
       if (hour >= 7 && hour < 16) {
-        // Siang cerah
         gameState.lighting.darkness = 0;
         gameState.lighting.ambientRGB = [0, 0, 0];
       } else if (hour >= 5 && hour < 7) {
-        // Transisi subuh -> pagi
-        const t = (hour - 5) / 2; // 0..1
+        const t = (hour - 5) / 2;
         if (t < 0.5) {
           const k = t * 2;
           gameState.lighting.darkness = lerp(0.70, 0.28, k);
@@ -1112,8 +3069,7 @@
           gameState.lighting.ambientRGB = dawnColor;
         }
       } else if (hour >= 16 && hour < 19.5) {
-        // Transisi sore -> senja -> malam
-        const t = (hour - 16) / 3.5; // 0..1
+        const t = (hour - 16) / 3.5;
         if (t < 0.5) {
           const k = t * 2;
           gameState.lighting.darkness = lerp(0.0, 0.34, k);
@@ -1124,14 +3080,13 @@
           gameState.lighting.ambientRGB = lerpRGB(duskColor, nightColor, k);
         }
       } else {
-        // Malam penuh (19:30 - 05:00)
         gameState.lighting.darkness = 0.72;
         gameState.lighting.ambientRGB = nightColor;
       }
     }
 
     /* =====================================================================
-       6. TRANSISI ADEGAN (MASUK/KELUAR RUMAH & TIDUR)
+       7. TRANSISI ADEGAN (MASUK/KELUAR RUMAH & TIDUR)
        ===================================================================== */
     function runSceneTransition(callback) {
       if (gameState.transition.active) return;
@@ -1174,36 +3129,102 @@
     function sleepUntilMorning() {
       runSceneTransition(() => {
         gameState.time.day += 1;
-        gameState.time.minutes = 6 * 60; // Bangun pukul 06:00 pagi
+        gameState.time.minutes = 6 * 60;
         gameState.survival.energy = 100;
+        gameState.survival.hp = Math.min(gameState.survival.maxHp, gameState.survival.hp + 15);
+
+        // Bonus pertumbuhan semalam bagi tanaman tersiram & ternak kenyang, lalu pagi jadi kering/lapar
+        for (const plot of gameState.farmPlots) {
+          if (plot.cropType && plot.watered) {
+            const cfg = BALANCE_CONFIG.CROPS[plot.cropType];
+            plot.growthSec = Math.min(cfg.growSec, plot.growthSec + 25);
+          }
+          plot.watered = false;
+          plot.waterTimer = 0;
+        }
+        for (const a of gameState.animals) {
+          if (a.fed) {
+            const cfg = BALANCE_CONFIG.ANIMALS[a.type];
+            const meta = ANIMAL_META[a.type];
+            if (!a.isAdult) {
+              a.growthSec = Math.min(cfg.growSec, a.growthSec + 30);
+              if (a.growthSec >= cfg.growSec) a.isAdult = true;
+            } else {
+              a.productTimer = Math.min(meta.productSec, a.productTimer + 30);
+              if (a.productTimer >= meta.productSec) a.productReady = true;
+            }
+          }
+          a.fed = false;
+          a.feedTimer = 0;
+        }
+
         updateTimeAndLighting(0);
-        showToast(`Tidur nyenyak! Selamat pagi, Hari ke-${gameState.time.day} dimulai.`);
+        showToast(`Tidur nyenyak! Hari ke-${gameState.time.day} dimulai (Energi penuh, +15 HP).`);
       });
     }
 
     /* =====================================================================
-       7. INPUT, PERGERAKAN PEMAIN, KOLISI & KAMERA
+       8. INPUT KEYBOARD & KLIK KANVAS, PERGERAKAN, KOLISI & KAMERA
        ===================================================================== */
+    function clearMovementKeys() {
+      keys.up = keys.down = keys.left = keys.right = false;
+    }
+
     function setupInputs() {
       window.addEventListener('keydown', (e) => {
         const code = e.code;
+
+        // Tutup modal apa pun dengan Escape
+        if (code === 'Escape' && isAnyModalOpen()) {
+          closeAllModals();
+          return;
+        }
+
+        // Toggle Tas (I atau Tab saat bermain)
+        if ((code === 'KeyI' || code === 'Tab') && !e.repeat && gameState.screen === 'playing') {
+          e.preventDefault();
+          if (dom.inventoryModal.classList.contains('open')) {
+            dom.inventoryModal.classList.remove('open');
+          } else if (!isAnyModalOpen()) {
+            openInventoryModal();
+          }
+          return;
+        }
+
+        // Pintasan 1/2 saat Modal Sumur terbuka
+        if (dom.wellModal.classList.contains('open') && !e.repeat) {
+          if (code === 'Digit1') wellRefillWaterCan();
+          if (code === 'Digit2') wellDrinkDirectly();
+          return;
+        }
+
+        if (isAnyModalOpen()) return;
 
         if (code === 'KeyW' || code === 'ArrowUp')    keys.up = true;
         if (code === 'KeyS' || code === 'ArrowDown')  keys.down = true;
         if (code === 'KeyA' || code === 'ArrowLeft')  keys.left = true;
         if (code === 'KeyD' || code === 'ArrowRight') keys.right = true;
 
-        // Interaksi objek dengan E atau Spasi (abaikan key repeat)
+        // Pilih slot hotbar dengan angka 1-9
+        if (code.startsWith('Digit') && !e.repeat && gameState.screen === 'playing') {
+          const num = parseInt(code.replace('Digit', ''), 10);
+          if (num >= 1 && num <= HOTBAR_SLOTS.length) {
+            gameState.inventory.selectedSlot = num - 1;
+            renderHotbar();
+          }
+        }
+
+        // Pakai item konsumsi di hotbar (F)
+        if (code === 'KeyF' && !e.repeat && gameState.screen === 'playing') {
+          useSelectedHotbarConsumable();
+        }
+
+        // Interaksi objek dengan E atau Spasi
         if ((code === 'KeyE' || code === 'Space') && !e.repeat) {
           if (gameState.screen === 'playing' && !gameState.transition.active && gameState.activeInteractable) {
             e.preventDefault();
             gameState.activeInteractable.action();
           }
-        }
-
-        // Tutup modal mode dengan Escape
-        if (code === 'Escape' && dom.modeModal.classList.contains('open')) {
-          dom.modeModal.classList.remove('open');
         }
       });
 
@@ -1215,34 +3236,164 @@
         if (code === 'KeyD' || code === 'ArrowRight') keys.right = false;
       });
 
-      // Reset tombol saat jendela kehilangan fokus agar karakter tidak jalan sendiri
-      window.addEventListener('blur', () => {
-        keys.up = keys.down = keys.left = keys.right = false;
+      window.addEventListener('blur', clearMovementKeys);
+
+      // Pelacakan posisi kursor di dunia untuk highlight & klik interaksi
+      canvas.addEventListener('mousemove', (e) => {
+        if (gameState.screen !== 'playing') return;
+        const rect = canvas.getBoundingClientRect();
+        gameState.hoveredWorldPos.x = (e.clientX - rect.left) + gameState.camera.x;
+        gameState.hoveredWorldPos.y = (e.clientY - rect.top) + gameState.camera.y;
       });
 
-      // Event tombol UI
-      dom.btnStart.addEventListener('click', () => {
-        dom.modeModal.classList.add('open');
+      // Klik langsung pada objek dunia (Sumur, Kebun, Ternak, Toko, Perluasan, Rumah)
+      canvas.addEventListener('click', (e) => {
+        if (gameState.screen !== 'playing' || gameState.transition.active || isAnyModalOpen()) return;
+        const rect = canvas.getBoundingClientRect();
+        const wx = (e.clientX - rect.left) + gameState.camera.x;
+        const wy = (e.clientY - rect.top) + gameState.camera.y;
+        handleWorldClick(wx, wy);
       });
 
-      dom.btnCloseModal.addEventListener('click', () => {
-        dom.modeModal.classList.remove('open');
+      // Tombol Halaman Awal & Modal Mode
+      dom.btnStart.addEventListener('click', () => dom.modeModal.classList.add('open'));
+      dom.btnCloseModal.addEventListener('click', () => dom.modeModal.classList.remove('open'));
+
+      // Tombol tutup semua modal via atribut data-close-modal & klik backdrop
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal).classList.remove('open');
+        });
       });
 
-      dom.modeModal.addEventListener('click', (e) => {
-        if (e.target === dom.modeModal) {
-          dom.modeModal.classList.remove('open');
-        }
+      document.querySelectorAll('.modal-backdrop').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      });
+
+      // Tombol Sumur
+      dom.btnWellRefill.addEventListener('click', wellRefillWaterCan);
+      dom.btnWellDrink.addEventListener('click', wellDrinkDirectly);
+
+      // Tab & Aksi Toko
+      dom.shopTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        gameState.activeShopTab = btn.dataset.shopTab;
+        syncShopTabsUI();
+        renderShopContent();
+      });
+      dom.shopContent.addEventListener('click', handleShopActionClick);
+
+      // Tombol HUD Tas & Aksi dalam Tas
+      dom.btnOpenInv.addEventListener('click', () => {
+        if (gameState.screen === 'playing' && !isAnyModalOpen()) openInventoryModal();
+      });
+      dom.inventoryContent.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-inv-act]');
+        if (!btn || btn.disabled) return;
+        const act = btn.dataset.invAct;
+        const id = btn.dataset.id;
+        if (act === 'eat') useFoodItem(id);
+        else if (act === 'heal') useMedicineItem(id);
+        else if (act === 'equip') equipWeapon(id);
       });
     }
 
+    /**
+     * Menangani interaksi klik mouse langsung pada kanvas dunia.
+     */
+    function handleWorldClick(wx, wy) {
+      const p = gameState.player;
+      const CLICK_REACH = 140;
+
+      if (gameState.scene === 'house') {
+        for (const item of HOUSE_INTERACTABLES) {
+          if (Math.hypot(wx - item.x, wy - item.y) <= 52) {
+            if (Math.hypot(p.x - item.x, p.y - item.y) <= CLICK_REACH) {
+              item.action();
+            } else {
+              showToast('Dekati objek terlebih dahulu untuk berinteraksi.');
+            }
+            return;
+          }
+        }
+        return;
+      }
+
+      // 1. Cek klik pada Sumur Desa
+      const well = OUTDOOR_AREAS.well;
+      if (wx >= well.x - 10 && wx <= well.x + well.w + 10 && wy >= well.y - 20 && wy <= well.y + well.h + 14) {
+        const cx = well.x + well.w / 2;
+        const cy = well.y + well.h / 2;
+        if (Math.hypot(p.x - cx, p.y - cy) <= CLICK_REACH) openWellModal();
+        else showToast('Dekati Sumur Desa untuk mengambil air atau minum.');
+        return;
+      }
+
+      // 2. Cek klik pada Toko Desa
+      const shop = OUTDOOR_AREAS.shop;
+      if (wx >= shop.x && wx <= shop.x + shop.w && wy >= shop.y && wy <= shop.y + shop.h + 12) {
+        if (Math.hypot(p.x - 27 * TILE_SIZE, p.y - 8 * TILE_SIZE) <= 155) openShopModal('bibit');
+        else showToast('Dekati pintu Toko Desa untuk berbelanja.');
+        return;
+      }
+
+      // 3. Cek klik pada pintu Rumah Pemain
+      if (Math.hypot(wx - 7.5 * TILE_SIZE, wy - 7.6 * TILE_SIZE) <= 46) {
+        if (Math.hypot(p.x - 7.5 * TILE_SIZE, p.y - 8.0 * TILE_SIZE) <= CLICK_REACH) enterHouse();
+        else showToast('Dekati pintu rumah untuk masuk.');
+        return;
+      }
+
+      // 4. Cek klik pada Ternak
+      for (const a of gameState.animals) {
+        if (Math.hypot(wx - a.x, wy - a.y) <= 28) {
+          if (Math.hypot(p.x - a.x, p.y - a.y) <= CLICK_REACH) interactWithAnimal(a);
+          else showToast('Dekati ternak untuk memberi pakan atau memanen produk.');
+          return;
+        }
+      }
+
+      // 5. Cek klik pada Petak Kebun
+      for (const plot of gameState.farmPlots) {
+        const px = plot.col * TILE_SIZE;
+        const py = plot.row * TILE_SIZE;
+        if (wx >= px && wx <= px + TILE_SIZE && wy >= py && wy <= py + TILE_SIZE) {
+          const cx = px + TILE_SIZE / 2;
+          const cy = py + TILE_SIZE / 2;
+          if (Math.hypot(p.x - cx, p.y - cy) <= CLICK_REACH) interactWithFarmPlot(plot);
+          else showToast('Dekati petak tanah untuk menanam, menyiram, atau memanen.');
+          return;
+        }
+      }
+
+      // 6. Cek klik pada Zona Perluasan Terkunci
+      for (const exp of Object.values(EXPANSIONS)) {
+        if (gameState.expansions[exp.id]) continue;
+        const rx = exp.area.col * TILE_SIZE;
+        const ry = exp.area.row * TILE_SIZE;
+        const rw = exp.area.w * TILE_SIZE;
+        const rh = exp.area.h * TILE_SIZE;
+        if (wx >= rx && wx <= rx + rw && wy >= ry && wy <= ry + rh) {
+          const cx = rx + rw / 2;
+          const cy = ry + rh / 2;
+          if (Math.hypot(p.x - cx, p.y - cy) <= 220) openShopModal('perluasan');
+          else showToast(`Dekati lahan atau kunjungi Toko (tab Perluasan) untuk membeli ${exp.name}.`);
+          return;
+        }
+      }
+
+      // 7. Cek klik pada Pintu Lumbung / Kandang
+      if (Math.hypot(wx - 28 * TILE_SIZE, wy - 19.3 * TILE_SIZE) <= 58) {
+        if (Math.hypot(p.x - 28 * TILE_SIZE, p.y - 20.1 * TILE_SIZE) <= CLICK_REACH) feedAllHungryAnimals();
+        else showToast('Dekati pintu lumbung untuk memberi pakan ternak.');
+      }
+    }
+
     function rectsOverlap(a, b) {
-      return (
-        a.x < b.x + b.w &&
-        a.x + a.w > b.x &&
-        a.y < b.y + b.h &&
-        a.y + a.h > b.y
-      );
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
     }
 
     function checkCollision(nextX, nextY) {
@@ -1253,16 +3404,111 @@
         w: p.width,
         h: p.height
       };
-
-      const colliders = gameState.scene === 'house' ? HOUSE_COLLIDERS : OUTDOOR_COLLIDERS;
+      const colliders = getActiveColliders();
       for (let i = 0; i < colliders.length; i++) {
         if (rectsOverlap(box, colliders[i])) return true;
       }
       return false;
     }
 
+    /**
+     * Mengumpulkan seluruh target interaktif terdekat (bangunan, petak kebun, ternak, papan perluasan).
+     */
+    function findNearestInteractable() {
+      const p = gameState.player;
+      if (gameState.scene === 'house') {
+        let best = null;
+        let bestDist = Infinity;
+        for (const item of HOUSE_INTERACTABLES) {
+          const d = Math.hypot(p.x - item.x, p.y - item.y);
+          if (d <= item.radius && d < bestDist) {
+            best = item;
+            bestDist = d;
+          }
+        }
+        return best;
+      }
+
+      let best = null;
+      let bestDist = Infinity;
+
+      // 1. Objek statis (Rumah, Toko, Sumur, Papan, Lumbung)
+      for (const item of OUTDOOR_INTERACTABLES) {
+        const d = Math.hypot(p.x - item.x, p.y - item.y);
+        if (d <= item.radius && d < bestDist) {
+          best = item;
+          bestDist = d;
+        }
+      }
+
+      // 2. Petak kebun terdekat (prioritas posisi sedikit di depan arah hadap pemain)
+      let lookX = p.x;
+      let lookY = p.y;
+      if (p.dir === 'up') lookY -= 16;
+      if (p.dir === 'down') lookY += 16;
+      if (p.dir === 'left') lookX -= 16;
+      if (p.dir === 'right') lookX += 16;
+
+      for (const plot of gameState.farmPlots) {
+        const cx = (plot.col + 0.5) * TILE_SIZE;
+        const cy = (plot.row + 0.5) * TILE_SIZE;
+        const d = Math.hypot(lookX - cx, lookY - cy);
+        if (d <= 44 && d < bestDist) {
+          let label = '[E] Tanam Bibit';
+          if (isPlotReady(plot)) {
+            label = `[E] Panen ${CROP_META[plot.cropType].name}`;
+          } else if (plot.cropType && !plot.watered) {
+            label = `[E] Siram ${CROP_META[plot.cropType].name}`;
+          } else if (plot.cropType && plot.watered) {
+            const pct = Math.min(99, Math.floor((plot.growthSec / BALANCE_CONFIG.CROPS[plot.cropType].growSec) * 100));
+            label = `[E] ${CROP_META[plot.cropType].name} (${pct}%)`;
+          } else {
+            const slot = getSelectedHotbarSlot();
+            if (slot.type === 'seed') {
+              label = `[E] Tanam ${CROP_META[slot.id].name}`;
+            }
+          }
+          best = { x: cx, y: cy, label, action: () => interactWithFarmPlot(plot) };
+          bestDist = d;
+        }
+      }
+
+      // 3. Ternak terdekat
+      for (const a of gameState.animals) {
+        const d = Math.hypot(p.x - a.x, p.y - a.y);
+        if (d <= 54 && d < bestDist) {
+          const meta = ANIMAL_META[a.type];
+          let label = `[E] Cek ${a.isAdult ? meta.name : meta.babyName}`;
+          if (a.isAdult && a.productReady) label = `[E] Panen ${meta.productName}`;
+          else if (!a.fed) label = `[E] Beri Pakan ${a.isAdult ? meta.name : meta.babyName}`;
+          best = { x: a.x, y: a.y, label, action: () => interactWithAnimal(a) };
+          bestDist = d;
+        }
+      }
+
+      // 4. Papan Perluasan yang masih terkunci
+      for (const exp of Object.values(EXPANSIONS)) {
+        if (gameState.expansions[exp.id]) continue;
+        const sx = (exp.area.col + exp.area.w / 2) * TILE_SIZE;
+        const sy = (exp.area.row + 0.6) * TILE_SIZE;
+        const d = Math.hypot(p.x - sx, p.y - sy);
+        if (d <= 68 && d < bestDist) {
+          const price = getBuyPrice(exp.basePrice);
+          best = {
+            x: sx,
+            y: sy,
+            label: `[E] Beli ${exp.name} (${formatMoney(price)})`,
+            action: () => openShopModal('perluasan')
+          };
+          bestDist = d;
+        }
+      }
+
+      return best;
+    }
+
     function updatePlayer(dt) {
-      if (gameState.screen !== 'playing' || gameState.transition.active) return;
+      if (gameState.screen !== 'playing' || gameState.transition.active || isAnyModalOpen()) return;
 
       let vx = 0;
       let vy = 0;
@@ -1274,12 +3520,10 @@
       const p = gameState.player;
 
       if (vx !== 0 || vy !== 0) {
-        // Normalisasi kecepatan diagonal
         const len = Math.hypot(vx, vy);
         vx /= len;
         vy /= len;
 
-        // Tentukan arah hadap karakter
         if (Math.abs(vx) > Math.abs(vy)) {
           p.dir = vx > 0 ? 'right' : 'left';
         } else {
@@ -1289,13 +3533,8 @@
         const stepX = vx * p.speed * dt;
         const stepY = vy * p.speed * dt;
 
-        // Resolusi kolisi terpisah X dan Y agar karakter meluncur halus di tepi dinding
-        if (!checkCollision(p.x + stepX, p.y)) {
-          p.x += stepX;
-        }
-        if (!checkCollision(p.x, p.y + stepY)) {
-          p.y += stepY;
-        }
+        if (!checkCollision(p.x + stepX, p.y)) p.x += stepX;
+        if (!checkCollision(p.x, p.y + stepY)) p.y += stepY;
 
         p.isMoving = true;
         p.animTimer += dt * 9;
@@ -1304,19 +3543,7 @@
         p.animTimer = 0;
       }
 
-      // Cari objek interaktif terdekat
-      const list = gameState.scene === 'house' ? HOUSE_INTERACTABLES : OUTDOOR_INTERACTABLES;
-      let closest = null;
-      let closestDist = Infinity;
-
-      for (const item of list) {
-        const d = Math.hypot(p.x - item.x, p.y - item.y);
-        if (d <= item.radius && d < closestDist) {
-          closest = item;
-          closestDist = d;
-        }
-      }
-      gameState.activeInteractable = closest;
+      gameState.activeInteractable = findNearestInteractable();
     }
 
     function getTargetCameraPos() {
@@ -1326,18 +3553,11 @@
       let targetX = gameState.player.x - canvas.width / 2;
       let targetY = gameState.player.y - canvas.height / 2;
 
-      // Jika layar lebih besar dari peta (misal di dalam rumah), pusatkan peta di tengah layar
-      if (canvas.width >= mapW) {
-        targetX = -(canvas.width - mapW) / 2;
-      } else {
-        targetX = Math.max(0, Math.min(mapW - canvas.width, targetX));
-      }
+      if (canvas.width >= mapW) targetX = -(canvas.width - mapW) / 2;
+      else targetX = Math.max(0, Math.min(mapW - canvas.width, targetX));
 
-      if (canvas.height >= mapH) {
-        targetY = -(canvas.height - mapH) / 2;
-      } else {
-        targetY = Math.max(0, Math.min(mapH - canvas.height, targetY));
-      }
+      if (canvas.height >= mapH) targetY = -(canvas.height - mapH) / 2;
+      else targetY = Math.max(0, Math.min(mapH - canvas.height, targetY));
 
       return { x: targetX, y: targetY };
     }
@@ -1355,13 +3575,12 @@
     }
 
     /* =====================================================================
-       8. RENDERER LATAR TITLE SCREEN (PANORAMA PERTANIAN 2D ANIMASI)
+       9. RENDERER LATAR TITLE SCREEN
        ===================================================================== */
     function renderTitleBackdrop() {
       const w = canvas.width;
       const h = canvas.height;
 
-      // Langit cerah hangat
       const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
       skyGrad.addColorStop(0, '#62b6ea');
       skyGrad.addColorStop(0.65, '#a8e0f5');
@@ -1369,7 +3588,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Matahari hangat
       ctx.fillStyle = '#ffe57f';
       ctx.beginPath();
       ctx.arc(w * 0.82, h * 0.18, 44, 0, Math.PI * 2);
@@ -1379,7 +3597,6 @@
       ctx.arc(w * 0.82, h * 0.18, 66 + Math.sin(globalAnimTime * 1.5) * 4, 0, Math.PI * 2);
       ctx.fill();
 
-      // Awan bergerak pelan
       ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
       for (let i = 0; i < 5; i++) {
         const cx = ((i * 310 + globalAnimTime * (14 + i * 3)) % (w + 220)) - 110;
@@ -1391,7 +3608,6 @@
         ctx.fill();
       }
 
-      // Perbukitan hijau berlapis
       ctx.fillStyle = '#6db55c';
       ctx.beginPath();
       ctx.moveTo(0, h * 0.62);
@@ -1402,11 +3618,9 @@
       ctx.closePath();
       ctx.fill();
 
-      // Padang rumput depan
       ctx.fillStyle = '#539945';
       ctx.fillRect(0, h * 0.62, w, h * 0.38);
 
-      // Barisan ladang pertanian bergoyang pelan
       const fieldTop = h * 0.72;
       for (let row = 0; row < 4; row++) {
         const y = fieldTop + row * 34;
@@ -1421,7 +3635,6 @@
         }
       }
 
-      // Siluet lumbung merah klasik di kiri latar
       const barnX = w * 0.14;
       const barnY = h * 0.49;
       ctx.fillStyle = '#b44332';
@@ -1436,7 +3649,6 @@
       ctx.fillStyle = '#f2dfc0';
       ctx.fillRect(barnX + 36, barnY + 62, 38, 46);
 
-      // Kincir angin berputar di kanan latar
       const millX = w * 0.84;
       const millY = h * 0.56;
       ctx.fillStyle = '#d8c39e';
@@ -1460,7 +3672,6 @@
       }
       ctx.restore();
 
-      // Pagar kayu sepanjang padang
       ctx.fillStyle = '#8b5a2b';
       ctx.fillRect(0, h * 0.67, w, 6);
       ctx.fillRect(0, h * 0.695, w, 6);
@@ -1470,349 +3681,636 @@
     }
 
     /* =====================================================================
-       9. RENDERER DUNIA 2D LUAR RUANGAN (OUTDOOR)
+       10. RENDERER DUNIA 2D LUAR RUANGAN (OUTDOOR)
        ===================================================================== */
     function renderOutdoorWorld() {
-      // 1. Dasar rumput dengan variasi kotak halus
-      for (let r = 0; r < WORLD_ROWS; r++) {
-        for (let c = 0; c < WORLD_COLS; c++) {
-          ctx.fillStyle = (r + c) % 2 === 0 ? '#68a84a' : '#61a044';
+      // 1. Dasar rumput
+for (let c = 0; c < WORLD_COLS; c++) {
+          const isEven = (r + c) % 2 === 0;
+          ctx.fillStyle = isEven ? '#6aa84f' : '#63a049';
           ctx.fillRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+
+          // Detail helai rumput halus pada beberapa ubin
+          if ((r * 7 + c * 13) % 5 === 0) {
+            ctx.fillStyle = '#568d3f';
+            ctx.fillRect(c * TILE_SIZE + 10, r * TILE_SIZE + 14, 3, 7);
+            ctx.fillRect(c * TILE_SIZE + 15, r * TILE_SIZE + 17, 3, 5);
+          }
         }
       }
 
-      // 2. Jalanan tanah / kerikil desa
-      OUTDOOR_ROADS.forEach((road) => {
+      // 2. Jalanan desa (tanah padat bertepi hangat)
+      OUTDOOR_ROADS.forEach(road => {
         const rx = road.col * TILE_SIZE;
         const ry = road.row * TILE_SIZE;
         const rw = road.w * TILE_SIZE;
         const rh = road.h * TILE_SIZE;
 
-        ctx.fillStyle = '#c8a675';
+        ctx.fillStyle = '#b99364';
+        ctx.fillRect(rx - 3, ry - 3, rw + 6, rh + 6);
+        ctx.fillStyle = '#d3b282';
         ctx.fillRect(rx, ry, rw, rh);
 
-        // Garis tepi jalan & detail kerikil
-        ctx.fillStyle = '#b49060';
-        for (let py = ry + 10; py < ry + rh - 8; py += 22) {
-          for (let px = rx + 12; px < rx + rw - 8; px += 26) {
-            ctx.fillRect(px, py, 6, 4);
+        // Tekstur batu kerikil halus pada jalan
+        ctx.fillStyle = 'rgba(138, 98, 56, 0.25)';
+        for (let px = rx + 12; px < rx + rw - 10; px += 32) {
+          for (let py = ry + 12; py < ry + rh - 10; py += 28) {
+            ctx.beginPath();
+            ctx.arc(px + ((py % 3) * 3), py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       });
 
-      // Alun-alun kecil sekitar sumur
-      ctx.fillStyle = '#cbb082';
-      ctx.fillRect(14.3 * TILE_SIZE, 8.4 * TILE_SIZE, 3.4 * TILE_SIZE, 3.4 * TILE_SIZE);
-      ctx.strokeStyle = '#9c8054';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(14.3 * TILE_SIZE, 8.4 * TILE_SIZE, 3.4 * TILE_SIZE, 3.4 * TILE_SIZE);
-
       // 3. Bunga liar dekoratif
-      DECOR_FLOWERS.forEach((f) => {
-        ctx.fillStyle = '#3f7d2d';
-        ctx.fillRect(f.x - 1, f.y, 2, 6);
-        ctx.fillStyle = f.color;
+      DECOR_FLOWERS.forEach(fl => {
+        ctx.fillStyle = '#3f7d32';
+        ctx.fillRect(fl.x - 1, fl.y, 2, 7);
+        ctx.fillStyle = fl.color;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, 4, 0, Math.PI * 2);
+        ctx.arc(fl.x, fl.y - 1, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f4a261';
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y - 1, 1.5, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // 4. Area Kebun Awal (tanah olahan & pagar kayu)
-      drawFarmArea();
+      // 4. Area Kebun Awal & Padang Kandang Awal
+      drawBaseFarmArea();
+      drawBasePastureArea();
 
-      // 5. Area Kandang (padang ternak, pagar, palung pakan & bangunan lumbung)
-      drawBarnAndPasture();
+      // 5. Zona Perluasan Kebun & Kandang (Terkunci / Terbuka)
+      drawExpansionZones();
 
-      // 6. Bangunan Utama: Rumah Pemain, Toko, Sumur
-      drawPlayerHouseExterior();
+      // 6. Petak Tanah & Tanaman (kebun awal + perluasan)
+      gameState.farmPlots.forEach(plot => drawFarmPlot(plot));
+
+      // 7. Bangunan & Fasilitas Utama (Rumah, Toko, Sumur, Lumbung)
+      drawHouseBuilding();
       drawShopBuilding();
-      drawWell();
+      drawWellStructure();
+      drawBarnBuilding();
 
-      // 7. Pohon perimeter hutan
-      DECOR_TREES.forEach((tree) => drawTree(tree.x, tree.y, tree.scale));
+      // Papan Info Kebun
+      drawWoodSign(8.3 * TILE_SIZE, 17.3 * TILE_SIZE, 'KEBUN');
 
-      // 8. Lampu Jalan (tiang & bohlam menyala otomatis saat malam)
-      STREET_LAMPS.forEach((lamp) => drawStreetLamp(lamp));
+      // 8. Kumpulkan entitas untuk pengurutan kedalaman (Y-Sort: Ternak, Lampu, Pohon, Pemain)
+      const renderables = [];
 
-      // 9. Karakter Pemain
-      drawPlayerCharacter();
-    }
-
-    function drawFarmArea() {
-      const a = OUTDOOR_AREAS.farm;
-
-      // Latar tanah kebun
-      ctx.fillStyle = '#5a8f3e';
-      ctx.fillRect(a.x, a.y, a.w, a.h);
-
-      // Petak tanah siap tanam dari gameState.farmPlots
-      gameState.farmPlots.forEach((plot) => {
-        const px = plot.col * TILE_SIZE + 4;
-        const py = plot.row * TILE_SIZE + 4;
-        const size = TILE_SIZE - 8;
-
-        ctx.fillStyle = plot.watered ? '#5b3a20' : '#855834';
-        ctx.fillRect(px, py, size, size);
-
-        // Garis alur cangkulan
-        ctx.fillStyle = plot.watered ? '#4a2e18' : '#704829';
-        ctx.fillRect(px + 4, py + 8, size - 8, 4);
-        ctx.fillRect(px + 4, py + 18, size - 8, 4);
-        ctx.fillRect(px + 4, py + 28, size - 8, 4);
+      gameState.animals.forEach(animal => {
+        renderables.push({
+          sortY: animal.y,
+          draw: () => drawAnimal(animal)
+        });
       });
 
-      // Pagar kayu keliling kebun (pintu masuk kolom 9-10)
-      drawFenceLine(4 * TILE_SIZE, 17 * TILE_SIZE, 9 * TILE_SIZE, 17 * TILE_SIZE);
-      drawFenceLine(11 * TILE_SIZE, 17 * TILE_SIZE, 15 * TILE_SIZE, 17 * TILE_SIZE);
-      drawFenceLine(4 * TILE_SIZE, 23 * TILE_SIZE, 15 * TILE_SIZE, 23 * TILE_SIZE);
-      drawFenceLine(4 * TILE_SIZE, 17 * TILE_SIZE, 4 * TILE_SIZE, 23 * TILE_SIZE);
-      drawFenceLine(15 * TILE_SIZE, 17 * TILE_SIZE, 15 * TILE_SIZE, 23 * TILE_SIZE);
+      STREET_LAMPS.forEach(lamp => {
+        renderables.push({
+          sortY: lamp.y,
+          draw: () => drawStreetLamp(lamp)
+        });
+      });
 
-      // Papan nama "KEBUN"
-      drawSignpost(8.3 * TILE_SIZE, 17.2 * TILE_SIZE, 'KEBUN');
+      DECOR_TREES.forEach(tree => {
+        renderables.push({
+          sortY: tree.y,
+          draw: () => drawTree(tree.x, tree.y, tree.scale)
+        });
+      });
+
+      renderables.push({
+        sortY: gameState.player.y,
+        draw: () => drawPlayer()
+      });
+
+      renderables.sort((a, b) => a.sortY - b.sortY);
+      renderables.forEach(item => item.draw());
+
+      // 9. Highlight kursor pada petak kebun yang bisa diklik
+      drawHoveredPlotOutline();
+
+      // 10. Prompt interaksi mengambang ([E] ...)
+      if (gameState.activeInteractable) {
+        drawInteractionPrompt(
+          gameState.activeInteractable.x,
+          gameState.activeInteractable.y - 34,
+          gameState.activeInteractable.label
+        );
+      }
     }
 
-    function drawBarnAndPasture() {
-      const p = OUTDOOR_AREAS.pasture;
-      const b = OUTDOOR_AREAS.barn;
+    function drawBaseFarmArea() {
+      const f = OUTDOOR_AREAS.farm;
+      ctx.fillStyle = '#5c9342';
+      ctx.fillRect(f.x, f.y, f.w, f.h);
 
-      // Rumput padang ternak lebih subur
-      ctx.fillStyle = '#5c9c41';
+      // Pagar kayu sekeliling kebun awal (gerbang di kolom 9-10 baris 17)
+      drawFenceHorizontal(4 * TILE_SIZE, 17 * TILE_SIZE, 5 * TILE_SIZE);
+      drawFenceHorizontal(11 * TILE_SIZE, 17 * TILE_SIZE, 4 * TILE_SIZE);
+      drawFenceHorizontal(4 * TILE_SIZE, 22.7 * TILE_SIZE, 11 * TILE_SIZE);
+      drawFenceVertical(4 * TILE_SIZE, 17 * TILE_SIZE, 6 * TILE_SIZE);
+      drawFenceVertical(14.7 * TILE_SIZE, 17 * TILE_SIZE, 6 * TILE_SIZE);
+    }
+
+    function drawBasePastureArea() {
+      const p = OUTDOOR_AREAS.pasture;
+      ctx.fillStyle = '#74b252';
       ctx.fillRect(p.x, p.y, p.w, p.h);
 
-      // Tumpukan jerami & bak air ternak
-      ctx.fillStyle = '#dfba57';
-      ctx.fillRect(20 * TILE_SIZE, 20.5 * TILE_SIZE, 42, 28);
-      ctx.strokeStyle = '#a8842c';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(20 * TILE_SIZE, 20.5 * TILE_SIZE, 42, 28);
+      // Aksen rumput pakan di dalam padang kandang
+      ctx.fillStyle = '#629c43';
+      for (let gx = p.x + 28; gx < p.x + p.w - 28; gx += 58) {
+        for (let gy = p.y + 38; gy < p.y + p.h - 24; gy += 44) {
+          ctx.beginPath();
+          ctx.ellipse(gx, gy, 12, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
-      // Bak minum ternak
-      ctx.fillStyle = '#755030';
-      ctx.fillRect(20 * TILE_SIZE, 18.6 * TILE_SIZE, 64, 24);
-      ctx.fillStyle = '#4da6d6';
-      ctx.fillRect(20 * TILE_SIZE + 5, 18.6 * TILE_SIZE + 5, 54, 14);
-
-      // Pagar keliling kandang (pintu masuk kolom 22-23)
-      drawFenceLine(19 * TILE_SIZE, 17 * TILE_SIZE, 22 * TILE_SIZE, 17 * TILE_SIZE);
-      drawFenceLine(24 * TILE_SIZE, 17 * TILE_SIZE, 26 * TILE_SIZE, 17 * TILE_SIZE);
-      drawFenceLine(19 * TILE_SIZE, 23 * TILE_SIZE, 31 * TILE_SIZE, 23 * TILE_SIZE);
-      drawFenceLine(19 * TILE_SIZE, 17 * TILE_SIZE, 19 * TILE_SIZE, 23 * TILE_SIZE);
-      drawFenceLine(31 * TILE_SIZE, 17 * TILE_SIZE, 31 * TILE_SIZE, 23 * TILE_SIZE);
-
-      // Bangunan Lumbung/Kandang Merah
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.fillRect(b.x + 6, b.y + b.h - 8, b.w - 4, 14);
-
-      ctx.fillStyle = '#b44332';
-      ctx.fillRect(b.x, b.y + 44, b.w, b.h - 44);
-      ctx.strokeStyle = '#692116';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(b.x, b.y + 44, b.w, b.h - 44);
-
-      // Atap lumbung
-      ctx.fillStyle = '#7d291d';
-      ctx.beginPath();
-      ctx.moveTo(b.x - 10, b.y + 48);
-      ctx.lineTo(b.x + b.w / 2, b.y - 6);
-      ctx.lineTo(b.x + b.w + 10, b.y + 48);
-      ctx.closePath();
-      ctx.fill();
-
-      // Pintu ganda lumbung dengan palang X putih
-      const doorX = b.x + b.w / 2 - 28;
-      const doorY = b.y + b.h - 62;
-      ctx.fillStyle = '#6e281d';
-      ctx.fillRect(doorX, doorY, 56, 62);
-      ctx.strokeStyle = '#f5e8cc';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(doorX, doorY, 56, 62);
-      ctx.beginPath();
-      ctx.moveTo(doorX, doorY);
-      ctx.lineTo(doorX + 56, doorY + 62);
-      ctx.moveTo(doorX + 56, doorY);
-      ctx.lineTo(doorX, doorY + 62);
-      ctx.stroke();
-
-      // Papan nama "KANDANG"
-      drawSignpost(21.1 * TILE_SIZE, 17.2 * TILE_SIZE, 'KANDANG');
+      // Pagar kayu kandang (gerbang di kolom 22-23 baris 17)
+      drawFenceHorizontal(19 * TILE_SIZE, 17 * TILE_SIZE, 3 * TILE_SIZE);
+      drawFenceHorizontal(24 * TILE_SIZE, 17 * TILE_SIZE, 2 * TILE_SIZE);
+      drawFenceHorizontal(19 * TILE_SIZE, 22.7 * TILE_SIZE, 12 * TILE_SIZE);
+      drawFenceVertical(19 * TILE_SIZE, 17 * TILE_SIZE, 6 * TILE_SIZE);
+      drawFenceVertical(30.7 * TILE_SIZE, 17 * TILE_SIZE, 6 * TILE_SIZE);
     }
 
-    function drawPlayerHouseExterior() {
+    function drawExpansionZones() {
+      Object.values(EXPANSIONS).forEach(exp => {
+        const rx = exp.area.col * TILE_SIZE;
+        const ry = exp.area.row * TILE_SIZE;
+        const rw = exp.area.w * TILE_SIZE;
+        const rh = exp.area.h * TILE_SIZE;
+        const unlocked = gameState.expansions[exp.id];
+
+        if (!unlocked) {
+          // Lahan terkunci: garis putus-putus & papan "DIJUAL"
+          ctx.save();
+          ctx.fillStyle = 'rgba(72, 54, 34, 0.22)';
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = 'rgba(245, 225, 175, 0.75)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([10, 8]);
+          ctx.strokeRect(rx + 4, ry + 4, rw - 8, rh - 8);
+          ctx.restore();
+
+          // Papan penanda perluasan
+          const cx = rx + rw / 2;
+          const cy = ry + rh / 2;
+          drawWoodSign(cx, ry + 26, 'DIJUAL');
+
+          ctx.fillStyle = 'rgba(42, 26, 12, 0.85)';
+          drawRoundedRect(ctx, cx - 102, cy - 18, 204, 46, 8);
+          ctx.fill();
+          ctx.strokeStyle = '#d4a359';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff5dc';
+          ctx.font = 'bold 12px Segoe UI, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${exp.icon} ${exp.name}`, cx, cy - 1);
+          ctx.fillStyle = '#ffe07d';
+          ctx.font = 'bold 11px Segoe UI, sans-serif';
+          ctx.fillText(`Harga: ${formatMoney(getBuyPrice(exp.basePrice))}`, cx, cy + 17);
+        } else if (exp.type === 'farm') {
+          // Perluasan kebun terbuka
+          ctx.fillStyle = '#5c9342';
+          ctx.fillRect(rx, ry, rw, rh);
+          drawFenceHorizontal(rx, ry + rh - 10, rw);
+          drawFenceVertical(rx, ry, rh);
+          drawFenceVertical(rx + rw - 10, ry, rh);
+        } else if (exp.type === 'barn') {
+          // Perluasan kandang terbuka + gubuk kandang
+          ctx.fillStyle = '#74b252';
+          ctx.fillRect(rx, ry, rw, rh);
+          drawFenceHorizontal(rx, ry + rh - 10, rw);
+          drawFenceVertical(rx, ry, rh);
+          drawFenceVertical(rx + rw - 10, ry, rh);
+
+          // Bangunan kandang baru di bagian atas zona
+          const sx = rx + 0.3 * TILE_SIZE;
+          const sy = ry + 0.1 * TILE_SIZE;
+          const sw = 5.4 * TILE_SIZE;
+          const sh = 1.5 * TILE_SIZE;
+
+          ctx.fillStyle = '#9c3b2b';
+          ctx.fillRect(sx, sy + 20, sw, sh - 20);
+          ctx.fillStyle = '#6c2519';
+          ctx.beginPath();
+          ctx.moveTo(sx - 8, sy + 24);
+          ctx.lineTo(sx + sw / 2, sy - 6);
+          ctx.lineTo(sx + sw + 8, sy + 24);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#f2dfc0';
+          ctx.fillRect(sx + sw / 2 - 20, sy + 32, 40, sh - 32);
+          ctx.strokeStyle = '#6b4423';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx + sw / 2 - 20, sy + 32, 40, sh - 32);
+        }
+      });
+    }
+
+    function drawFarmPlot(plot) {
+      const px = plot.col * TILE_SIZE + 3;
+      const py = plot.row * TILE_SIZE + 3;
+      const size = TILE_SIZE - 6;
+
+      // Warna tanah: basah (gelap) vs kering (coklat muda)
+      ctx.fillStyle = plot.watered ? '#56361f' : '#8b5e3c';
+      drawRoundedRect(ctx, px, py, size, size, 6);
+      ctx.fill();
+
+      // Garis alur bajakan tanah
+      ctx.strokeStyle = plot.watered ? '#3f2513' : '#734b2e';
+      ctx.lineWidth = 2;
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(px + 6, py + i * 10);
+        ctx.lineTo(px + size - 6, py + i * 10);
+        ctx.stroke();
+      }
+
+      if (!plot.cropType) return;
+
+      const cfg = BALANCE_CONFIG.CROPS[plot.cropType];
+      const meta = CROP_META[plot.cropType];
+      const progress = Math.min(1, plot.growthSec / cfg.growSec);
+      const ready = progress >= 1;
+      const cx = px + size / 2;
+      const cy = py + size / 2;
+
+      if (progress < 0.35) {
+        // Tahap bibit / kecambah
+        ctx.fillStyle = meta.sproutColor;
+        ctx.beginPath();
+        ctx.arc(cx - 5, cy + 4, 4, 0, Math.PI * 2);
+        ctx.arc(cx + 5, cy + 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (!ready) {
+        // Tahap tumbuh sedang (daun rimbun)
+        const r = 7 + progress * 6;
+        ctx.fillStyle = meta.sproutColor;
+        ctx.beginPath();
+        ctx.arc(cx - 6, cy + 2, r * 0.65, 0, Math.PI * 2);
+        ctx.arc(cx + 6, cy + 2, r * 0.65, 0, Math.PI * 2);
+        ctx.arc(cx, cy - 4, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Tahap matang / siap panen
+        const bob = Math.sin(globalAnimTime * 5 + plot.col + plot.row) * 2.5;
+        ctx.fillStyle = '#3f8a36';
+        ctx.beginPath();
+        ctx.arc(cx, cy + 3, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = meta.matureColor;
+        ctx.beginPath();
+        ctx.arc(cx - 6, cy - 1 + bob * 0.3, 5, 0, Math.PI * 2);
+        ctx.arc(cx + 6, cy - 2 + bob * 0.3, 5, 0, Math.PI * 2);
+        ctx.arc(cx, cy - 7 + bob * 0.3, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ikon buah & kilau siap panen
+        ctx.font = '18px Segoe UI Emoji, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(meta.icon, cx, cy - 6 + bob);
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      // Indikator status kering (butuh air) jika belum matang
+      if (!ready && !plot.watered) {
+        const pulse = 0.75 + Math.sin(globalAnimTime * 4) * 0.25;
+        ctx.fillStyle = `rgba(92, 195, 255, ${pulse})`;
+        ctx.beginPath();
+        ctx.arc(px + size - 7, py + 8, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#184b6e';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      // Bar progres pertumbuhan tipis di bagian bawah petak
+      if (!ready) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.fillRect(px + 4, py + size - 6, size - 8, 4);
+        ctx.fillStyle = plot.watered ? '#8fe05a' : '#d6a456';
+        ctx.fillRect(px + 4, py + size - 6, (size - 8) * progress, 4);
+      }
+    }
+
+    function drawHoveredPlotOutline() {
+      const hx = gameState.hoveredWorldPos.x;
+      const hy = gameState.hoveredWorldPos.y;
+      for (const plot of gameState.farmPlots) {
+        const px = plot.col * TILE_SIZE;
+        const py = plot.row * TILE_SIZE;
+        if (hx >= px && hx <= px + TILE_SIZE && hy >= py && hy <= py + TILE_SIZE) {
+          ctx.strokeStyle = 'rgba(255, 240, 140, 0.9)';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+          break;
+        }
+      }
+    }
+
+    function drawHouseBuilding() {
       const h = OUTDOOR_AREAS.house;
 
       // Bayangan rumah
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-      ctx.fillRect(h.x + 8, h.y + h.h - 10, h.w - 4, 16);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(h.x + 8, h.y + h.h - 10, h.w, 18);
 
-      // Dinding rumah kayu hangat
-      ctx.fillStyle = '#ead2a7';
-      ctx.fillRect(h.x + 8, h.y + 62, h.w - 16, h.h - 64);
-      ctx.strokeStyle = '#754c29';
+      // Dinding krem kayu
+      ctx.fillStyle = '#f1dfbe';
+      ctx.fillRect(h.x + 10, h.y + 72, h.w - 20, h.h - 72);
+      ctx.strokeStyle = '#7b512a';
       ctx.lineWidth = 4;
-      ctx.strokeRect(h.x + 8, h.y + 62, h.w - 16, h.h - 64);
+      ctx.strokeRect(h.x + 10, h.y + 72, h.w - 20, h.h - 72);
 
       // Cerobong asap
-      ctx.fillStyle = '#8b4c39';
-      ctx.fillRect(h.x + h.w - 64, h.y - 10, 28, 52);
+      ctx.fillStyle = '#8b4533';
+      ctx.fillRect(h.x + h.w - 68, h.y - 6, 30, 54);
 
-      // Atap rumah merah bata
-      ctx.fillStyle = '#c45238';
+      // Atap genteng hangat
+      ctx.fillStyle = '#b44835';
       ctx.beginPath();
-      ctx.moveTo(h.x - 12, h.y + 70);
-      ctx.lineTo(h.x + h.w / 2, h.y - 8);
-      ctx.lineTo(h.x + h.w + 12, h.y + 70);
+      ctx.moveTo(h.x - 10, h.y + 84);
+      ctx.lineTo(h.x + h.w / 2, h.y - 12);
+      ctx.lineTo(h.x + h.w + 10, h.y + 84);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = '#752b1b';
+      ctx.strokeStyle = '#6c2519';
       ctx.lineWidth = 4;
       ctx.stroke();
 
-      // Jendela (menyala kuning hangat saat malam hari)
-      const winColor = gameState.lighting.lampsOn ? '#ffe184' : '#7cb9db';
-      drawWindow(h.x + 36, h.y + 116, 48, 42, winColor);
-      drawWindow(h.x + h.w - 84, h.y + 116, 48, 42, winColor);
-
-      // Pintu depan Rumah Pemain
+      // Pintu utama (sejajar 7.5 * TILE_SIZE)
       const doorX = 7.5 * TILE_SIZE - 22;
-      const doorY = h.y + h.h - 70;
-      ctx.fillStyle = '#7d4a23';
+      const doorY = h.y + h.h - 68;
+      ctx.fillStyle = '#7a4822';
       ctx.fillRect(doorX, doorY, 44, 68);
-      ctx.strokeStyle = '#472810';
+      ctx.strokeStyle = '#472710';
       ctx.lineWidth = 3;
       ctx.strokeRect(doorX, doorY, 44, 68);
-      // Gagang pintu emas
       ctx.fillStyle = '#f2c94c';
       ctx.beginPath();
-      ctx.arc(doorX + 34, doorY + 38, 4, 0, Math.PI * 2);
+      ctx.arc(doorX + 34, doorY + 36, 4, 0, Math.PI * 2);
       ctx.fill();
 
-      // Keset & papan label
-      ctx.fillStyle = '#a86934';
-      ctx.fillRect(doorX - 2, h.y + h.h - 2, 48, 12);
-      drawBuildingTag(h.x + h.w / 2, h.y + 42, 'RUMAH PEMAIN');
+      // Jendela kiri & kanan (bercahaya kuning saat malam)
+      const winColor = gameState.lighting.lampsOn ? '#ffe17d' : '#8ac6e8';
+      [h.x + 36, h.x + h.w - 92].forEach(wx => {
+        ctx.fillStyle = winColor;
+        ctx.fillRect(wx, h.y + 114, 54, 42);
+        ctx.strokeStyle = '#6b4423';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(wx, h.y + 114, 54, 42);
+        ctx.beginPath();
+        ctx.moveTo(wx + 27, h.y + 114);
+        ctx.lineTo(wx + 27, h.y + 156);
+        ctx.moveTo(wx, h.y + 135);
+        ctx.lineTo(wx + 54, h.y + 135);
+        ctx.stroke();
+      });
+
+      // Papan nama rumah
+      ctx.fillStyle = '#5c3618';
+      drawRoundedRect(ctx, h.x + h.w / 2 - 64, h.y + 82, 128, 22, 6);
+      ctx.fill();
+      ctx.fillStyle = '#fff5dc';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RUMAH PETANI', h.x + h.w / 2, h.y + 97);
     }
 
     function drawShopBuilding() {
       const s = OUTDOOR_AREAS.shop;
 
-      // Bayangan toko
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-      ctx.fillRect(s.x + 8, s.y + s.h - 10, s.w - 4, 16);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(s.x + 8, s.y + s.h - 10, s.w, 18);
 
       // Dinding toko
-      ctx.fillStyle = '#f2dfb8';
-      ctx.fillRect(s.x + 8, s.y + 56, s.w - 16, s.h - 58);
-      ctx.strokeStyle = '#6f4826';
+      ctx.fillStyle = '#f6ebd2';
+      ctx.fillRect(s.x + 8, s.y + 72, s.w - 16, s.h - 72);
+      ctx.strokeStyle = '#6e4724';
       ctx.lineWidth = 4;
-      ctx.strokeRect(s.x + 8, s.y + 56, s.w - 16, s.h - 58);
+      ctx.strokeRect(s.x + 8, s.y + 72, s.w - 16, s.h - 72);
 
-      // Atap biru tua khas toko desa
-      ctx.fillStyle = '#3b6d96';
-      ctx.fillRect(s.x - 6, s.y + 4, s.w + 12, 58);
-      ctx.strokeStyle = '#23445f';
+      // Atap biru-hijau khas toko desa
+      ctx.fillStyle = '#2f6e78';
+      ctx.beginPath();
+      ctx.moveTo(s.x - 10, s.y + 80);
+      ctx.lineTo(s.x + 28, s.y + 4);
+      ctx.lineTo(s.x + s.w - 28, s.y + 4);
+      ctx.lineTo(s.x + s.w + 10, s.y + 80);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#1b444b';
       ctx.lineWidth = 4;
-      ctx.strokeRect(s.x - 6, s.y + 4, s.w + 12, 58);
+      ctx.stroke();
 
-      // Kanopi belang merah-putih
-      const stripeCount = 8;
+      // Kanopi bergaris merah-putih
+      const stripeCount = 10;
       const stripeW = (s.w - 24) / stripeCount;
       for (let i = 0; i < stripeCount; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#d14a3b' : '#fff8e8';
-        ctx.fillRect(s.x + 12 + i * stripeW, s.y + 62, stripeW, 24);
+        ctx.fillStyle = i % 2 === 0 ? '#cf4336' : '#fff8e8';
+        ctx.fillRect(s.x + 12 + i * stripeW, s.y + 80, stripeW, 24);
       }
 
-      // Jendela etalase & pintu toko
-      const winColor = gameState.lighting.lampsOn ? '#ffe184' : '#85c7e8';
-      drawWindow(s.x + 34, s.y + 112, 64, 48, winColor);
-      drawWindow(s.x + s.w - 98, s.y + 112, 64, 48, winColor);
-
+      // Pintu toko (sejajar 27 * TILE_SIZE)
       const doorX = 27 * TILE_SIZE - 24;
-      const doorY = s.y + s.h - 72;
-      ctx.fillStyle = '#734420';
+      const doorY = s.y + s.h - 70;
+      ctx.fillStyle = '#6d411d';
       ctx.fillRect(doorX, doorY, 48, 70);
-      ctx.strokeStyle = '#3f220c';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(doorX, doorY, 48, 70);
+      ctx.fillStyle = gameState.lighting.lampsOn ? '#ffe17d' : '#a7d7f0';
+      ctx.fillRect(doorX + 8, doorY + 10, 32, 26);
 
-      // Peti pajangan buah di depan toko
-      ctx.fillStyle = '#9c6633';
-      ctx.fillRect(s.x + 36, s.y + s.h - 14, 38, 22);
-      ctx.fillStyle = '#e04f3e';
-      ctx.beginPath();
-      ctx.arc(s.x + 48, s.y + s.h - 6, 5, 0, Math.PI * 2);
-      ctx.arc(s.x + 62, s.y + s.h - 6, 5, 0, Math.PI * 2);
+      // Jendela etalase kiri & kanan
+      const winColor = gameState.lighting.lampsOn ? '#ffe48c' : '#9ed4ef';
+      [s.x + 30, s.x + s.w - 114].forEach(wx => {
+        ctx.fillStyle = winColor;
+        ctx.fillRect(wx, s.y + 124, 82, 46);
+        ctx.strokeStyle = '#5c3618';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(wx, s.y + 124, 82, 46);
+      });
+
+      // Papan nama toko
+      ctx.fillStyle = '#4c2c12';
+      drawRoundedRect(ctx, s.x + s.w / 2 - 76, s.y + 34, 152, 28, 8);
       ctx.fill();
-
-      drawBuildingTag(s.x + s.w / 2, s.y + 34, 'TOKO DESA');
+      ctx.strokeStyle = '#e6b85c';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#ffe9a8';
+      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🏪 TOKO DESA', s.x + s.w / 2, s.y + 53);
     }
 
-    function drawWell() {
+    function drawWellStructure() {
       const w = OUTDOOR_AREAS.well;
       const cx = w.x + w.w / 2;
-      const cy = w.y + w.h / 2 + 6;
+      const cy = w.y + w.h / 2 + 10;
 
-      // Bayangan
-      ctx.fillStyle = 'rgba(0,0,0,0.24)';
+      // Dasar batu melingkar
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 26, 36, 14, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 16, 40, 22, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Dinding batu sumur
-      ctx.fillStyle = '#8b939c';
+      ctx.fillStyle = '#8b9299';
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 12, 32, 20, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 4, 38, 24, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#535a61';
+      ctx.strokeStyle = '#585e64';
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Air di dalam sumur
-      ctx.fillStyle = '#2d82b7';
+      // Permukaan air sumur biru berkilau
+      ctx.fillStyle = '#2d8ac9';
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 6, 22, 12, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 2, 26, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(205, 240, 255, 0.65)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 7 + Math.sin(globalAnimTime * 2.4) * 2, cy - 1, 9, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Tiang kayu & atap kecil sumur
-      ctx.fillStyle = '#6e4522';
-      ctx.fillRect(cx - 26, cy - 32, 7, 42);
-      ctx.fillRect(cx + 19, cy - 32, 7, 42);
+      // Tiang & atap kayu sumur
+      ctx.fillStyle = '#6b4423';
+      ctx.fillRect(cx - 34, cy - 42, 7, 46);
+      ctx.fillRect(cx + 27, cy - 42, 7, 46);
 
       ctx.fillStyle = '#a44a32';
       ctx.beginPath();
-      ctx.moveTo(cx - 38, cy - 26);
-      ctx.lineTo(cx, cy - 52);
-      ctx.lineTo(cx + 38, cy - 26);
+      ctx.moveTo(cx - 44, cy - 36);
+      ctx.lineTo(cx, cy - 64);
+      ctx.lineTo(cx + 44, cy - 36);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = '#66291a';
+      ctx.strokeStyle = '#5d2719';
       ctx.lineWidth = 2.5;
       ctx.stroke();
     }
 
-    function drawStreetLamp(lamp) {
-      const { x, y } = lamp;
-      const isOn = gameState.lighting.lampsOn;
+    function drawBarnBuilding() {
+      const b = OUTDOOR_AREAS.barn;
 
-      // Bayangan tiang
-      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(b.x + 8, b.y + b.h - 10, b.w - 8, 16);
+
+      // Dinding merah lumbung
+      ctx.fillStyle = '#b44332';
+      ctx.fillRect(b.x + 8, b.y + 56, b.w - 16, b.h - 56);
+      ctx.strokeStyle = '#6e2318';
+      ctx.lineWidth = 3.5;
+      ctx.strokeRect(b.x + 8, b.y + 56, b.w - 16, b.h - 56);
+
+      // Atap lumbung
+      ctx.fillStyle = '#6c2519';
       ctx.beginPath();
-      ctx.ellipse(x, y + 4, 10, 5, 0, 0, Math.PI * 2);
+      ctx.moveTo(b.x - 6, b.y + 62);
+      ctx.lineTo(b.x + b.w / 2, b.y - 6);
+      ctx.lineTo(b.x + b.w + 6, b.y + 62);
+      ctx.closePath();
       ctx.fill();
 
-      // Dasar & tiang besi gelap
-      ctx.fillStyle = '#383e46';
-      ctx.fillRect(x - 6, y - 6, 12, 10);
-      ctx.fillRect(x - 3, y - 48, 6, 44);
+      // Pintu ganda lumbung dengan palang X putih
+      const doorX = b.x + b.w / 2 - 34;
+      const doorY = b.y + b.h - 68;
+      ctx.fillStyle = '#8b3224';
+      ctx.fillRect(doorX, doorY, 68, 68);
+      ctx.strokeStyle = '#f8ecd4';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(doorX, doorY, 68, 68);
+      ctx.beginPath();
+      ctx.moveTo(doorX, doorY);
+      ctx.lineTo(doorX + 68, doorY + 68);
+      ctx.moveTo(doorX + 68, doorY);
+      ctx.lineTo(doorX, doorY + 68);
+      ctx.stroke();
 
-      // Lengan & rumah lentera
-      ctx.fillStyle = '#262b30';
-      ctx.fillRect(x - 9, y - 58, 18, 5);
-      ctx.fillRect(x - 7, y - 53, 14, 14);
+      ctx.fillStyle = '#4c2512';
+      drawRoundedRect(ctx, b.x + b.w / 2 - 48, b.y + 66, 96, 20, 5);
+      ctx.fill();
+      ctx.fillStyle = '#fff5dc';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KANDANG', b.x + b.w / 2, b.y + 80);
+    }
 
-      // Bohlam menyala otomatis saat malam
-      ctx.fillStyle = isOn ? '#ffe47a' : '#8da3b0';
-      ctx.fillRect(x - 5, y - 51, 10, 10);
+    function drawFenceHorizontal(x, y, w) {
+      ctx.fillStyle = '#8e5a2b';
+      ctx.fillRect(x, y + 2, w, 5);
+      ctx.fillRect(x, y + 9, w, 5);
+      ctx.fillStyle = '#6b421f';
+      for (let px = x; px <= x + w - 6; px += 28) {
+        ctx.fillRect(px, y - 3, 7, 19);
+      }
+    }
+
+    function drawFenceVertical(x, y, h) {
+      ctx.fillStyle = '#8e5a2b';
+      ctx.fillRect(x + 3, y, 5, h);
+      ctx.fillStyle = '#6b421f';
+      for (let py = y; py <= y + h - 8; py += 28) {
+        ctx.fillRect(x, py, 11, 8);
+      }
+    }
+
+    function drawWoodSign(x, y, text) {
+      ctx.fillStyle = '#5c381a';
+      ctx.fillRect(x - 3, y - 8, 6, 22);
+      ctx.fillStyle = '#a8723d';
+      drawRoundedRect(ctx, x - 26, y - 24, 52, 20, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#5c381a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#fff6df';
+      ctx.font = 'bold 9px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, x, y - 11);
+    }
+
+    function drawStreetLamp(lamp) {
+      const on = gameState.lighting.lampsOn;
+
+      // Bayangan dasar tiang
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(lamp.x, lamp.y + 4, 12, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiang besi gelap
+      ctx.fillStyle = '#333b42';
+      ctx.fillRect(lamp.x - 4, lamp.y - 54, 8, 56);
+      ctx.fillRect(lamp.x - 8, lamp.y - 4, 16, 7);
+
+      // Lengan & kap lampu
+      ctx.fillStyle = '#252b30';
+      ctx.fillRect(lamp.x - 10, lamp.y - 58, 20, 6);
+
+      // Bohlam / lentera
+      ctx.fillStyle = on ? '#ffe57f' : '#8d99a6';
+      ctx.beginPath();
+      ctx.arc(lamp.x, lamp.y - 46, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (on) {
+        const glow = ctx.createRadialGradient(lamp.x, lamp.y - 46, 4, lamp.x, lamp.y - 46, 38);
+        glow.addColorStop(0, 'rgba(255, 232, 130, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 210, 90, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(lamp.x, lamp.y - 46, 38, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     function drawTree(x, y, scale = 1) {
@@ -1820,476 +4318,457 @@
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
       ctx.beginPath();
-      ctx.ellipse(0, 18, 22, 10, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 10, 22, 10, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Batang
-      ctx.fillStyle = '#6d4423';
-      ctx.fillRect(-7, -2, 14, 22);
+      ctx.fillStyle = '#6b4423';
+      ctx.fillRect(-7, -14, 14, 26);
 
-      // Rimbun daun berlapis
-      ctx.fillStyle = '#2f6d2c';
+      ctx.fillStyle = '#2e6b34';
       ctx.beginPath();
-      ctx.arc(0, -14, 24, 0, Math.PI * 2);
+      ctx.arc(0, -28, 26, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.fillStyle = '#448d3a';
+      ctx.fillStyle = '#3d8642';
       ctx.beginPath();
-      ctx.arc(-8, -18, 16, 0, Math.PI * 2);
-      ctx.arc(10, -16, 15, 0, Math.PI * 2);
-      ctx.arc(0, -26, 16, 0, Math.PI * 2);
+      ctx.arc(-8, -34, 17, 0, Math.PI * 2);
+      ctx.arc(10, -30, 16, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
 
-    function drawFenceLine(x1, y1, x2, y2) {
-      ctx.strokeStyle = '#7c4d25';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
+    function drawAnimal(a) {
+      const cfg = BALANCE_CONFIG.ANIMALS[a.type];
+      const meta = ANIMAL_META[a.type];
+      const scale = a.isAdult ? 1.0 : 0.72;
+      const bob = Math.sin(globalAnimTime * 4 + a.id) * 1.5;
 
-      // Tiang pagar berkala
-      const dist = Math.hypot(x2 - x1, y2 - y1);
-      const steps = Math.max(1, Math.floor(dist / 36));
-      ctx.fillStyle = '#5c3718';
-      for (let i = 0; i <= steps; i++) {
-        const px = x1 + ((x2 - x1) * i) / steps;
-        const py = y1 + ((y2 - y1) * i) / steps;
-        ctx.fillRect(px - 4, py - 8, 8, 14);
-      }
-    }
-
-    function drawWindow(x, y, w, h, color) {
-      ctx.fillStyle = color;
-      ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#6e4321';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(x, y, w, h);
-      ctx.beginPath();
-      ctx.moveTo(x + w / 2, y);
-      ctx.lineTo(x + w / 2, y + h);
-      ctx.moveTo(x, y + h / 2);
-      ctx.lineTo(x + w, y + h / 2);
-      ctx.stroke();
-    }
-
-    function drawBuildingTag(cx, cy, text) {
       ctx.save();
-      ctx.font = 'bold 12px Segoe UI, sans-serif';
-      const tw = ctx.measureText(text).width + 16;
-      ctx.fillStyle = '#5e391b';
-      ctx.fillRect(cx - tw / 2, cy - 11, tw, 22);
-      ctx.strokeStyle = '#e5be79';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(cx - tw / 2, cy - 11, tw, 22);
-      ctx.fillStyle = '#fff5d8';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, cx, cy);
+      ctx.translate(a.x, a.y);
+
+      // Bayangan
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(0, 10 * scale, 15 * scale, 7 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gambar tubuh sederhana tiap jenis ternak
+      ctx.save();
+      ctx.scale(a.facing * scale, scale);
+
+      if (a.type === 'ayam') {
+        ctx.fillStyle = a.isAdult ? '#fff7e6' : '#ffe066';
+        ctx.beginPath();
+        ctx.ellipse(0, bob, 11, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(8, -7 + bob, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e76f51';
+        ctx.fillRect(12, -8 + bob, 5, 3);
+        if (a.isAdult) {
+          ctx.fillStyle = '#d62828';
+          ctx.fillRect(6, -15 + bob, 5, 4);
+        }
+      } else if (a.type === 'kambing') {
+        ctx.fillStyle = '#e9e2d0';
+        ctx.fillRect(-13, -7 + bob, 24, 15);
+        ctx.fillRect(8, -14 + bob, 10, 10);
+        ctx.fillStyle = '#7f6753';
+        ctx.fillRect(-11, 7 + bob, 4, 7);
+        ctx.fillRect(5, 7 + bob, 4, 7);
+        if (a.isAdult) {
+          ctx.fillRect(9, -18 + bob, 3, 5);
+          ctx.fillRect(14, -18 + bob, 3, 5);
+        }
+      } else if (a.type === 'sapi') {
+        ctx.fillStyle = '#f8f9fa';
+        ctx.fillRect(-17, -10 + bob, 32, 20);
+        ctx.fillStyle = '#2b2d42';
+        ctx.beginPath();
+        ctx.arc(-6, -2 + bob, 6, 0, Math.PI * 2);
+        ctx.arc(6, 2 + bob, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f8f9fa';
+        ctx.fillRect(12, -16 + bob, 12, 12);
+        ctx.fillStyle = '#f4acb7';
+        ctx.fillRect(19, -9 + bob, 6, 5);
+        ctx.fillStyle = '#3a3a3a';
+        ctx.fillRect(-14, 9 + bob, 5, 8);
+        ctx.fillRect(7, 9 + bob, 5, 8);
+      }
+
+      // Mata
+      ctx.fillStyle = '#1d1d1d';
+      ctx.beginPath();
+      ctx.arc(a.type === 'ayam' ? 10 : (a.type === 'kambing' ? 15 : 20), (a.type === 'sapi' ? -12 : -10) + bob, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.restore();
-    }
 
-    function drawSignpost(x, y, label) {
-      ctx.fillStyle = '#6b4220';
-      ctx.fillRect(x - 3, y - 4, 6, 20);
-      ctx.fillStyle = '#b98349';
-      ctx.fillRect(x - 28, y - 22, 56, 20);
-      ctx.strokeStyle = '#5c3617';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x - 28, y - 22, 56, 20);
+      // Status melayang di atas ternak: produk siap panen / lapar / progres tumbuh
+      if (a.isAdult && a.productReady) {
+        const floatY = -26 + Math.sin(globalAnimTime * 5 + a.id) * 3;
+        ctx.fillStyle = 'rgba(255, 248, 220, 0.95)';
+        ctx.beginPath();
+        ctx.arc(0, floatY, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#d99526';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '13px Segoe UI Emoji, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(meta.productIcon, 0, floatY + 1);
+        ctx.textBaseline = 'alphabetic';
+      } else if (!a.fed) {
+        const floatY = -24 + Math.sin(globalAnimTime * 4 + a.id) * 2;
+        ctx.fillStyle = 'rgba(217, 72, 54, 0.92)';
+        drawRoundedRect(ctx, -18, floatY - 9, 36, 16, 6);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 9px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LAPAR', 0, floatY + 2);
+      } else if (!a.isAdult) {
+        const pct = Math.min(1, a.growthSec / cfg.growSec);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.fillRect(-14, -22, 28, 4);
+        ctx.fillStyle = '#8ce05a';
+        ctx.fillRect(-14, -22, 28 * pct, 4);
+      }
 
-      ctx.fillStyle = '#331c09';
-      ctx.font = 'bold 10px Segoe UI, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, x, y - 12);
+      ctx.restore();
     }
 
     /* =====================================================================
-       10. RENDERER INTERIOR RUMAH PETANI SEDERHANA
+       11. RENDERER INTERIOR RUMAH PEMAIN (INDOOR)
        ===================================================================== */
     function renderHouseInterior() {
+      // Latar gelap luar batas ruangan
+      ctx.fillStyle = '#15120f';
+      ctx.fillRect(gameState.camera.x - 100, gameState.camera.y - 100, canvas.width + 200, canvas.height + 200);
+
       // Lantai papan kayu hangat
-      for (let r = 2; r < HOUSE_ROWS; r++) {
+      for (let r = 0; r < HOUSE_ROWS; r++) {
         for (let c = 0; c < HOUSE_COLS; c++) {
-          ctx.fillStyle = (r + c) % 2 === 0 ? '#b9834f' : '#ae7947';
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#b9834e' : '#ae7945';
           ctx.fillRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-          ctx.strokeStyle = 'rgba(78, 45, 19, 0.25)';
+          ctx.strokeStyle = 'rgba(92, 54, 24, 0.28)';
           ctx.lineWidth = 1;
           ctx.strokeRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         }
       }
 
-      // Dinding atas ruangan
-      ctx.fillStyle = '#e7cfa4';
+      // Dinding atas interior
+      ctx.fillStyle = '#e7cfa0';
       ctx.fillRect(0, 0, HOUSE_WIDTH, 2 * TILE_SIZE);
-      ctx.fillStyle = '#7c4f28';
-      ctx.fillRect(0, 0, HOUSE_WIDTH, 16);
-      ctx.fillRect(0, 2 * TILE_SIZE - 12, HOUSE_WIDTH, 12);
+      ctx.fillStyle = '#6b4423';
+      ctx.fillRect(0, 2 * TILE_SIZE - 8, HOUSE_WIDTH, 8);
 
-      // Bingkai dinding kiri, kanan & bawah
-      ctx.fillStyle = '#5e391b';
-      ctx.fillRect(0, 0, 16, HOUSE_HEIGHT);
-      ctx.fillRect(HOUSE_WIDTH - 16, 0, 16, HOUSE_HEIGHT);
-      ctx.fillRect(0, HOUSE_HEIGHT - 16, HOUSE_WIDTH, 16);
+      // Bingkai dinding luar ruangan
+      ctx.strokeStyle = '#4e2f14';
+      ctx.lineWidth = 16;
+      ctx.strokeRect(0, 0, HOUSE_WIDTH, HOUSE_HEIGHT);
 
-      // Jendela interior (menampilkan warna langit siang/malam di luar)
-      const skyTint = gameState.time.isNight ? '#1e2c5c' : (gameState.time.phase === 'sore' ? '#e3904c' : '#85d0f2');
-      drawWindow(3.2 * TILE_SIZE, 28, 56, 46, skyTint);
-      drawWindow(7.5 * TILE_SIZE, 28, 56, 46, skyTint);
+      // Jendela dinding atas (memperlihatkan warna langit siang/malam)
+      const skyWin = gameState.time.isNight ? '#1b2852' : '#8fd3f4';
+      [4.2 * TILE_SIZE, 6.8 * TILE_SIZE].forEach(wx => {
+        ctx.fillStyle = skyWin;
+        ctx.fillRect(wx, 24, 62, 46);
+        ctx.strokeStyle = '#6b4423';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(wx, 24, 62, 46);
+        ctx.beginPath();
+        ctx.moveTo(wx + 31, 24);
+        ctx.lineTo(wx + 31, 70);
+        ctx.stroke();
+      });
 
-      // Perapian / tungku sederhana di dinding tengah
-      ctx.fillStyle = '#7c7e82';
-      ctx.fillRect(5.2 * TILE_SIZE, 24, 76, 68);
-      ctx.fillStyle = '#2c1c17';
-      ctx.fillRect(5.2 * TILE_SIZE + 14, 48, 48, 44);
-      // Api hangat berkedip
-      const flameH = 18 + Math.sin(globalAnimTime * 10) * 3;
-      ctx.fillStyle = '#f28b30';
-      ctx.beginPath();
-      ctx.ellipse(5.2 * TILE_SIZE + 38, 82, 14, flameH, 0, 0, Math.PI * 2);
+      // Karpet tenun tengah
+      ctx.fillStyle = '#a44a3f';
+      drawRoundedRect(ctx, 4 * TILE_SIZE, 4.3 * TILE_SIZE, 3 * TILE_SIZE, 2.2 * TILE_SIZE, 10);
       ctx.fill();
-      ctx.fillStyle = '#ffe169';
-      ctx.beginPath();
-      ctx.ellipse(5.2 * TILE_SIZE + 38, 84, 7, flameH * 0.55, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Karpet tenun di tengah ruangan
-      ctx.fillStyle = '#a83c32';
-      ctx.fillRect(4 * TILE_SIZE, 4.2 * TILE_SIZE, 3 * TILE_SIZE, 2.2 * TILE_SIZE);
-      ctx.strokeStyle = '#f2d388';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(4 * TILE_SIZE + 8, 4.2 * TILE_SIZE + 8, 3 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 16);
-
-      // Tempat Tidur Petani (kiri atas)
-      const bx = 1 * TILE_SIZE;
-      const by = 2.1 * TILE_SIZE;
-      ctx.fillStyle = '#6b401d';
-      ctx.fillRect(bx, by, 2 * TILE_SIZE, 2.2 * TILE_SIZE);
-      // Bantal putih
-      ctx.fillStyle = '#fff9eb';
-      ctx.fillRect(bx + 12, by + 12, 2 * TILE_SIZE - 24, 24);
-      // Selimut kotak hangat
-      ctx.fillStyle = '#c84b31';
-      ctx.fillRect(bx + 8, by + 40, 2 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 50);
-      ctx.fillStyle = '#e8a87c';
-      ctx.fillRect(bx + 8, by + 40, 2 * TILE_SIZE - 16, 12);
-
-      // Rak Buku / Lemari Kayu (kanan atas)
-      const rx = 9 * TILE_SIZE;
-      const ry = 1.4 * TILE_SIZE;
-      ctx.fillStyle = '#6e421f';
-      ctx.fillRect(rx, ry, 2 * TILE_SIZE, 1.3 * TILE_SIZE);
-      ctx.fillStyle = '#d1495b'; ctx.fillRect(rx + 10, ry + 12, 12, 20);
-      ctx.fillStyle = '#30638e'; ctx.fillRect(rx + 25, ry + 12, 12, 20);
-      ctx.fillStyle = '#edae49'; ctx.fillRect(rx + 42, ry + 12, 14, 20);
-      ctx.fillStyle = '#529952'; ctx.fillRect(rx + 60, ry + 12, 14, 20);
-
-      // Meja Makan, Kursi & Lentera Meja (kanan tengah)
-      const tx = 7.5 * TILE_SIZE;
-      const ty = 4.4 * TILE_SIZE;
-      ctx.fillStyle = '#8b572a';
-      ctx.fillRect(tx, ty, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE);
-      ctx.strokeStyle = '#593416';
+      ctx.strokeStyle = '#e6c27a';
       ctx.lineWidth = 3;
-      ctx.strokeRect(tx, ty, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE);
-      // Teko & lentera kecil di atas meja
-      ctx.fillStyle = '#e6eef2';
-      ctx.beginPath();
-      ctx.arc(tx + 32, ty + 32, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffdf73';
-      ctx.beginPath();
-      ctx.arc(tx + 74, ty + 28, 7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeRect(4 * TILE_SIZE + 8, 4.3 * TILE_SIZE + 8, 3 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 16);
 
-      // Peti Penyimpanan (kiri bawah)
-      const cx = 1 * TILE_SIZE;
-      const cy = 5.4 * TILE_SIZE;
-      ctx.fillStyle = '#7d4a21';
-      ctx.fillRect(cx, cy, 1.3 * TILE_SIZE, 1.0 * TILE_SIZE);
-      ctx.strokeStyle = '#3d220d';
+      // Tempat Tidur (1..3, 2.1..4.3)
+      const bedX = 1 * TILE_SIZE;
+      const bedY = 2.1 * TILE_SIZE;
+      ctx.fillStyle = '#6b4423';
+      drawRoundedRect(ctx, bedX, bedY, 2 * TILE_SIZE, 2.2 * TILE_SIZE, 8);
+      ctx.fill();
+      ctx.fillStyle = '#fff8e8';
+      ctx.fillRect(bedX + 8, bedY + 10, 2 * TILE_SIZE - 16, 28);
+      ctx.fillStyle = '#4e8c57';
+      ctx.fillRect(bedX + 8, bedY + 38, 2 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 46);
+
+      // Rak & Meja Dapur (9..11, 1.7..2.8)
+      ctx.fillStyle = '#7c4d25';
+      ctx.fillRect(9 * TILE_SIZE, 1.7 * TILE_SIZE, 2 * TILE_SIZE, 1.1 * TILE_SIZE);
+      ctx.fillStyle = '#d9b98b';
+      ctx.fillRect(9 * TILE_SIZE + 6, 1.7 * TILE_SIZE + 6, 2 * TILE_SIZE - 12, 16);
+
+      // Meja Makan & Hiasan (7.4..9.8, 4.3..5.9)
+      ctx.fillStyle = '#7a4921';
+      drawRoundedRect(ctx, 7.4 * TILE_SIZE, 4.3 * TILE_SIZE, 2.4 * TILE_SIZE, 1.6 * TILE_SIZE, 8);
+      ctx.fill();
+      ctx.fillStyle = '#a66b38';
+      ctx.fillRect(7.4 * TILE_SIZE + 6, 4.3 * TILE_SIZE + 6, 2.4 * TILE_SIZE - 12, 1.6 * TILE_SIZE - 16);
+      // Mangkuk buah di atas meja
+      ctx.font = '18px Segoe UI Emoji, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🍎', 8.6 * TILE_SIZE, 5.2 * TILE_SIZE);
+
+      // Peti Penyimpanan / Tas (1..2.3, 5.4..6.4)
+      ctx.fillStyle = '#6c3e19';
+      drawRoundedRect(ctx, 1 * TILE_SIZE, 5.4 * TILE_SIZE, 1.3 * TILE_SIZE, 1.0 * TILE_SIZE, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#d8a648';
       ctx.lineWidth = 3;
-      ctx.strokeRect(cx, cy, 1.3 * TILE_SIZE, 1.0 * TILE_SIZE);
+      ctx.strokeRect(1 * TILE_SIZE + 4, 5.4 * TILE_SIZE + 4, 1.3 * TILE_SIZE - 8, 1.0 * TILE_SIZE - 8);
       ctx.fillStyle = '#f2c94c';
-      ctx.fillRect(cx + 25, cy + 20, 12, 10);
+      ctx.fillRect(1.65 * TILE_SIZE - 5, 5.85 * TILE_SIZE, 10, 8);
 
-      // Pot tanaman hias di sudut ruangan
-      drawPottedPlant(1.3 * TILE_SIZE, 7.6 * TILE_SIZE);
-      drawPottedPlant(10.6 * TILE_SIZE, 7.6 * TILE_SIZE);
-
-      // Keset Pintu Keluar di bawah tengah
-      ctx.fillStyle = '#8c5a32';
-      ctx.fillRect(5.2 * TILE_SIZE, 7.9 * TILE_SIZE, 1.6 * TILE_SIZE, 0.7 * TILE_SIZE);
-      ctx.strokeStyle = '#f2d388';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(5.2 * TILE_SIZE + 4, 7.9 * TILE_SIZE + 4, 1.6 * TILE_SIZE - 8, 0.7 * TILE_SIZE - 8);
-
-      // Karakter pemain di dalam rumah
-      drawPlayerCharacter();
-    }
-
-    function drawPottedPlant(x, y) {
-      ctx.fillStyle = '#b55b38';
-      ctx.fillRect(x - 10, y, 20, 16);
-      ctx.fillStyle = '#3d8c40';
-      ctx.beginPath();
-      ctx.arc(x, y - 6, 13, 0, Math.PI * 2);
-      ctx.arc(x - 8, y - 2, 8, 0, Math.PI * 2);
-      ctx.arc(x + 8, y - 2, 8, 0, Math.PI * 2);
+      // Keset Pintu Keluar (6 * TILE_SIZE, 8.1 * TILE_SIZE)
+      ctx.fillStyle = '#8b5a2b';
+      drawRoundedRect(ctx, 5.2 * TILE_SIZE, 8.1 * TILE_SIZE, 1.6 * TILE_SIZE, 26, 6);
       ctx.fill();
+      ctx.fillStyle = '#f6e7c6';
+      ctx.font = 'bold 10px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KELUAR', 6 * TILE_SIZE, 8.1 * TILE_SIZE + 17);
+
+      // Pemain
+      drawPlayer();
+
+      // Prompt interaksi dalam rumah
+      if (gameState.activeInteractable) {
+        drawInteractionPrompt(
+          gameState.activeInteractable.x,
+          gameState.activeInteractable.y - 34,
+          gameState.activeInteractable.label
+        );
+      }
     }
 
     /* =====================================================================
-       11. RENDERER KARAKTER PEMAIN & PROMPT INTERAKSI
+       12. RENDERER KARAKTER PEMAIN, PROMPT & UTILITAS GAMBAR
        ===================================================================== */
-    function drawPlayerCharacter() {
+    function drawPlayer() {
       const p = gameState.player;
-      const bob = p.isMoving ? Math.sin(p.animTimer) * 2.5 : 0;
-      const legSwing = p.isMoving ? Math.sin(p.animTimer) * 4 : 0;
+      const walkSwing = p.isMoving ? Math.sin(p.animTimer) * 4 : 0;
+      const bob = p.isMoving ? Math.abs(Math.sin(p.animTimer)) * 2.5 : 0;
 
       ctx.save();
       ctx.translate(p.x, p.y);
 
-      // Bayangan di tanah
+      // Bayangan di kaki
       ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
       ctx.beginPath();
-      ctx.ellipse(0, 10, 14, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 12, 13, 6, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Kaki (animasi jalan)
-      ctx.fillStyle = '#4a321f';
-      ctx.fillRect(-8, 2 + legSwing * 0.5, 6, 10);
-      ctx.fillRect(2, 2 - legSwing * 0.5, 6, 10);
+      ctx.fillStyle = '#3b4f73';
+      ctx.fillRect(-8, 2 + walkSwing * 0.5, 6, 11);
+      ctx.fillRect(2, 2 - walkSwing * 0.5, 6, 11);
 
-      // Tubuh (baju kotak & overall denim khas petani Harvest Moon)
-      ctx.fillStyle = '#d9534f'; // Kemeja merah
-      ctx.fillRect(-10, -14 + bob, 20, 18);
-      ctx.fillStyle = '#34699a'; // Overall biru
-      ctx.fillRect(-9, -6 + bob, 18, 12);
-      ctx.fillRect(-8, -13 + bob, 4, 8);
-      ctx.fillRect(4, -13 + bob, 4, 8);
+      // Tubuh (baju petani + overall denim)
+      ctx.fillStyle = '#d95d39';
+      drawRoundedRect(ctx, -11, -13 - bob, 22, 17, 5);
+      ctx.fill();
+      ctx.fillStyle = '#3d6399';
+      ctx.fillRect(-9, -6 - bob, 18, 10);
 
       // Kepala
-      ctx.fillStyle = '#f7cba0';
+      ctx.fillStyle = '#f6cfa6';
       ctx.beginPath();
-      ctx.arc(0, -22 + bob, 11, 0, Math.PI * 2);
+      ctx.arc(0, -21 - bob, 10, 0, Math.PI * 2);
       ctx.fill();
 
       // Mata sesuai arah hadap
-      ctx.fillStyle = '#2b1b12';
+      ctx.fillStyle = '#2b1b10';
       if (p.dir === 'down') {
-        ctx.fillRect(-5, -23 + bob, 3, 4);
-        ctx.fillRect(2, -23 + bob, 3, 4);
+        ctx.fillRect(-4, -22 - bob, 2.5, 3);
+        ctx.fillRect(2, -22 - bob, 2.5, 3);
       } else if (p.dir === 'left') {
-        ctx.fillRect(-7, -23 + bob, 3, 4);
+        ctx.fillRect(-7, -22 - bob, 2.5, 3);
       } else if (p.dir === 'right') {
-        ctx.fillRect(4, -23 + bob, 3, 4);
+        ctx.fillRect(5, -22 - bob, 2.5, 3);
       }
 
-      // Topi jerami petani
-      ctx.fillStyle = '#e8c05b';
+      // Topi jerami khas petani
+      ctx.fillStyle = '#e7be5b';
       ctx.beginPath();
-      ctx.ellipse(0, -30 + bob, 16, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -28 - bob, 15, 5, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#d4a73c';
+      ctx.fillStyle = '#d6a43e';
       ctx.beginPath();
-      ctx.arc(0, -32 + bob, 10, Math.PI, 0);
+      ctx.arc(0, -30 - bob, 9, Math.PI, 0);
       ctx.fill();
-      // Pita merah pada topi
-      ctx.fillStyle = '#c43e2f';
-      ctx.fillRect(-10, -33 + bob, 20, 3);
+      ctx.fillStyle = '#b44332';
+      ctx.fillRect(-9, -31 - bob, 18, 3);
 
       ctx.restore();
     }
 
-    /**
-     * Menampilkan gelembung petunjuk [E] di atas objek interaktif terdekat.
-     */
-    function renderInteractPrompt() {
-      const target = gameState.activeInteractable;
-      if (!target) return;
-
-      const screenX = target.x - gameState.camera.x;
-      const screenY = target.y - gameState.camera.y - 44 + Math.sin(globalAnimTime * 5) * 3;
-
+    function drawInteractionPrompt(x, y, text) {
       ctx.save();
-      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
       const padX = 12;
-      const tw = ctx.measureText(target.label).width + padX * 2;
-      const th = 28;
+      const boxW = ctx.measureText(text).width + padX * 2;
+      const boxH = 26;
+      const bx = x - boxW / 2;
+      const by = y - boxH / 2 + Math.sin(globalAnimTime * 4) * 2;
 
-      ctx.fillStyle = 'rgba(46, 29, 14, 0.92)';
-      ctx.strokeStyle = '#f2c86b';
-      ctx.lineWidth = 2;
-
-      ctx.beginPath();
-      ctx.roundRect(screenX - tw / 2, screenY - th / 2, tw, th, 8);
+      ctx.fillStyle = 'rgba(38, 24, 11, 0.92)';
+      drawRoundedRect(ctx, bx, by, boxW, boxH, 8);
       ctx.fill();
+      ctx.strokeStyle = '#f0c46c';
+      ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = '#fff9e6';
+      ctx.fillStyle = '#fff8e2';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(target.label, screenX, screenY);
+      ctx.fillText(text, x, by + boxH / 2 + 0.5);
       ctx.restore();
+    }
+
+    function drawRoundedRect(context, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.arcTo(x + w, y, x + w, y + h, radius);
+      context.arcTo(x + w, y + h, x, y + h, radius);
+      context.arcTo(x, y + h, x, y, radius);
+      context.arcTo(x, y, x + w, y, radius);
+      context.closePath();
     }
 
     /* =====================================================================
-       12. RENDERER OVERLAY PENCAHAYAAN SIANG/MALAM & PENDAR LAMPU JALAN
+       13. RENDERER OVERLAY PENCAHAYAAN SIANG/MALAM & PENDAR LAMPU JALAN
        ===================================================================== */
-    function punchLightHole(screenX, screenY, radius, strength = 0.92) {
-      const grad = lightCtx.createRadialGradient(screenX, screenY, radius * 0.1, screenX, screenY, radius);
-      grad.addColorStop(0, `rgba(0, 0, 0, ${strength})`);
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      lightCtx.fillStyle = grad;
-      lightCtx.beginPath();
-      lightCtx.arc(screenX, screenY, radius, 0, Math.PI * 2);
-      lightCtx.fill();
-    }
-
-    function drawWarmGlow(screenX, screenY, radius, alpha = 0.22) {
-      const grad = ctx.createRadialGradient(screenX, screenY, 4, screenX, screenY, radius);
-      grad.addColorStop(0, `rgba(255, 224, 130, ${alpha})`);
-      grad.addColorStop(0.55, `rgba(255, 185, 76, ${alpha * 0.45})`);
-      grad.addColorStop(1, 'rgba(255, 175, 60, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
     function renderLightingOverlay() {
-      const darkness = gameState.scene === 'house'
-        ? gameState.lighting.darkness * 0.55 // Interior lebih hangat & terang daripada luar ruangan
-        : gameState.lighting.darkness;
+      if (gameState.scene === 'house') {
+        if (gameState.time.isNight) {
+          ctx.fillStyle = 'rgba(20, 14, 10, 0.16)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        return;
+      }
 
-      if (darkness <= 0.01 && !gameState.lighting.lampsOn) return;
+      const darkness = gameState.lighting.darkness;
+      if (darkness <= 0.01) return;
 
       const [r, g, b] = gameState.lighting.ambientRGB;
 
-      // Isi kanvas pencahayaan dengan warna waktu saat ini
-      lightCtx.globalCompositeOperation = 'source-over';
       lightCtx.clearRect(0, 0, lightCanvas.width, lightCanvas.height);
+      lightCtx.globalCompositeOperation = 'source-over';
       lightCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${darkness})`;
       lightCtx.fillRect(0, 0, lightCanvas.width, lightCanvas.height);
 
-      // Lubangi kegelapan di sekitar sumber cahaya
-      lightCtx.globalCompositeOperation = 'destination-out';
+      // Lubangi kegelapan di sekitar lampu jalan & jendela saat lampu menyala
+      if (gameState.lighting.lampsOn) {
+        lightCtx.globalCompositeOperation = 'destination-out';
 
-      if (gameState.scene === 'outdoor') {
-        // Cahaya lembut di sekitar pemain agar tetap mudah dilihat saat malam
-        const px = gameState.player.x - gameState.camera.x;
-        const py = gameState.player.y - gameState.camera.y - 10;
-        punchLightHole(px, py, 95, 0.55);
+        const cutLightCircle = (worldX, worldY, radius) => {
+          const sx = worldX - gameState.camera.x;
+          const sy = worldY - gameState.camera.y;
+          if (sx < -radius || sx > lightCanvas.width + radius || sy < -radius || sy > lightCanvas.height + radius) {
+            return;
+          }
+          const grad = lightCtx.createRadialGradient(sx, sy, radius * 0.12, sx, sy, radius);
+          grad.addColorStop(0, 'rgba(0, 0, 0, 0.92)');
+          grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.45)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          lightCtx.fillStyle = grad;
+          lightCtx.beginPath();
+          lightCtx.arc(sx, sy, radius, 0, Math.PI * 2);
+          lightCtx.fill();
+        };
 
-        // Cahaya Lampu Jalan & jendela bangunan (menyala otomatis di malam hari)
-        if (gameState.lighting.lampsOn) {
-          STREET_LAMPS.forEach((lamp) => {
-            const lx = lamp.x - gameState.camera.x;
-            const ly = lamp.y - 44 - gameState.camera.y;
-            punchLightHole(lx, ly, 165, 0.96);
-          });
+        // Cahaya dari setiap lampu jalan
+        STREET_LAMPS.forEach(lamp => cutLightCircle(lamp.x, lamp.y - 38, 155));
 
-          // Pendar jendela Rumah & Toko
-          const h = OUTDOOR_AREAS.house;
-          punchLightHole(h.x + 60 - gameState.camera.x, h.y + 138 - gameState.camera.y, 110, 0.72);
-          punchLightHole(h.x + h.w - 60 - gameState.camera.x, h.y + 138 - gameState.camera.y, 110, 0.72);
+        // Cahaya hangat di sekitar pintu/jendela Rumah & Toko
+        cutLightCircle(7.5 * TILE_SIZE, 6.2 * TILE_SIZE, 130);
+        cutLightCircle(27 * TILE_SIZE, 6.4 * TILE_SIZE, 150);
 
-          const s = OUTDOOR_AREAS.shop;
-          punchLightHole(s.x + 66 - gameState.camera.x, s.y + 138 - gameState.camera.y, 115, 0.72);
-          punchLightHole(s.x + s.w - 66 - gameState.camera.x, s.y + 138 - gameState.camera.y, 115, 0.72);
-        }
-      } else {
-        // Interior rumah: cahaya perapian & lentera meja
-        const fireX = 5.2 * TILE_SIZE + 38 - gameState.camera.x;
-        const fireY = 76 - gameState.camera.y;
-        punchLightHole(fireX, fireY, 175, 0.95);
-
-        const lanternX = 7.5 * TILE_SIZE + 74 - gameState.camera.x;
-        const lanternY = 4.4 * TILE_SIZE + 28 - gameState.camera.y;
-        punchLightHole(lanternX, lanternY, 145, 0.9);
+        // Sedikit jarak pandang di sekitar pemain agar nyaman berjalan malam
+        cutLightCircle(gameState.player.x, gameState.player.y - 8, 95);
       }
 
-      // Gabungkan layer kegelapan ke kanvas utama
       ctx.drawImage(lightCanvas, 0, 0);
-
-      // Tambahkan pendar emas hangat di atas lampu yang aktif
-      if (gameState.scene === 'outdoor' && gameState.lighting.lampsOn) {
-        STREET_LAMPS.forEach((lamp) => {
-          const lx = lamp.x - gameState.camera.x;
-          const ly = lamp.y - 46 - gameState.camera.y;
-          drawWarmGlow(lx, ly, 125, 0.24);
-        });
-      } else if (gameState.scene === 'house') {
-        const fireX = 5.2 * TILE_SIZE + 38 - gameState.camera.x;
-        const fireY = 78 - gameState.camera.y;
-        drawWarmGlow(fireX, fireY, 120, 0.16);
-      }
     }
 
     /* =====================================================================
-       13. LOOP UTAMA & INISIALISASI
+       14. RESIZE, LOOP UTAMA GAME & INISIALISASI
        ===================================================================== */
-    function resizeCanvas() {
+    function handleResize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       lightCanvas.width = canvas.width;
       lightCanvas.height = canvas.height;
+      if (gameState.screen === 'playing') {
+        snapCameraToPlayer();
+      }
     }
 
     let lastTimestamp = 0;
+    let hudTimer = 0;
 
     function gameLoop(timestamp) {
       if (!lastTimestamp) lastTimestamp = timestamp;
-      // Batasi delta time maksimal 0.1 detik agar stabil saat pindah tab
-      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
       lastTimestamp = timestamp;
       globalAnimTime += dt;
 
       if (gameState.screen === 'title') {
         renderTitleBackdrop();
       } else {
-        // 1. Update logika
         updateTimeAndLighting(dt);
+        updateCrops(dt);
+        updateAnimals(dt);
+        updateSurvival(dt);
         updatePlayer(dt);
         updateCamera();
-        updateHUD();
 
-        // 2. Render dunia
-        ctx.fillStyle = '#141a15';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.translate(-Math.round(gameState.camera.x), -Math.round(gameState.camera.y));
-        if (gameState.scene === 'house') {
-          renderHouseInterior();
-        } else {
-          renderOutdoorWorld();
-        }
-        ctx.restore();
 
-        // 3. Render overlay pencahayaan siang/malam & pendar lampu
+        if (gameState.scene === 'outdoor') {
+          renderOutdoorWorld();
+        } else {
+          renderHouseInterior();
+        }
+
+        ctx.restore();
         renderLightingOverlay();
 
-        // 4. Render prompt interaksi [E] di atas pencahayaan agar selalu terbaca jelas
-        renderInteractPrompt();
+        // Sinkronisasi HUD secara berkala agar jam & bar survival mulus
+        hudTimer += dt;
+        if (hudTimer >= 0.15) {
+          hudTimer = 0;
+          updateHUD();
+        }
       }
 
       requestAnimationFrame(gameLoop);
     }
 
     function initGame() {
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+      handleResize();
+      window.addEventListener('resize', handleResize);
       initWorldProps();
       buildModeModalCards();
       setupInputs();
+      renderHotbar();
       requestAnimationFrame(gameLoop);
     }
 
