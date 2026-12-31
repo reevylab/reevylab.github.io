@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembah Panen — Game Pertanian 2D</title>
+  <style>
+    /* =====================================================================
+       1. RESET & GAYA DASAR
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1a241b;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fdf6e3;
+    }
+
+    /* Kanvas utama game (digunakan untuk latar Title Screen & Dunia 2D) */
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      image-rendering: pixelated;
+    }
+
+    /* =====================================================================
+       2. HALAMAN AWAL (TITLE SCREEN)
+       ===================================================================== */
+    #title-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      background: radial-gradient(circle at center, rgba(16, 28, 18, 0.18), rgba(12, 22, 14, 0.58));
+      transition: opacity 0.45s ease;
+    }
+
+    #title-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .title-card {
+      background: linear-gradient(180deg, #f6e7c6 0%, #e7cfa0 100%);
+      border: 6px solid #6b4423;
+      border-radius: 18px;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 3px #c69a5b;
+      padding: 34px 44px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      color: #3d2410;
+    }
+
+    .title-badge {
+      display: inline-block;
+      background: #4e8c3e;
+      color: #fffbe8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid #2d5822;
+      margin-bottom: 12px;
+    }
+
+    .game-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #4b2b10;
+      text-shadow: 0 2px 0 #fff7df, 0 4px 10px rgba(75, 43, 16, 0.22);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .game-subtitle {
+      font-size: 0.96rem;
+      color: #6b4623;
+      margin-bottom: 18px;
+    }
+
+    .creator-tag {
+      font-size: 0.9rem;
+      background: rgba(107, 68, 35, 0.12);
+      border: 1px dashed #8a5b30;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 26px;
+      color: #4e2f14;
+    }
+
+    .creator-tag strong {
+      color: #2f1a09;
+    }
+
+    .title-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #5da844 0%, #3d7d29 100%);
+      color: #fffef5;
+      border: 3px solid #265319;
+      box-shadow: 0 4px 0 #265319;
+      min-width: 155px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #b87e45 0%, #8e5928 100%);
+      color: #fff8e7;
+      border: 3px solid #593514;
+      box-shadow: 0 4px 0 #593514;
+      min-width: 155px;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(1.08);
+    }
+
+    /* =====================================================================
+       3. MODAL PILIHAN MODE KESULITAN
+       ===================================================================== */
+    #mode-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(14, 20, 15, 0.72);
+      z-index: 30;
+      padding: 16px;
+    }
+
+    #mode-modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #f8ecd0 0%, #e7cfa0 100%);
+      border: 5px solid #6b4423;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      max-width: 680px;
+      width: 100%;
+      padding: 26px 28px;
+      color: #3d2410;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .modal-header h2 {
+      font-family: Georgia, serif;
+      font-size: 1.55rem;
+      color: #4b2b10;
+    }
+
+    .modal-close {
+      background: #8e5928;
+      color: #fff6e5;
+      border: 2px solid #593514;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: #6b4623;
+      margin-bottom: 18px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .mode-card {
+      background: #fff8e8;
+      border: 3px solid #9f7041;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(75, 43, 16, 0.2);
+    }
+
+    .mode-card.mudah:hover  { border-color: #3e8e41; }
+    .mode-card.normal:hover { border-color: #c8831c; }
+    .mode-card.sulit:hover  { border-color: #b8372e; }
+
+    .mode-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .mode-pill.mudah  { background: #3f8c3a; }
+    .mode-pill.normal { background: #c9801d; }
+    .mode-pill.sulit  { background: #b5382f; }
+
+    .mode-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #3b220d;
+    }
+
+    .mode-stats {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #5b3a1d;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       4. HUD POJOK ATAS & NOTIFIKASI IN-GAME
+       ===================================================================== */
+    #hud {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+      gap: 12px;
+    }
+
+    #hud.visible {
+      display: flex;
+    }
+
+    .hud-panel {
+      background: rgba(58, 37, 19, 0.88);
+      border: 3px solid #c99d5b;
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(3px);
+      pointer-events: auto;
+    }
+
+    .hud-time-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      border: 2px solid rgba(255, 245, 214, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .time-main {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fff6d9;
+      line-height: 1.15;
+    }
+
+    .time-sub {
+      font-size: 0.82rem;
+      color: #e6cda0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .phase-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .phase-badge.pagi  { background: #e89b48; color: #2f1704; }
+    .phase-badge.siang { background: #4ea5d9; color: #0b2436; }
+    .phase-badge.sore  { background: #d96b38; color: #fff6eb; }
+    .phase-badge.malam { background: #2c3e75; color: #d8e4ff; }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .hud-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #f9e8c3;
+    }
+
+    .meta-chip {
+      background: rgba(255, 244, 214, 0.13);
+      border: 1px solid rgba(201, 157, 91, 0.55);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+
+    .lamp-status {
+      font-size: 0.78rem;
+      color: #e6cda0;
+    }
+
+    /* Petunjuk kontrol bawah layar */
+    #controls-hint {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(42, 27, 14, 0.82);
+      border: 2px solid rgba(201, 157, 91, 0.65);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      color: #f6e7c6;
+      z-index: 10;
+      display: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    #controls-hint.visible {
+      display: block;
+    }
+
+    /* Toast pesan interaksi */
+    #toast {
+      position: fixed;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(49, 31, 15, 0.94);
+      border: 2px solid #e0b36b;
+      color: #fff8e6;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 15;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Overlay transisi fade saat masuk/keluar rumah atau tidur */
+    #fade-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0d120e;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.25s ease;
+    }
+
+    #fade-overlay.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Kanvas Utama -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Overlay Transisi Adegan -->
+  <div id="fade-overlay"></div>
+
+  <!-- ===================================================================
+       HALAMAN AWAL (TITLE SCREEN)
+       =================================================================== -->
+  <section id="title-screen" aria-label="Halaman Awal Game">
+    <div class="title-card">
+      <div class="title-badge">Simulasi Pertanian 2D</div>
+      <h1 class="game-title">Lembah Panen</h1>
+      <p class="game-subtitle">Bertani, beternak, dan bangun kehidupan desa impianmu.</p>
+      <div class="creator-tag">
+        Dibuat oleh: <strong>Reevy Sapta Fernanda</strong>
+      </div>
+      <div class="title-actions">
+        <button id="btn-start" class="btn btn-primary" type="button">▶ Mulai</button>
+        <a id="btn-back" class="btn btn-secondary" href="https://reevylab.my.id">← Kembali</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MODAL PILIHAN MODE (MUDAH / NORMAL / SULIT)
+       =================================================================== -->
+  <div id="mode-modal" role="dialog" aria-modal="true" aria-labelledby="mode-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="mode-modal-title">Pilih Mode Permainan</h2>
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p class="modal-desc">
+        Setiap mode memengaruhi peluang kemunculan serigala, harga toko, dan kecepatan turunnya kondisi petani.
+      </p>
+      <div id="mode-grid" class="mode-grid">
+        <!-- Kartu mode dirender otomatis dari BALANCE_CONFIG.MODES -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       HUD POJOK ATAS
+       =================================================================== -->
+  <header id="hud" aria-label="Status Permainan">
+    <!-- Kiri Atas: Jam, Hari & Indikator Siang/Malam -->
+    <div class="hud-panel">
+      <div class="hud-time-row">
+        <div id="hud-phase-icon" class="phase-icon">☀️</div>
+        <div>
+          <div id="hud-clock" class="time-main">Hari 1 • 06:00</div>
+          <div class="time-sub">
+            <span id="hud-phase-badge" class="phase-badge pagi">Pagi</span>
+            <span id="hud-daynight-text">Siang Hari</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kanan Atas: Mode Aktif, Lokasi & Status Lampu Jalan -->
+    <div class="hud-panel hud-right">
+      <div class="hud-meta">
+        <span id="hud-mode" class="meta-chip">Mode: Normal</span>
+        <span id="hud-location" class="meta-chip">📍 Luar Rumah</span>
+      </div>
+      <div id="hud-lamp-status" class="lamp-status">💡 Lampu Jalan: Mati</div>
+    </div>
+  </header>
+
+  <!-- Petunjuk Kontrol & Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="controls-hint">WASD / Panah: Bergerak • E / Spasi: Interaksi (Pintu, Kasur, Toko, Sumur)</div>
+
+  <script>
+    /* =====================================================================
+       0. SUMBER KONFIGURASI UTAMA (BALANCE_CONFIG)
+       ===================================================================== */
+    const BALANCE_CONFIG = {
+      TIME_SCALE: 1, // Naikkan sementara (misal 10-30) saat testing
+      WIN_TARGET_MONEY: 25000,
+      WOLF_RESPAWN_CHANCE_PER_DAY: 0.45,
+      MODES: {
+        mudah:  { wolfChance: 0.20, wolfHp: 60,  wolfDmg: 8,  shopPriceMult: 0.85, decayMult: 0.75 },
+        normal: { wolfChance: 0.35, wolfHp: 100, wolfDmg: 15, shopPriceMult: 1.00, decayMult: 1.00 },
+        sulit:  { wolfChance: 0.55, wolfHp: 150, wolfDmg: 25, shopPriceMult: 1.25, decayMult: 1.35 }
+      },
+      CROPS: {
+        padi:       { seedPrice: 20,  sellPrice: 55,   growSec: 35 },
+        jagung:     { seedPrice: 35,  sellPrice: 95,   growSec: 55 },
+        strawberry: { seedPrice: 60,  sellPrice: 165,  growSec: 80 },
+        anggur:     { seedPrice: 95,  sellPrice: 265,  growSec: 110 },
+        kopi:       { seedPrice: 140, sellPrice: 400,  growSec: 150 }
+      },
+      ANIMALS: {
+        ayam:    { buyPrice: 250,  sellPrice: 650,  growSec: 120 },
+        kambing: { buyPrice: 600,  sellPrice: 1550, growSec: 210 },
+        sapi:    { buyPrice: 1200, sellPrice: 3200, growSec: 300 }
+      }
+    };
+
+    /* =====================================================================
+       1. KONSTANTA DUNIA & REFERENSI DOM
+       ===================================================================== */
+    const TILE_SIZE = 48;
+
+    // Ukuran peta luar ruangan (Outdoor)
+    const WORLD_COLS = 36;
+    const WORLD_ROWS = 26;
+    const WORLD_WIDTH = WORLD_COLS * TILE_SIZE;
+    const WORLD_HEIGHT = WORLD_ROWS * TILE_SIZE;
+
+    // Ukuran interior rumah pemain (Indoor)
+    const HOUSE_COLS = 12;
+    const HOUSE_ROWS = 9;
+    const HOUSE_WIDTH = HOUSE_COLS * TILE_SIZE;
+    const HOUSE_HEIGHT = HOUSE_ROWS * TILE_SIZE;
+
+    // 1 detik dunia nyata * TIME_SCALE = GAME_MINUTES_PER_REAL_SEC menit in-game
+    // Default 1.0 -> 24 menit real-time untuk 1 hari penuh (06:00 -> 06:00).
+    // Naikkan BALANCE_CONFIG.TIME_SCALE (misal 15-30) untuk mempercepat pengujian siklus siang/malam.
+    const GAME_MINUTES_PER_REAL_SEC = 1.0;
+
+    // Referensi elemen DOM
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Offscreen canvas khusus untuk layer pencahayaan siang/malam & pendar lampu jalan
+    const lightCanvas = document.createElement('canvas');
+    const lightCtx = lightCanvas.getContext('2d');
+
+    const dom = {
+      titleScreen: document.getElementById('title-screen'),
+      btnStart: document.getElementById('btn-start'),
+      modeModal: document.getElementById('mode-modal'),
+      modeGrid: document.getElementById('mode-grid'),
+      btnCloseModal: document.getElementById('btn-close-modal'),
+      hud: document.getElementById('hud'),
+      hudClock: document.getElementById('hud-clock'),
+      hudPhaseIcon: document.getElementById('hud-phase-icon'),
+      hudPhaseBadge: document.getElementById('hud-phase-badge'),
+      hudDayNightText: document.getElementById('hud-daynight-text'),
+      hudMode: document.getElementById('hud-mode'),
+      hudLocation: document.getElementById('hud-location'),
+      hudLampStatus: document.getElementById('hud-lamp-status'),
+      controlsHint: document.getElementById('controls-hint'),
+      toast: document.getElementById('toast'),
+      fadeOverlay: document.getElementById('fade-overlay')
+    };
+
+    /* =====================================================================
+       2. STRUKTUR STATE UTAMA GAME (SIAP DIKEMBANGKAN TAHAP BERIKUTNYA)
+       ===================================================================== */
+    const gameState = {
+      // Layar aktif: 'title' | 'playing'
+      screen: 'title',
+
+      // Adegan aktif: 'outdoor' | 'house'
+      scene: 'outdoor',
+
+      // Mode kesulitan terpilih ('mudah' | 'normal' | 'sulit')
+      selectedMode: 'normal',
+
+      // Sistem Waktu (dalam menit: 0 - 1439, mulai pukul 06:00 = 360 menit)
+      time: {
+        day: 1,
+        minutes: 6 * 60, // 06:00 pagi
+        phase: 'pagi',   // 'pagi' | 'siang' | 'sore' | 'malam'
+        isNight: false
+      },
+
+      // Status Pencahayaan & Lampu Jalan otomatis
+      lighting: {
+        lampsOn: false,  // Otomatis true saat malam (18:00 - 05:59), false saat pagi (06:00 - 17:59)
+        darkness: 0,
+        ambientRGB: [15, 24, 52]
+      },
+
+      // Data Pemain
+      player: {
+        x: 7.5 * TILE_SIZE,
+        y: 8.8 * TILE_SIZE,
+        width: 28,
+        height: 22,      // Hitbox kaki agar pergerakan terasa natural secara top-down
+        speed: 190,      // Piksel per detik
+        dir: 'down',     // 'up' | 'down' | 'left' | 'right'
+        isMoving: false,
+        animTimer: 0,
+        // Posisi kembali saat keluar dari rumah
+        outdoorReturnX: 7.5 * TILE_SIZE,
+        outdoorReturnY: 8.8 * TILE_SIZE
+      },
+
+      // Kamera mengikuti pemain
+      camera: {
+        x: 0,
+        y: 0,
+        smooth: 0.14
+      },
+
+      // Status transisi adegan (masuk/keluar rumah, tidur)
+      transition: {
+        active: false
+      },
+
+      // Objek interaktif terdekat saat ini (untuk menampilkan prompt [E])
+      activeInteractable: null,
+
+      // Placeholder state ekonomi, kondisi, kebun, ternak & musuh (untuk tahap pengembangan berikutnya)
+      economy: {
+        money: 500,
+        targetMoney: BALANCE_CONFIG.WIN_TARGET_MONEY
+      },
+      survival: {
+        hunger: 100,
+        thirst: 100,
+        energy: 100
+      },
+      inventory: {
+        seeds: {},
+        harvest: {},
+        tools: ['cangkul', 'penyiram']
+      },
+      farmPlots: [], // Diisi petak tanah kebun awal saat inisialisasi
+      animals: [],   // Siap untuk ayam, kambing, sapi
+      wolves: []     // Siap untuk sistem ancaman serigala
+    };
+
+    // State tombol input keyboard
+    const keys = {
+      up: false,
+      down: false,
+      left: false,
+      right: false
+    };
+
+    // Timer internal untuk animasi latar title screen & efek lingkungan
+    let globalAnimTime = 0;
+    let toastTimeout = null;
+
+    /**
+     * Mengambil konfigurasi multiplier aktif berdasarkan selectedMode.
+     */
+    function getActiveModeConfig() {
+      return BALANCE_CONFIG.MODES[gameState.selectedMode] || BALANCE_CONFIG.MODES.normal;
+    }
+
+    /* =====================================================================
+       3. DEFINISI PETA, AREA, COLLIDER, LAMPU JALAN & INTERAKTIF
+       ===================================================================== */
+
+    // Definisi jalanan (tiles) untuk dirender dengan tekstur jalan tanah/batu
+    const OUTDOOR_ROADS = [
+      // Jalan utama horizontal desa
+      { col: 2, row: 13, w: 32, h: 2 },
+      // Cabang ke Rumah Pemain
+      { col: 7, row: 8, w: 2, h: 5 },
+      // Cabang ke Sumur / Alun-alun kecil
+      { col: 15, row: 11, w: 2, h: 2 },
+      // Cabang ke Toko
+      { col: 26, row: 8, w: 2, h: 5 },
+      // Cabang ke Kebun Awal
+      { col: 9, row: 15, w: 2, h: 2 },
+      // Cabang ke Area Kandang
+      { col: 22, row: 15, w: 2, h: 2 }
+    ];
+
+    // Daftar Lampu Jalan (otomatis menyala malam hari & mati pagi hari)
+    const STREET_LAMPS = [
+      { id: 'lamp-1', x: 3.5 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
+      { id: 'lamp-2', x: 6.3 * TILE_SIZE,  y: 12.4 * TILE_SIZE },
+      { id: 'lamp-3', x: 13.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-4', x: 18.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-5', x: 25.3 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-6', x: 31.5 * TILE_SIZE, y: 12.4 * TILE_SIZE },
+      { id: 'lamp-7', x: 8.3 * TILE_SIZE,  y: 15.5 * TILE_SIZE },
+      { id: 'lamp-8', x: 21.3 * TILE_SIZE, y: 15.5 * TILE_SIZE }
+    ];
+
+    // Area penting (digunakan untuk rendering, batas area & referensi tahap berikutnya)
+    const OUTDOOR_AREAS = {
+      house:   { x: 4 * TILE_SIZE,  y: 3 * TILE_SIZE,  w: 7 * TILE_SIZE,  h: 5 * TILE_SIZE },
+      shop:    { x: 23 * TILE_SIZE, y: 3 * TILE_SIZE,  w: 8 * TILE_SIZE,  h: 5 * TILE_SIZE },
+      well:    { x: 15 * TILE_SIZE, y: 9 * TILE_SIZE,  w: 2 * TILE_SIZE,  h: 2 * TILE_SIZE },
+      farm:    { x: 4 * TILE_SIZE,  y: 17 * TILE_SIZE, w: 11 * TILE_SIZE, h: 6 * TILE_SIZE },
+      pasture: { x: 19 * TILE_SIZE, y: 17 * TILE_SIZE, w: 12 * TILE_SIZE, h: 6 * TILE_SIZE },
+      barn:    { x: 26 * TILE_SIZE, y: 16 * TILE_SIZE, w: 5 * TILE_SIZE,  h: 4 * TILE_SIZE }
+    };
+
+    // Collider statis di luar ruangan (AABB: x, y, w, h)
+    const OUTDOOR_COLLIDERS = [
+      // Batas hutan sekeliling peta
+      { x: 0, y: 0, w: WORLD_WIDTH, h: 2 * TILE_SIZE },
+      { x: 0, y: (WORLD_ROWS - 2) * TILE_SIZE, w: WORLD_WIDTH, h: 2 * TILE_SIZE },
+      { x: 0, y: 0, w: 2 * TILE_SIZE, h: WORLD_HEIGHT },
+      { x: (WORLD_COLS - 2) * TILE_SIZE, y: 0, w: 2 * TILE_SIZE, h: WORLD_HEIGHT },
+
+      // Rumah Pemain (badan bangunan)
+      { x: 4 * TILE_SIZE, y: 3.3 * TILE_SIZE, w: 7 * TILE_SIZE, h: 4.5 * TILE_SIZE },
+
+      // Toko Desa
+      { x: 23 * TILE_SIZE, y: 3.3 * TILE_SIZE, w: 8 * TILE_SIZE, h: 4.5 * TILE_SIZE },
+
+      // Sumur Desa
+      { x: 15.1 * TILE_SIZE, y: 9.2 * TILE_SIZE, w: 1.8 * TILE_SIZE, h: 1.6 * TILE_SIZE },
+
+      // Pagar Kebun Awal (pintu masuk terbuka di kolom 9-10 baris 17)
+      { x: 4 * TILE_SIZE,  y: 17 * TILE_SIZE, w: 5 * TILE_SIZE,  h: 14 },
+      { x: 11 * TILE_SIZE, y: 17 * TILE_SIZE, w: 4 * TILE_SIZE,  h: 14 },
+      { x: 4 * TILE_SIZE,  y: 22.7 * TILE_SIZE, w: 11 * TILE_SIZE, h: 14 },
+      { x: 4 * TILE_SIZE,  y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
+      { x: 14.7 * TILE_SIZE, y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
+
+      // Pagar Kandang & Bangunan Lumbung (pintu masuk terbuka di kolom 22-23 baris 17)
+      { x: 19 * TILE_SIZE, y: 17 * TILE_SIZE, w: 3 * TILE_SIZE, h: 14 },
+      { x: 24 * TILE_SIZE, y: 17 * TILE_SIZE, w: 2 * TILE_SIZE, h: 14 },
+      { x: 19 * TILE_SIZE, y: 22.7 * TILE_SIZE, w: 12 * TILE_SIZE, h: 14 },
+      { x: 19 * TILE_SIZE, y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
+      { x: 30.7 * TILE_SIZE, y: 17 * TILE_SIZE, w: 14, h: 6 * TILE_SIZE },
+      // Bangunan Kandang/Lumbung
+      { x: 26 * TILE_SIZE, y: 16.2 * TILE_SIZE, w: 4.8 * TILE_SIZE, h: 3.6 * TILE_SIZE },
+
+      // Tiang Lampu Jalan
+      ...STREET_LAMPS.map(l => ({ x: l.x - 8, y: l.y - 6, w: 16, h: 14 }))
+    ];
+
+    // Daftar objek interaktif di luar ruangan
+    const OUTDOOR_INTERACTABLES = [
+      {
+        id: 'enter-house',
+        x: 7.5 * TILE_SIZE,
+        y: 8.0 * TILE_SIZE,
+        radius: 56,
+        label: '[E] Masuk Rumah',
+        action: () => enterHouse()
+      },
+      {
+        id: 'shop-door',
+        x: 27 * TILE_SIZE,
+        y: 8.0 * TILE_SIZE,
+        radius: 62,
+        label: '[E] Toko Desa',
+        action: () => {
+          const mult = getActiveModeConfig().shopPriceMult;
+          showToast(`Toko Desa (Pengali Harga Mode ${capitalize(gameState.selectedMode)}: x${mult.toFixed(2)}) — Siap untuk transaksi di tahap berikutnya.`);
+        }
+      },
+      {
+        id: 'well-interact',
+        x: 16 * TILE_SIZE,
+        y: 10.6 * TILE_SIZE,
+        radius: 66,
+        label: '[E] Sumur Air',
+        action: () => {
+          showToast('Sumur Desa — Air jernih dan segar! Siap untuk isi penyiram & minum.');
+        }
+      },
+      {
+        id: 'farm-sign',
+        x: 8.3 * TILE_SIZE,
+        y: 17.3 * TILE_SIZE,
+        radius: 52,
+        label: '[E] Papan Kebun',
+        action: () => {
+          showToast(`Kebun Awal (${gameState.farmPlots.length} petak tanah siap tanam: Padi, Jagung, Strawberry, Anggur, Kopi).`);
+        }
+      },
+      {
+        id: 'barn-door',
+        x: 28 * TILE_SIZE,
+        y: 20.1 * TILE_SIZE,
+        radius: 62,
+        label: '[E] Area Kandang',
+        action: () => {
+          showToast('Area Kandang — Siap menampung Ayam, Kambing, dan Sapi.');
+        }
+      }
+    ];
+
+    // Collider interior rumah pemain
+    const HOUSE_COLLIDERS = [
+      // Dinding keliling interior
+      { x: 0, y: 0, w: HOUSE_WIDTH, h: 2 * TILE_SIZE },
+      { x: 0, y: HOUSE_HEIGHT - 16, w: HOUSE_WIDTH, h: 16 },
+      { x: 0, y: 0, w: 16, h: HOUSE_HEIGHT },
+      { x: HOUSE_WIDTH - 16, y: 0, w: 16, h: HOUSE_HEIGHT },
+
+      // Tempat Tidur (kiri atas)
+      { x: 1 * TILE_SIZE, y: 2.1 * TILE_SIZE, w: 2 * TILE_SIZE, h: 2.2 * TILE_SIZE },
+      // Rak Buku / Lemari (kanan atas)
+      { x: 9 * TILE_SIZE, y: 1.7 * TILE_SIZE, w: 2 * TILE_SIZE, h: 1.1 * TILE_SIZE },
+      // Meja Makan & Kursi (kanan tengah)
+      { x: 7.4 * TILE_SIZE, y: 4.3 * TILE_SIZE, w: 2.4 * TILE_SIZE, h: 1.6 * TILE_SIZE },
+      // Peti Penyimpanan (kiri bawah)
+      { x: 1 * TILE_SIZE, y: 5.4 * TILE_SIZE, w: 1.3 * TILE_SIZE, h: 1.0 * TILE_SIZE }
+    ];
+
+    // Objek interaktif interior rumah pemain
+    const HOUSE_INTERACTABLES = [
+      {
+        id: 'exit-house',
+        x: 6 * TILE_SIZE,
+        y: 8.1 * TILE_SIZE,
+        radius: 56,
+        label: '[E] Keluar Rumah',
+        action: () => exitHouse()
+      },
+      {
+        id: 'sleep-bed',
+        x: 2.4 * TILE_SIZE,
+        y: 3.4 * TILE_SIZE,
+        radius: 66,
+        label: '[E] Tidur hingga Pagi',
+        action: () => sleepUntilMorning()
+      },
+      {
+        id: 'storage-chest',
+        x: 1.8 * TILE_SIZE,
+        y: 5.9 * TILE_SIZE,
+        radius: 56,
+        label: '[E] Peti Penyimpanan',
+        action: () => showToast('Peti Penyimpanan — Siap menyimpan hasil panen & perlengkapan.')
+      }
+    ];
+
+    // Dekorasi pohon dan bunga statis (dihasilkan deterministik agar stabil setiap frame)
+    const DECOR_TREES = [];
+    const DECOR_FLOWERS = [];
+
+    function initWorldProps() {
+      // Inisialisasi petak tanah kebun awal (7 kolom x 4 baris = 28 petak)
+      gameState.farmPlots = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 7; c++) {
+          gameState.farmPlots.push({
+            id: `plot-${c}-${r}`,
+            col: 6 + c,
+            row: 18 + r,
+            cropType: null,
+            growthSec: 0,
+            watered: false
+          });
+        }
+      }
+
+      // Pohon sekeliling tepi peta
+      DECOR_TREES.length = 0;
+      for (let c = 0; c < WORLD_COLS; c += 2) {
+        DECOR_TREES.push({ x: (c + 0.5) * TILE_SIZE, y: 1.0 * TILE_SIZE, scale: 1 + (c % 3) * 0.08 });
+        DECOR_TREES.push({ x: (c + 1.0) * TILE_SIZE, y: (WORLD_ROWS - 1.1) * TILE_SIZE, scale: 1 + ((c + 1) % 3) * 0.08 });
+      }
+      for (let r = 2; r < WORLD_ROWS - 2; r += 2) {
+        DECOR_TREES.push({ x: 1.0 * TILE_SIZE, y: (r + 0.5) * TILE_SIZE, scale: 1 + (r % 2) * 0.1 });
+        DECOR_TREES.push({ x: (WORLD_COLS - 1.0) * TILE_SIZE, y: (r + 0.8) * TILE_SIZE, scale: 1 + ((r + 1) % 2) * 0.1 });
+      }
+
+      // Bunga-bunga liar dekoratif di padang rumput
+      DECOR_FLOWERS.length = 0;
+      const flowerColors = ['#fff275', '#ff99c8', '#ffffff', '#8ecae6'];
+      const spots = [
+        [3, 9], [5, 10], [12, 5], [13, 7], [19, 5], [20, 9], [32, 6], [32, 10],
+        [3, 18], [16, 17], [17, 21], [32, 18], [32, 22], [12, 10], [21, 7]
+      ];
+      spots.forEach(([c, r], idx) => {
+        DECOR_FLOWERS.push({
+          x: (c + 0.5) * TILE_SIZE,
+          y: (r + 0.5) * TILE_SIZE,
+          color: flowerColors[idx % flowerColors.length]
+        });
+      });
+    }
+
+    /* =====================================================================
+       4. UI: MODAL PILIHAN MODE, HUD & NOTIFIKASI
+       ===================================================================== */
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    /**
+     * Merender pilihan mode (Mudah, Normal, Sulit) ke dalam modal dari BALANCE_CONFIG.MODES.
+     */
+    function buildModeModalCards() {
+      const modeDescriptions = {
+        mudah: 'Santai untuk pemula, harga toko lebih ramah & serigala jarang muncul.',
+        normal: 'Pengalaman bertani seimbang sesuai standar Lembah Panen.',
+        sulit: 'Tantangan tinggi! Harga lebih mahal, stamina cepat turun & serigala agresif.'
+      };
+
+      dom.modeGrid.innerHTML = '';
+
+      Object.entries(BALANCE_CONFIG.MODES).forEach(([modeKey, cfg]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `mode-card ${modeKey}`;
+        card.innerHTML = `
+          <span class="mode-pill ${modeKey}">${capitalize(modeKey)}</span>
+          <div class="mode-title">Mode ${capitalize(modeKey)}</div>
+          <p style="font-size:0.82rem; color:#6b4623; line-height:1.35;">${modeDescriptions[modeKey] || ''}</p>
+          <ul class="mode-stats">
+            <li>🐺 Peluang Serigala: <strong>${Math.round(cfg.wolfChance * 100)}%</strong></li>
+            <li>⚔️ HP / Dmg Serigala: <strong>${cfg.wolfHp} / ${cfg.wolfDmg}</strong></li>
+            <li>🏪 Harga Toko: <strong>x${cfg.shopPriceMult.toFixed(2)}</strong></li>
+            <li>⚡ Laju Lapar/Lelah: <strong>x${cfg.decayMult.toFixed(2)}</strong></li>
+          </ul>
+        `;
+        card.addEventListener('click', () => startGameWithMode(modeKey));
+        dom.modeGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Memulai permainan dengan mode yang dipilih dan menyimpan selectedMode di state.
+     */
+    function startGameWithMode(modeKey) {
+      gameState.selectedMode = modeKey;
+      gameState.screen = 'playing';
+      gameState.scene = 'outdoor';
+
+      // Reset waktu ke Hari 1 pukul 06:00 pagi
+      gameState.time.day = 1;
+      gameState.time.minutes = 6 * 60;
+
+      // Reset posisi pemain di depan rumah
+      gameState.player.x = 7.5 * TILE_SIZE;
+      gameState.player.y = 8.8 * TILE_SIZE;
+      gameState.player.dir = 'down';
+
+      // Tutup title screen & modal, tampilkan HUD
+      dom.modeModal.classList.remove('open');
+      dom.titleScreen.classList.add('hidden');
+      dom.hud.classList.add('visible');
+      dom.controlsHint.classList.add('visible');
+
+      // Langsung posisikan kamera ke pemain tanpa jeda
+      snapCameraToPlayer();
+      updateTimeAndLighting(0);
+      updateHUD();
+
+      showToast(`Selamat datang di Lembah Panen! Mode ${capitalize(modeKey)} aktif.`);
+    }
+
+    /**
+     * Menampilkan pesan toast singkat di bagian bawah layar.
+     */
+    function showToast(message) {
+      dom.toast.textContent = message;
+      dom.toast.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        dom.toast.classList.remove('show');
+      }, 3200);
+    }
+
+    /**
+     * Memperbarui seluruh elemen HUD pojok atas (Jam, Hari, Siang/Malam, Mode, Lokasi, Lampu).
+     */
+    function updateHUD() {
+      const totalMins = Math.floor(gameState.time.minutes);
+      const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, '0');
+      const mm = String(totalMins % 60).padStart(2, '0');
+
+      dom.hudClock.textContent = `Hari ${gameState.time.day} • ${hh}:${mm}`;
+
+      const phaseMap = {
+        pagi:  { label: 'Pagi',  icon: '🌅', dn: 'Siang Hari' },
+        siang: { label: 'Siang', icon: '☀️', dn: 'Siang Hari' },
+        sore:  { label: 'Sore',  icon: '🌇', dn: 'Menjelang Malam' },
+        malam: { label: 'Malam', icon: '🌙', dn: 'Malam Hari' }
+      };
+
+      const info = phaseMap[gameState.time.phase];
+      dom.hudPhaseIcon.textContent = info.icon;
+      dom.hudPhaseBadge.textContent = info.label;
+      dom.hudPhaseBadge.className = `phase-badge ${gameState.time.phase}`;
+      dom.hudDayNightText.textContent = info.dn;
+
+      dom.hudMode.textContent = `Mode: ${capitalize(gameState.selectedMode)}`;
+      dom.hudLocation.textContent = gameState.scene === 'house' ? '🏠 Dalam Rumah' : '🌾 Luar Rumah';
+      dom.hudLampStatus.textContent = gameState.lighting.lampsOn
+        ? '💡 Lampu Jalan: Menyala (Otomatis)'
+        : '💡 Lampu Jalan: Mati (Pagi/Siang)';
+    }
+
+    /* =====================================================================
+       5. SISTEM WAKTU, SIANG/MALAM & PENCAHAYAAN OTOMATIS
+       ===================================================================== */
+    function lerp(a, b, t) {
+      return a + (b - a) * Math.max(0, Math.min(1, t));
+    }
+
+    function lerpRGB(c1, c2, t) {
+      return [
+        Math.round(lerp(c1[0], c2[0], t)),
+        Math.round(lerp(c1[1], c2[1], t)),
+        Math.round(lerp(c1[2], c2[2], t))
+      ];
+    }
+
+    /**
+     * Memperbarui jam in-game menggunakan BALANCE_CONFIG.TIME_SCALE,
+     * fase siang/malam, kurva pencahayaan, dan sakelar otomatis lampu jalan.
+     */
+    function updateTimeAndLighting(dt) {
+      if (gameState.screen !== 'playing') return;
+
+      // Tambah menit in-game sesuai TIME_SCALE
+      const deltaGameMins = dt * GAME_MINUTES_PER_REAL_SEC * BALANCE_CONFIG.TIME_SCALE;
+      gameState.time.minutes += deltaGameMins;
+
+      // Pergantian hari saat melewati 24:00 (1440 menit)
+      if (gameState.time.minutes >= 1440) {
+        gameState.time.minutes -= 1440;
+        gameState.time.day += 1;
+        showToast(`Hari ke-${gameState.time.day} dimulai!`);
+      }
+
+      const hour = gameState.time.minutes / 60;
+
+      // Tentukan fase waktu
+      if (hour >= 5 && hour < 10) {
+        gameState.time.phase = 'pagi';
+        gameState.time.isNight = false;
+      } else if (hour >= 10 && hour < 16) {
+        gameState.time.phase = 'siang';
+        gameState.time.isNight = false;
+      } else if (hour >= 16 && hour < 19) {
+        gameState.time.phase = 'sore';
+        gameState.time.isNight = false;
+      } else {
+        gameState.time.phase = 'malam';
+        gameState.time.isNight = true;
+      }
+
+      // Lampu jalan menyala otomatis mulai 18:00 hingga 05:59, mati otomatis 06:00 pagi
+      const shouldLampsBeOn = hour >= 18 || hour < 6;
+      gameState.lighting.lampsOn = shouldLampsBeOn;
+
+      // Hitung warna & tingkat kegelapan overlay sesuai jam
+      const nightColor = [12, 18, 48];
+      const dawnColor  = [235, 130, 75];
+      const duskColor  = [210, 95, 45];
+
+      if (hour >= 7 && hour < 16) {
+        // Siang cerah
+        gameState.lighting.darkness = 0;
+        gameState.lighting.ambientRGB = [0, 0, 0];
+      } else if (hour >= 5 && hour < 7) {
+        // Transisi subuh -> pagi
+        const t = (hour - 5) / 2; // 0..1
+        if (t < 0.5) {
+          const k = t * 2;
+          gameState.lighting.darkness = lerp(0.70, 0.28, k);
+          gameState.lighting.ambientRGB = lerpRGB(nightColor, dawnColor, k);
+        } else {
+          const k = (t - 0.5) * 2;
+          gameState.lighting.darkness = lerp(0.28, 0.0, k);
+          gameState.lighting.ambientRGB = dawnColor;
+        }
+      } else if (hour >= 16 && hour < 19.5) {
+        // Transisi sore -> senja -> malam
+        const t = (hour - 16) / 3.5; // 0..1
+        if (t < 0.5) {
+          const k = t * 2;
+          gameState.lighting.darkness = lerp(0.0, 0.34, k);
+          gameState.lighting.ambientRGB = duskColor;
+        } else {
+          const k = (t - 0.5) * 2;
+          gameState.lighting.darkness = lerp(0.34, 0.72, k);
+          gameState.lighting.ambientRGB = lerpRGB(duskColor, nightColor, k);
+        }
+      } else {
+        // Malam penuh (19:30 - 05:00)
+        gameState.lighting.darkness = 0.72;
+        gameState.lighting.ambientRGB = nightColor;
+      }
+    }
+
+    /* =====================================================================
+       6. TRANSISI ADEGAN (MASUK/KELUAR RUMAH & TIDUR)
+       ===================================================================== */
+    function runSceneTransition(callback) {
+      if (gameState.transition.active) return;
+      gameState.transition.active = true;
+      dom.fadeOverlay.classList.add('active');
+
+      setTimeout(() => {
+        callback();
+        snapCameraToPlayer();
+        updateHUD();
+        dom.fadeOverlay.classList.remove('active');
+        setTimeout(() => {
+          gameState.transition.active = false;
+        }, 240);
+      }, 250);
+    }
+
+    function enterHouse() {
+      runSceneTransition(() => {
+        gameState.player.outdoorReturnX = 7.5 * TILE_SIZE;
+        gameState.player.outdoorReturnY = 8.7 * TILE_SIZE;
+        gameState.scene = 'house';
+        gameState.player.x = 6 * TILE_SIZE;
+        gameState.player.y = 7.2 * TILE_SIZE;
+        gameState.player.dir = 'up';
+        showToast('Memasuki Rumah Pemain.');
+      });
+    }
+
+    function exitHouse() {
+      runSceneTransition(() => {
+        gameState.scene = 'outdoor';
+        gameState.player.x = gameState.player.outdoorReturnX;
+        gameState.player.y = gameState.player.outdoorReturnY;
+        gameState.player.dir = 'down';
+        showToast('Keluar ke Halaman Pertanian.');
+      });
+    }
+
+    function sleepUntilMorning() {
+      runSceneTransition(() => {
+        gameState.time.day += 1;
+        gameState.time.minutes = 6 * 60; // Bangun pukul 06:00 pagi
+        gameState.survival.energy = 100;
+        updateTimeAndLighting(0);
+        showToast(`Tidur nyenyak! Selamat pagi, Hari ke-${gameState.time.day} dimulai.`);
+      });
+    }
+
+    /* =====================================================================
+       7. INPUT, PERGERAKAN PEMAIN, KOLISI & KAMERA
+       ===================================================================== */
+    function setupInputs() {
+      window.addEventListener('keydown', (e) => {
+        const code = e.code;
+
+        if (code === 'KeyW' || code === 'ArrowUp')    keys.up = true;
+        if (code === 'KeyS' || code === 'ArrowDown')  keys.down = true;
+        if (code === 'KeyA' || code === 'ArrowLeft')  keys.left = true;
+        if (code === 'KeyD' || code === 'ArrowRight') keys.right = true;
+
+        // Interaksi objek dengan E atau Spasi (abaikan key repeat)
+        if ((code === 'KeyE' || code === 'Space') && !e.repeat) {
+          if (gameState.screen === 'playing' && !gameState.transition.active && gameState.activeInteractable) {
+            e.preventDefault();
+            gameState.activeInteractable.action();
+          }
+        }
+
+        // Tutup modal mode dengan Escape
+        if (code === 'Escape' && dom.modeModal.classList.contains('open')) {
+          dom.modeModal.classList.remove('open');
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        const code = e.code;
+        if (code === 'KeyW' || code === 'ArrowUp')    keys.up = false;
+        if (code === 'KeyS' || code === 'ArrowDown')  keys.down = false;
+        if (code === 'KeyA' || code === 'ArrowLeft')  keys.left = false;
+        if (code === 'KeyD' || code === 'ArrowRight') keys.right = false;
+      });
+
+      // Reset tombol saat jendela kehilangan fokus agar karakter tidak jalan sendiri
+      window.addEventListener('blur', () => {
+        keys.up = keys.down = keys.left = keys.right = false;
+      });
+
+      // Event tombol UI
+      dom.btnStart.addEventListener('click', () => {
+        dom.modeModal.classList.add('open');
+      });
+
+      dom.btnCloseModal.addEventListener('click', () => {
+        dom.modeModal.classList.remove('open');
+      });
+
+      dom.modeModal.addEventListener('click', (e) => {
+        if (e.target === dom.modeModal) {
+          dom.modeModal.classList.remove('open');
+        }
+      });
+    }
+
+    function rectsOverlap(a, b) {
+      return (
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y
+      );
+    }
+
+    function checkCollision(nextX, nextY) {
+      const p = gameState.player;
+      const box = {
+        x: nextX - p.width / 2,
+        y: nextY - p.height / 2,
+        w: p.width,
+        h: p.height
+      };
+
+      const colliders = gameState.scene === 'house' ? HOUSE_COLLIDERS : OUTDOOR_COLLIDERS;
+      for (let i = 0; i < colliders.length; i++) {
+        if (rectsOverlap(box, colliders[i])) return true;
+      }
+      return false;
+    }
+
+    function updatePlayer(dt) {
+      if (gameState.screen !== 'playing' || gameState.transition.active) return;
+
+      let vx = 0;
+      let vy = 0;
+      if (keys.up)    vy -= 1;
+      if (keys.down)  vy += 1;
+      if (keys.left)  vx -= 1;
+      if (keys.right) vx += 1;
+
+      const p = gameState.player;
+
+      if (vx !== 0 || vy !== 0) {
+        // Normalisasi kecepatan diagonal
+        const len = Math.hypot(vx, vy);
+        vx /= len;
+        vy /= len;
+
+        // Tentukan arah hadap karakter
+        if (Math.abs(vx) > Math.abs(vy)) {
+          p.dir = vx > 0 ? 'right' : 'left';
+        } else {
+          p.dir = vy > 0 ? 'down' : 'up';
+        }
+
+        const stepX = vx * p.speed * dt;
+        const stepY = vy * p.speed * dt;
+
+        // Resolusi kolisi terpisah X dan Y agar karakter meluncur halus di tepi dinding
+        if (!checkCollision(p.x + stepX, p.y)) {
+          p.x += stepX;
+        }
+        if (!checkCollision(p.x, p.y + stepY)) {
+          p.y += stepY;
+        }
+
+        p.isMoving = true;
+        p.animTimer += dt * 9;
+      } else {
+        p.isMoving = false;
+        p.animTimer = 0;
+      }
+
+      // Cari objek interaktif terdekat
+      const list = gameState.scene === 'house' ? HOUSE_INTERACTABLES : OUTDOOR_INTERACTABLES;
+      let closest = null;
+      let closestDist = Infinity;
+
+      for (const item of list) {
+        const d = Math.hypot(p.x - item.x, p.y - item.y);
+        if (d <= item.radius && d < closestDist) {
+          closest = item;
+          closestDist = d;
+        }
+      }
+      gameState.activeInteractable = closest;
+    }
+
+    function getTargetCameraPos() {
+      const mapW = gameState.scene === 'house' ? HOUSE_WIDTH : WORLD_WIDTH;
+      const mapH = gameState.scene === 'house' ? HOUSE_HEIGHT : WORLD_HEIGHT;
+
+      let targetX = gameState.player.x - canvas.width / 2;
+      let targetY = gameState.player.y - canvas.height / 2;
+
+      // Jika layar lebih besar dari peta (misal di dalam rumah), pusatkan peta di tengah layar
+      if (canvas.width >= mapW) {
+        targetX = -(canvas.width - mapW) / 2;
+      } else {
+        targetX = Math.max(0, Math.min(mapW - canvas.width, targetX));
+      }
+
+      if (canvas.height >= mapH) {
+        targetY = -(canvas.height - mapH) / 2;
+      } else {
+        targetY = Math.max(0, Math.min(mapH - canvas.height, targetY));
+      }
+
+      return { x: targetX, y: targetY };
+    }
+
+    function snapCameraToPlayer() {
+      const target = getTargetCameraPos();
+      gameState.camera.x = target.x;
+      gameState.camera.y = target.y;
+    }
+
+    function updateCamera() {
+      const target = getTargetCameraPos();
+      gameState.camera.x += (target.x - gameState.camera.x) * gameState.camera.smooth;
+      gameState.camera.y += (target.y - gameState.camera.y) * gameState.camera.smooth;
+    }
+
+    /* =====================================================================
+       8. RENDERER LATAR TITLE SCREEN (PANORAMA PERTANIAN 2D ANIMASI)
+       ===================================================================== */
+    function renderTitleBackdrop() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Langit cerah hangat
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+      skyGrad.addColorStop(0, '#62b6ea');
+      skyGrad.addColorStop(0.65, '#a8e0f5');
+      skyGrad.addColorStop(1, '#f8e6b5');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Matahari hangat
+      ctx.fillStyle = '#ffe57f';
+      ctx.beginPath();
+      ctx.arc(w * 0.82, h * 0.18, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 229, 127, 0.28)';
+      ctx.beginPath();
+      ctx.arc(w * 0.82, h * 0.18, 66 + Math.sin(globalAnimTime * 1.5) * 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Awan bergerak pelan
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      for (let i = 0; i < 5; i++) {
+        const cx = ((i * 310 + globalAnimTime * (14 + i * 3)) % (w + 220)) - 110;
+        const cy = h * (0.1 + (i % 3) * 0.08);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+        ctx.arc(cx + 26, cy - 6, 30, 0, Math.PI * 2);
+        ctx.arc(cx + 56, cy, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Perbukitan hijau berlapis
+      ctx.fillStyle = '#6db55c';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.62);
+      ctx.quadraticCurveTo(w * 0.25, h * 0.44, w * 0.52, h * 0.58);
+      ctx.quadraticCurveTo(w * 0.78, h * 0.45, w, h * 0.58);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Padang rumput depan
+      ctx.fillStyle = '#539945';
+      ctx.fillRect(0, h * 0.62, w, h * 0.38);
+
+      // Barisan ladang pertanian bergoyang pelan
+      const fieldTop = h * 0.72;
+      for (let row = 0; row < 4; row++) {
+        const y = fieldTop + row * 34;
+        ctx.fillStyle = '#7c5330';
+        ctx.fillRect(w * 0.06, y, w * 0.88, 18);
+        for (let x = w * 0.08; x < w * 0.92; x += 28) {
+          const sway = Math.sin(globalAnimTime * 2.5 + x * 0.05 + row) * 3;
+          ctx.fillStyle = row % 2 === 0 ? '#90be45' : '#e6b83a';
+          ctx.beginPath();
+          ctx.ellipse(x + sway, y + 3, 7, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Siluet lumbung merah klasik di kiri latar
+      const barnX = w * 0.14;
+      const barnY = h * 0.49;
+      ctx.fillStyle = '#b44332';
+      ctx.fillRect(barnX, barnY + 34, 110, 74);
+      ctx.fillStyle = '#70261b';
+      ctx.beginPath();
+      ctx.moveTo(barnX - 10, barnY + 36);
+      ctx.lineTo(barnX + 55, barnY - 6);
+      ctx.lineTo(barnX + 120, barnY + 36);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#f2dfc0';
+      ctx.fillRect(barnX + 36, barnY + 62, 38, 46);
+
+      // Kincir angin berputar di kanan latar
+      const millX = w * 0.84;
+      const millY = h * 0.56;
+      ctx.fillStyle = '#d8c39e';
+      ctx.beginPath();
+      ctx.moveTo(millX - 18, millY + 55);
+      ctx.lineTo(millX - 8, millY - 35);
+      ctx.lineTo(millX + 8, millY - 35);
+      ctx.lineTo(millX + 18, millY + 55);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(millX, millY - 26);
+      ctx.rotate(globalAnimTime * 0.85);
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = '#6b4423';
+        ctx.fillRect(-3, 0, 6, 48);
+        ctx.fillStyle = '#fff5dc';
+        ctx.fillRect(3, 10, 12, 34);
+      }
+      ctx.restore();
+
+      // Pagar kayu sepanjang padang
+      ctx.fillStyle = '#8b5a2b';
+      ctx.fillRect(0, h * 0.67, w, 6);
+      ctx.fillRect(0, h * 0.695, w, 6);
+      for (let x = 16; x < w; x += 56) {
+        ctx.fillRect(x, h * 0.655, 10, 34);
+      }
+    }
+
+    /* =====================================================================
+       9. RENDERER DUNIA 2D LUAR RUANGAN (OUTDOOR)
+       ===================================================================== */
+    function renderOutdoorWorld() {
+      // 1. Dasar rumput dengan variasi kotak halus
+      for (let r = 0; r < WORLD_ROWS; r++) {
+        for (let c = 0; c < WORLD_COLS; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#68a84a' : '#61a044';
+          ctx.fillRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
+      }
+
+      // 2. Jalanan tanah / kerikil desa
+      OUTDOOR_ROADS.forEach((road) => {
+        const rx = road.col * TILE_SIZE;
+        const ry = road.row * TILE_SIZE;
+        const rw = road.w * TILE_SIZE;
+        const rh = road.h * TILE_SIZE;
+
+        ctx.fillStyle = '#c8a675';
+        ctx.fillRect(rx, ry, rw, rh);
+
+        // Garis tepi jalan & detail kerikil
+        ctx.fillStyle = '#b49060';
+        for (let py = ry + 10; py < ry + rh - 8; py += 22) {
+          for (let px = rx + 12; px < rx + rw - 8; px += 26) {
+            ctx.fillRect(px, py, 6, 4);
+          }
+        }
+      });
+
+      // Alun-alun kecil sekitar sumur
+      ctx.fillStyle = '#cbb082';
+      ctx.fillRect(14.3 * TILE_SIZE, 8.4 * TILE_SIZE, 3.4 * TILE_SIZE, 3.4 * TILE_SIZE);
+      ctx.strokeStyle = '#9c8054';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(14.3 * TILE_SIZE, 8.4 * TILE_SIZE, 3.4 * TILE_SIZE, 3.4 * TILE_SIZE);
+
+      // 3. Bunga liar dekoratif
+      DECOR_FLOWERS.forEach((f) => {
+        ctx.fillStyle = '#3f7d2d';
+        ctx.fillRect(f.x - 1, f.y, 2, 6);
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 4. Area Kebun Awal (tanah olahan & pagar kayu)
+      drawFarmArea();
+
+      // 5. Area Kandang (padang ternak, pagar, palung pakan & bangunan lumbung)
+      drawBarnAndPasture();
+
+      // 6. Bangunan Utama: Rumah Pemain, Toko, Sumur
+      drawPlayerHouseExterior();
+      drawShopBuilding();
+      drawWell();
+
+      // 7. Pohon perimeter hutan
+      DECOR_TREES.forEach((tree) => drawTree(tree.x, tree.y, tree.scale));
+
+      // 8. Lampu Jalan (tiang & bohlam menyala otomatis saat malam)
+      STREET_LAMPS.forEach((lamp) => drawStreetLamp(lamp));
+
+      // 9. Karakter Pemain
+      drawPlayerCharacter();
+    }
+
+    function drawFarmArea() {
+      const a = OUTDOOR_AREAS.farm;
+
+      // Latar tanah kebun
+      ctx.fillStyle = '#5a8f3e';
+      ctx.fillRect(a.x, a.y, a.w, a.h);
+
+      // Petak tanah siap tanam dari gameState.farmPlots
+      gameState.farmPlots.forEach((plot) => {
+        const px = plot.col * TILE_SIZE + 4;
+        const py = plot.row * TILE_SIZE + 4;
+        const size = TILE_SIZE - 8;
+
+        ctx.fillStyle = plot.watered ? '#5b3a20' : '#855834';
+        ctx.fillRect(px, py, size, size);
+
+        // Garis alur cangkulan
+        ctx.fillStyle = plot.watered ? '#4a2e18' : '#704829';
+        ctx.fillRect(px + 4, py + 8, size - 8, 4);
+        ctx.fillRect(px + 4, py + 18, size - 8, 4);
+        ctx.fillRect(px + 4, py + 28, size - 8, 4);
+      });
+
+      // Pagar kayu keliling kebun (pintu masuk kolom 9-10)
+      drawFenceLine(4 * TILE_SIZE, 17 * TILE_SIZE, 9 * TILE_SIZE, 17 * TILE_SIZE);
+      drawFenceLine(11 * TILE_SIZE, 17 * TILE_SIZE, 15 * TILE_SIZE, 17 * TILE_SIZE);
+      drawFenceLine(4 * TILE_SIZE, 23 * TILE_SIZE, 15 * TILE_SIZE, 23 * TILE_SIZE);
+      drawFenceLine(4 * TILE_SIZE, 17 * TILE_SIZE, 4 * TILE_SIZE, 23 * TILE_SIZE);
+      drawFenceLine(15 * TILE_SIZE, 17 * TILE_SIZE, 15 * TILE_SIZE, 23 * TILE_SIZE);
+
+      // Papan nama "KEBUN"
+      drawSignpost(8.3 * TILE_SIZE, 17.2 * TILE_SIZE, 'KEBUN');
+    }
+
+    function drawBarnAndPasture() {
+      const p = OUTDOOR_AREAS.pasture;
+      const b = OUTDOOR_AREAS.barn;
+
+      // Rumput padang ternak lebih subur
+      ctx.fillStyle = '#5c9c41';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+
+      // Tumpukan jerami & bak air ternak
+      ctx.fillStyle = '#dfba57';
+      ctx.fillRect(20 * TILE_SIZE, 20.5 * TILE_SIZE, 42, 28);
+      ctx.strokeStyle = '#a8842c';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20 * TILE_SIZE, 20.5 * TILE_SIZE, 42, 28);
+
+      // Bak minum ternak
+      ctx.fillStyle = '#755030';
+      ctx.fillRect(20 * TILE_SIZE, 18.6 * TILE_SIZE, 64, 24);
+      ctx.fillStyle = '#4da6d6';
+      ctx.fillRect(20 * TILE_SIZE + 5, 18.6 * TILE_SIZE + 5, 54, 14);
+
+      // Pagar keliling kandang (pintu masuk kolom 22-23)
+      drawFenceLine(19 * TILE_SIZE, 17 * TILE_SIZE, 22 * TILE_SIZE, 17 * TILE_SIZE);
+      drawFenceLine(24 * TILE_SIZE, 17 * TILE_SIZE, 26 * TILE_SIZE, 17 * TILE_SIZE);
+      drawFenceLine(19 * TILE_SIZE, 23 * TILE_SIZE, 31 * TILE_SIZE, 23 * TILE_SIZE);
+      drawFenceLine(19 * TILE_SIZE, 17 * TILE_SIZE, 19 * TILE_SIZE, 23 * TILE_SIZE);
+      drawFenceLine(31 * TILE_SIZE, 17 * TILE_SIZE, 31 * TILE_SIZE, 23 * TILE_SIZE);
+
+      // Bangunan Lumbung/Kandang Merah
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(b.x + 6, b.y + b.h - 8, b.w - 4, 14);
+
+      ctx.fillStyle = '#b44332';
+      ctx.fillRect(b.x, b.y + 44, b.w, b.h - 44);
+      ctx.strokeStyle = '#692116';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(b.x, b.y + 44, b.w, b.h - 44);
+
+      // Atap lumbung
+      ctx.fillStyle = '#7d291d';
+      ctx.beginPath();
+      ctx.moveTo(b.x - 10, b.y + 48);
+      ctx.lineTo(b.x + b.w / 2, b.y - 6);
+      ctx.lineTo(b.x + b.w + 10, b.y + 48);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pintu ganda lumbung dengan palang X putih
+      const doorX = b.x + b.w / 2 - 28;
+      const doorY = b.y + b.h - 62;
+      ctx.fillStyle = '#6e281d';
+      ctx.fillRect(doorX, doorY, 56, 62);
+      ctx.strokeStyle = '#f5e8cc';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(doorX, doorY, 56, 62);
+      ctx.beginPath();
+      ctx.moveTo(doorX, doorY);
+      ctx.lineTo(doorX + 56, doorY + 62);
+      ctx.moveTo(doorX + 56, doorY);
+      ctx.lineTo(doorX, doorY + 62);
+      ctx.stroke();
+
+      // Papan nama "KANDANG"
+      drawSignpost(21.1 * TILE_SIZE, 17.2 * TILE_SIZE, 'KANDANG');
+    }
+
+    function drawPlayerHouseExterior() {
+      const h = OUTDOOR_AREAS.house;
+
+      // Bayangan rumah
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.fillRect(h.x + 8, h.y + h.h - 10, h.w - 4, 16);
+
+      // Dinding rumah kayu hangat
+      ctx.fillStyle = '#ead2a7';
+      ctx.fillRect(h.x + 8, h.y + 62, h.w - 16, h.h - 64);
+      ctx.strokeStyle = '#754c29';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(h.x + 8, h.y + 62, h.w - 16, h.h - 64);
+
+      // Cerobong asap
+      ctx.fillStyle = '#8b4c39';
+      ctx.fillRect(h.x + h.w - 64, h.y - 10, 28, 52);
+
+      // Atap rumah merah bata
+      ctx.fillStyle = '#c45238';
+      ctx.beginPath();
+      ctx.moveTo(h.x - 12, h.y + 70);
+      ctx.lineTo(h.x + h.w / 2, h.y - 8);
+      ctx.lineTo(h.x + h.w + 12, h.y + 70);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#752b1b';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Jendela (menyala kuning hangat saat malam hari)
+      const winColor = gameState.lighting.lampsOn ? '#ffe184' : '#7cb9db';
+      drawWindow(h.x + 36, h.y + 116, 48, 42, winColor);
+      drawWindow(h.x + h.w - 84, h.y + 116, 48, 42, winColor);
+
+      // Pintu depan Rumah Pemain
+      const doorX = 7.5 * TILE_SIZE - 22;
+      const doorY = h.y + h.h - 70;
+      ctx.fillStyle = '#7d4a23';
+      ctx.fillRect(doorX, doorY, 44, 68);
+      ctx.strokeStyle = '#472810';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(doorX, doorY, 44, 68);
+      // Gagang pintu emas
+      ctx.fillStyle = '#f2c94c';
+      ctx.beginPath();
+      ctx.arc(doorX + 34, doorY + 38, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Keset & papan label
+      ctx.fillStyle = '#a86934';
+      ctx.fillRect(doorX - 2, h.y + h.h - 2, 48, 12);
+      drawBuildingTag(h.x + h.w / 2, h.y + 42, 'RUMAH PEMAIN');
+    }
+
+    function drawShopBuilding() {
+      const s = OUTDOOR_AREAS.shop;
+
+      // Bayangan toko
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.fillRect(s.x + 8, s.y + s.h - 10, s.w - 4, 16);
+
+      // Dinding toko
+      ctx.fillStyle = '#f2dfb8';
+      ctx.fillRect(s.x + 8, s.y + 56, s.w - 16, s.h - 58);
+      ctx.strokeStyle = '#6f4826';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(s.x + 8, s.y + 56, s.w - 16, s.h - 58);
+
+      // Atap biru tua khas toko desa
+      ctx.fillStyle = '#3b6d96';
+      ctx.fillRect(s.x - 6, s.y + 4, s.w + 12, 58);
+      ctx.strokeStyle = '#23445f';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(s.x - 6, s.y + 4, s.w + 12, 58);
+
+      // Kanopi belang merah-putih
+      const stripeCount = 8;
+      const stripeW = (s.w - 24) / stripeCount;
+      for (let i = 0; i < stripeCount; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#d14a3b' : '#fff8e8';
+        ctx.fillRect(s.x + 12 + i * stripeW, s.y + 62, stripeW, 24);
+      }
+
+      // Jendela etalase & pintu toko
+      const winColor = gameState.lighting.lampsOn ? '#ffe184' : '#85c7e8';
+      drawWindow(s.x + 34, s.y + 112, 64, 48, winColor);
+      drawWindow(s.x + s.w - 98, s.y + 112, 64, 48, winColor);
+
+      const doorX = 27 * TILE_SIZE - 24;
+      const doorY = s.y + s.h - 72;
+      ctx.fillStyle = '#734420';
+      ctx.fillRect(doorX, doorY, 48, 70);
+      ctx.strokeStyle = '#3f220c';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(doorX, doorY, 48, 70);
+
+      // Peti pajangan buah di depan toko
+      ctx.fillStyle = '#9c6633';
+      ctx.fillRect(s.x + 36, s.y + s.h - 14, 38, 22);
+      ctx.fillStyle = '#e04f3e';
+      ctx.beginPath();
+      ctx.arc(s.x + 48, s.y + s.h - 6, 5, 0, Math.PI * 2);
+      ctx.arc(s.x + 62, s.y + s.h - 6, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawBuildingTag(s.x + s.w / 2, s.y + 34, 'TOKO DESA');
+    }
+
+    function drawWell() {
+      const w = OUTDOOR_AREAS.well;
+      const cx = w.x + w.w / 2;
+      const cy = w.y + w.h / 2 + 6;
+
+      // Bayangan
+      ctx.fillStyle = 'rgba(0,0,0,0.24)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 26, 36, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dinding batu sumur
+      ctx.fillStyle = '#8b939c';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 12, 32, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#535a61';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Air di dalam sumur
+      ctx.fillStyle = '#2d82b7';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 6, 22, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiang kayu & atap kecil sumur
+      ctx.fillStyle = '#6e4522';
+      ctx.fillRect(cx - 26, cy - 32, 7, 42);
+      ctx.fillRect(cx + 19, cy - 32, 7, 42);
+
+      ctx.fillStyle = '#a44a32';
+      ctx.beginPath();
+      ctx.moveTo(cx - 38, cy - 26);
+      ctx.lineTo(cx, cy - 52);
+      ctx.lineTo(cx + 38, cy - 26);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#66291a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    function drawStreetLamp(lamp) {
+      const { x, y } = lamp;
+      const isOn = gameState.lighting.lampsOn;
+
+      // Bayangan tiang
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 4, 10, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dasar & tiang besi gelap
+      ctx.fillStyle = '#383e46';
+      ctx.fillRect(x - 6, y - 6, 12, 10);
+      ctx.fillRect(x - 3, y - 48, 6, 44);
+
+      // Lengan & rumah lentera
+      ctx.fillStyle = '#262b30';
+      ctx.fillRect(x - 9, y - 58, 18, 5);
+      ctx.fillRect(x - 7, y - 53, 14, 14);
+
+      // Bohlam menyala otomatis saat malam
+      ctx.fillStyle = isOn ? '#ffe47a' : '#8da3b0';
+      ctx.fillRect(x - 5, y - 51, 10, 10);
+    }
+
+    function drawTree(x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath();
+      ctx.ellipse(0, 18, 22, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Batang
+      ctx.fillStyle = '#6d4423';
+      ctx.fillRect(-7, -2, 14, 22);
+
+      // Rimbun daun berlapis
+      ctx.fillStyle = '#2f6d2c';
+      ctx.beginPath();
+      ctx.arc(0, -14, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#448d3a';
+      ctx.beginPath();
+      ctx.arc(-8, -18, 16, 0, Math.PI * 2);
+      ctx.arc(10, -16, 15, 0, Math.PI * 2);
+      ctx.arc(0, -26, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawFenceLine(x1, y1, x2, y2) {
+      ctx.strokeStyle = '#7c4d25';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // Tiang pagar berkala
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      const steps = Math.max(1, Math.floor(dist / 36));
+      ctx.fillStyle = '#5c3718';
+      for (let i = 0; i <= steps; i++) {
+        const px = x1 + ((x2 - x1) * i) / steps;
+        const py = y1 + ((y2 - y1) * i) / steps;
+        ctx.fillRect(px - 4, py - 8, 8, 14);
+      }
+    }
+
+    function drawWindow(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#6e4321';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x, y, w, h);
+      ctx.beginPath();
+      ctx.moveTo(x + w / 2, y);
+      ctx.lineTo(x + w / 2, y + h);
+      ctx.moveTo(x, y + h / 2);
+      ctx.lineTo(x + w, y + h / 2);
+      ctx.stroke();
+    }
+
+    function drawBuildingTag(cx, cy, text) {
+      ctx.save();
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      const tw = ctx.measureText(text).width + 16;
+      ctx.fillStyle = '#5e391b';
+      ctx.fillRect(cx - tw / 2, cy - 11, tw, 22);
+      ctx.strokeStyle = '#e5be79';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx - tw / 2, cy - 11, tw, 22);
+      ctx.fillStyle = '#fff5d8';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, cy);
+      ctx.restore();
+    }
+
+    function drawSignpost(x, y, label) {
+      ctx.fillStyle = '#6b4220';
+      ctx.fillRect(x - 3, y - 4, 6, 20);
+      ctx.fillStyle = '#b98349';
+      ctx.fillRect(x - 28, y - 22, 56, 20);
+      ctx.strokeStyle = '#5c3617';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 28, y - 22, 56, 20);
+
+      ctx.fillStyle = '#331c09';
+      ctx.font = 'bold 10px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, y - 12);
+    }
+
+    /* =====================================================================
+       10. RENDERER INTERIOR RUMAH PETANI SEDERHANA
+       ===================================================================== */
+    function renderHouseInterior() {
+      // Lantai papan kayu hangat
+      for (let r = 2; r < HOUSE_ROWS; r++) {
+        for (let c = 0; c < HOUSE_COLS; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#b9834f' : '#ae7947';
+          ctx.fillRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+          ctx.strokeStyle = 'rgba(78, 45, 19, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(c * TILE_SIZE, r * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
+      }
+
+      // Dinding atas ruangan
+      ctx.fillStyle = '#e7cfa4';
+      ctx.fillRect(0, 0, HOUSE_WIDTH, 2 * TILE_SIZE);
+      ctx.fillStyle = '#7c4f28';
+      ctx.fillRect(0, 0, HOUSE_WIDTH, 16);
+      ctx.fillRect(0, 2 * TILE_SIZE - 12, HOUSE_WIDTH, 12);
+
+      // Bingkai dinding kiri, kanan & bawah
+      ctx.fillStyle = '#5e391b';
+      ctx.fillRect(0, 0, 16, HOUSE_HEIGHT);
+      ctx.fillRect(HOUSE_WIDTH - 16, 0, 16, HOUSE_HEIGHT);
+      ctx.fillRect(0, HOUSE_HEIGHT - 16, HOUSE_WIDTH, 16);
+
+      // Jendela interior (menampilkan warna langit siang/malam di luar)
+      const skyTint = gameState.time.isNight ? '#1e2c5c' : (gameState.time.phase === 'sore' ? '#e3904c' : '#85d0f2');
+      drawWindow(3.2 * TILE_SIZE, 28, 56, 46, skyTint);
+      drawWindow(7.5 * TILE_SIZE, 28, 56, 46, skyTint);
+
+      // Perapian / tungku sederhana di dinding tengah
+      ctx.fillStyle = '#7c7e82';
+      ctx.fillRect(5.2 * TILE_SIZE, 24, 76, 68);
+      ctx.fillStyle = '#2c1c17';
+      ctx.fillRect(5.2 * TILE_SIZE + 14, 48, 48, 44);
+      // Api hangat berkedip
+      const flameH = 18 + Math.sin(globalAnimTime * 10) * 3;
+      ctx.fillStyle = '#f28b30';
+      ctx.beginPath();
+      ctx.ellipse(5.2 * TILE_SIZE + 38, 82, 14, flameH, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffe169';
+      ctx.beginPath();
+      ctx.ellipse(5.2 * TILE_SIZE + 38, 84, 7, flameH * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Karpet tenun di tengah ruangan
+      ctx.fillStyle = '#a83c32';
+      ctx.fillRect(4 * TILE_SIZE, 4.2 * TILE_SIZE, 3 * TILE_SIZE, 2.2 * TILE_SIZE);
+      ctx.strokeStyle = '#f2d388';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4 * TILE_SIZE + 8, 4.2 * TILE_SIZE + 8, 3 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 16);
+
+      // Tempat Tidur Petani (kiri atas)
+      const bx = 1 * TILE_SIZE;
+      const by = 2.1 * TILE_SIZE;
+      ctx.fillStyle = '#6b401d';
+      ctx.fillRect(bx, by, 2 * TILE_SIZE, 2.2 * TILE_SIZE);
+      // Bantal putih
+      ctx.fillStyle = '#fff9eb';
+      ctx.fillRect(bx + 12, by + 12, 2 * TILE_SIZE - 24, 24);
+      // Selimut kotak hangat
+      ctx.fillStyle = '#c84b31';
+      ctx.fillRect(bx + 8, by + 40, 2 * TILE_SIZE - 16, 2.2 * TILE_SIZE - 50);
+      ctx.fillStyle = '#e8a87c';
+      ctx.fillRect(bx + 8, by + 40, 2 * TILE_SIZE - 16, 12);
+
+      // Rak Buku / Lemari Kayu (kanan atas)
+      const rx = 9 * TILE_SIZE;
+      const ry = 1.4 * TILE_SIZE;
+      ctx.fillStyle = '#6e421f';
+      ctx.fillRect(rx, ry, 2 * TILE_SIZE, 1.3 * TILE_SIZE);
+      ctx.fillStyle = '#d1495b'; ctx.fillRect(rx + 10, ry + 12, 12, 20);
+      ctx.fillStyle = '#30638e'; ctx.fillRect(rx + 25, ry + 12, 12, 20);
+      ctx.fillStyle = '#edae49'; ctx.fillRect(rx + 42, ry + 12, 14, 20);
+      ctx.fillStyle = '#529952'; ctx.fillRect(rx + 60, ry + 12, 14, 20);
+
+      // Meja Makan, Kursi & Lentera Meja (kanan tengah)
+      const tx = 7.5 * TILE_SIZE;
+      const ty = 4.4 * TILE_SIZE;
+      ctx.fillStyle = '#8b572a';
+      ctx.fillRect(tx, ty, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE);
+      ctx.strokeStyle = '#593416';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(tx, ty, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE);
+      // Teko & lentera kecil di atas meja
+      ctx.fillStyle = '#e6eef2';
+      ctx.beginPath();
+      ctx.arc(tx + 32, ty + 32, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffdf73';
+      ctx.beginPath();
+      ctx.arc(tx + 74, ty + 28, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Peti Penyimpanan (kiri bawah)
+      const cx = 1 * TILE_SIZE;
+      const cy = 5.4 * TILE_SIZE;
+      ctx.fillStyle = '#7d4a21';
+      ctx.fillRect(cx, cy, 1.3 * TILE_SIZE, 1.0 * TILE_SIZE);
+      ctx.strokeStyle = '#3d220d';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(cx, cy, 1.3 * TILE_SIZE, 1.0 * TILE_SIZE);
+      ctx.fillStyle = '#f2c94c';
+      ctx.fillRect(cx + 25, cy + 20, 12, 10);
+
+      // Pot tanaman hias di sudut ruangan
+      drawPottedPlant(1.3 * TILE_SIZE, 7.6 * TILE_SIZE);
+      drawPottedPlant(10.6 * TILE_SIZE, 7.6 * TILE_SIZE);
+
+      // Keset Pintu Keluar di bawah tengah
+      ctx.fillStyle = '#8c5a32';
+      ctx.fillRect(5.2 * TILE_SIZE, 7.9 * TILE_SIZE, 1.6 * TILE_SIZE, 0.7 * TILE_SIZE);
+      ctx.strokeStyle = '#f2d388';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(5.2 * TILE_SIZE + 4, 7.9 * TILE_SIZE + 4, 1.6 * TILE_SIZE - 8, 0.7 * TILE_SIZE - 8);
+
+      // Karakter pemain di dalam rumah
+      drawPlayerCharacter();
+    }
+
+    function drawPottedPlant(x, y) {
+      ctx.fillStyle = '#b55b38';
+      ctx.fillRect(x - 10, y, 20, 16);
+      ctx.fillStyle = '#3d8c40';
+      ctx.beginPath();
+      ctx.arc(x, y - 6, 13, 0, Math.PI * 2);
+      ctx.arc(x - 8, y - 2, 8, 0, Math.PI * 2);
+      ctx.arc(x + 8, y - 2, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* =====================================================================
+       11. RENDERER KARAKTER PEMAIN & PROMPT INTERAKSI
+       ===================================================================== */
+    function drawPlayerCharacter() {
+      const p = gameState.player;
+      const bob = p.isMoving ? Math.sin(p.animTimer) * 2.5 : 0;
+      const legSwing = p.isMoving ? Math.sin(p.animTimer) * 4 : 0;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+
+      // Bayangan di tanah
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, 10, 14, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Kaki (animasi jalan)
+      ctx.fillStyle = '#4a321f';
+      ctx.fillRect(-8, 2 + legSwing * 0.5, 6, 10);
+      ctx.fillRect(2, 2 - legSwing * 0.5, 6, 10);
+
+      // Tubuh (baju kotak & overall denim khas petani Harvest Moon)
+      ctx.fillStyle = '#d9534f'; // Kemeja merah
+      ctx.fillRect(-10, -14 + bob, 20, 18);
+      ctx.fillStyle = '#34699a'; // Overall biru
+      ctx.fillRect(-9, -6 + bob, 18, 12);
+      ctx.fillRect(-8, -13 + bob, 4, 8);
+      ctx.fillRect(4, -13 + bob, 4, 8);
+
+      // Kepala
+      ctx.fillStyle = '#f7cba0';
+      ctx.beginPath();
+      ctx.arc(0, -22 + bob, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mata sesuai arah hadap
+      ctx.fillStyle = '#2b1b12';
+      if (p.dir === 'down') {
+        ctx.fillRect(-5, -23 + bob, 3, 4);
+        ctx.fillRect(2, -23 + bob, 3, 4);
+      } else if (p.dir === 'left') {
+        ctx.fillRect(-7, -23 + bob, 3, 4);
+      } else if (p.dir === 'right') {
+        ctx.fillRect(4, -23 + bob, 3, 4);
+      }
+
+      // Topi jerami petani
+      ctx.fillStyle = '#e8c05b';
+      ctx.beginPath();
+      ctx.ellipse(0, -30 + bob, 16, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d4a73c';
+      ctx.beginPath();
+      ctx.arc(0, -32 + bob, 10, Math.PI, 0);
+      ctx.fill();
+      // Pita merah pada topi
+      ctx.fillStyle = '#c43e2f';
+      ctx.fillRect(-10, -33 + bob, 20, 3);
+
+      ctx.restore();
+    }
+
+    /**
+     * Menampilkan gelembung petunjuk [E] di atas objek interaktif terdekat.
+     */
+    function renderInteractPrompt() {
+      const target = gameState.activeInteractable;
+      if (!target) return;
+
+      const screenX = target.x - gameState.camera.x;
+      const screenY = target.y - gameState.camera.y - 44 + Math.sin(globalAnimTime * 5) * 3;
+
+      ctx.save();
+      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      const padX = 12;
+      const tw = ctx.measureText(target.label).width + padX * 2;
+      const th = 28;
+
+      ctx.fillStyle = 'rgba(46, 29, 14, 0.92)';
+      ctx.strokeStyle = '#f2c86b';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.roundRect(screenX - tw / 2, screenY - th / 2, tw, th, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff9e6';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(target.label, screenX, screenY);
+      ctx.restore();
+    }
+
+    /* =====================================================================
+       12. RENDERER OVERLAY PENCAHAYAAN SIANG/MALAM & PENDAR LAMPU JALAN
+       ===================================================================== */
+    function punchLightHole(screenX, screenY, radius, strength = 0.92) {
+      const grad = lightCtx.createRadialGradient(screenX, screenY, radius * 0.1, screenX, screenY, radius);
+      grad.addColorStop(0, `rgba(0, 0, 0, ${strength})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      lightCtx.fillStyle = grad;
+      lightCtx.beginPath();
+      lightCtx.arc(screenX, screenY, radius, 0, Math.PI * 2);
+      lightCtx.fill();
+    }
+
+    function drawWarmGlow(screenX, screenY, radius, alpha = 0.22) {
+      const grad = ctx.createRadialGradient(screenX, screenY, 4, screenX, screenY, radius);
+      grad.addColorStop(0, `rgba(255, 224, 130, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(255, 185, 76, ${alpha * 0.45})`);
+      grad.addColorStop(1, 'rgba(255, 175, 60, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function renderLightingOverlay() {
+      const darkness = gameState.scene === 'house'
+        ? gameState.lighting.darkness * 0.55 // Interior lebih hangat & terang daripada luar ruangan
+        : gameState.lighting.darkness;
+
+      if (darkness <= 0.01 && !gameState.lighting.lampsOn) return;
+
+      const [r, g, b] = gameState.lighting.ambientRGB;
+
+      // Isi kanvas pencahayaan dengan warna waktu saat ini
+      lightCtx.globalCompositeOperation = 'source-over';
+      lightCtx.clearRect(0, 0, lightCanvas.width, lightCanvas.height);
+      lightCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${darkness})`;
+      lightCtx.fillRect(0, 0, lightCanvas.width, lightCanvas.height);
+
+      // Lubangi kegelapan di sekitar sumber cahaya
+      lightCtx.globalCompositeOperation = 'destination-out';
+
+      if (gameState.scene === 'outdoor') {
+        // Cahaya lembut di sekitar pemain agar tetap mudah dilihat saat malam
+        const px = gameState.player.x - gameState.camera.x;
+        const py = gameState.player.y - gameState.camera.y - 10;
+        punchLightHole(px, py, 95, 0.55);
+
+        // Cahaya Lampu Jalan & jendela bangunan (menyala otomatis di malam hari)
+        if (gameState.lighting.lampsOn) {
+          STREET_LAMPS.forEach((lamp) => {
+            const lx = lamp.x - gameState.camera.x;
+            const ly = lamp.y - 44 - gameState.camera.y;
+            punchLightHole(lx, ly, 165, 0.96);
+          });
+
+          // Pendar jendela Rumah & Toko
+          const h = OUTDOOR_AREAS.house;
+          punchLightHole(h.x + 60 - gameState.camera.x, h.y + 138 - gameState.camera.y, 110, 0.72);
+          punchLightHole(h.x + h.w - 60 - gameState.camera.x, h.y + 138 - gameState.camera.y, 110, 0.72);
+
+          const s = OUTDOOR_AREAS.shop;
+          punchLightHole(s.x + 66 - gameState.camera.x, s.y + 138 - gameState.camera.y, 115, 0.72);
+          punchLightHole(s.x + s.w - 66 - gameState.camera.x, s.y + 138 - gameState.camera.y, 115, 0.72);
+        }
+      } else {
+        // Interior rumah: cahaya perapian & lentera meja
+        const fireX = 5.2 * TILE_SIZE + 38 - gameState.camera.x;
+        const fireY = 76 - gameState.camera.y;
+        punchLightHole(fireX, fireY, 175, 0.95);
+
+        const lanternX = 7.5 * TILE_SIZE + 74 - gameState.camera.x;
+        const lanternY = 4.4 * TILE_SIZE + 28 - gameState.camera.y;
+        punchLightHole(lanternX, lanternY, 145, 0.9);
+      }
+
+      // Gabungkan layer kegelapan ke kanvas utama
+      ctx.drawImage(lightCanvas, 0, 0);
+
+      // Tambahkan pendar emas hangat di atas lampu yang aktif
+      if (gameState.scene === 'outdoor' && gameState.lighting.lampsOn) {
+        STREET_LAMPS.forEach((lamp) => {
+          const lx = lamp.x - gameState.camera.x;
+          const ly = lamp.y - 46 - gameState.camera.y;
+          drawWarmGlow(lx, ly, 125, 0.24);
+        });
+      } else if (gameState.scene === 'house') {
+        const fireX = 5.2 * TILE_SIZE + 38 - gameState.camera.x;
+        const fireY = 78 - gameState.camera.y;
+        drawWarmGlow(fireX, fireY, 120, 0.16);
+      }
+    }
+
+    /* =====================================================================
+       13. LOOP UTAMA & INISIALISASI
+       ===================================================================== */
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      lightCanvas.width = canvas.width;
+      lightCanvas.height = canvas.height;
+    }
+
+    let lastTimestamp = 0;
+
+    function gameLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      // Batasi delta time maksimal 0.1 detik agar stabil saat pindah tab
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = timestamp;
+      globalAnimTime += dt;
+
+      if (gameState.screen === 'title') {
+        renderTitleBackdrop();
+      } else {
+        // 1. Update logika
+        updateTimeAndLighting(dt);
+        updatePlayer(dt);
+        updateCamera();
+        updateHUD();
+
+        // 2. Render dunia
+        ctx.fillStyle = '#141a15';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        ctx.translate(-Math.round(gameState.camera.x), -Math.round(gameState.camera.y));
+        if (gameState.scene === 'house') {
+          renderHouseInterior();
+        } else {
+          renderOutdoorWorld();
+        }
+        ctx.restore();
+
+        // 3. Render overlay pencahayaan siang/malam & pendar lampu
+        renderLightingOverlay();
+
+        // 4. Render prompt interaksi [E] di atas pencahayaan agar selalu terbaca jelas
+        renderInteractPrompt();
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function initGame() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      initWorldProps();
+      buildModeModalCards();
+      setupInputs();
+      requestAnimationFrame(gameLoop);
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
